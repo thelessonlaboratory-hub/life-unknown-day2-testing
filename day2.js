@@ -245,17 +245,6 @@ function getDay2ReviewBanks() {
         asteroidQuestionBank.length
       );
 
-      // Temporary test: display the first standard question.
-      const testQuestion = asteroidQuestionBank.find(
-        question =>
-          question.record === "01" &&
-          question.difficulty === "standard"
-      );
-
-      if (testQuestion) {
-        displayAsteroidQuestion(testQuestion);
-      }
-
     } catch (error) {
       console.error("Asteroid question loading failed:", error);
 
@@ -842,10 +831,19 @@ if (asteroidContinueButton && asteroidDefenseScreen) {
       displayAsteroidQuestion(assignment[0]);
     }
 
-    // Randomize asteroid locations and illustrations.
-    randomizeAsteroidTargets();
+// Retrieve the researcher's personalized question assignment.
+const assignment = getOrCreateAsteroidAssignment();
 
-    window.scrollTo(0, 0);
+console.log("Asteroid Defense assignment:", assignment);
+
+if (assignment.length > 0) {
+  displayAsteroidQuestion(assignment[0]);
+}
+
+// Randomize asteroid locations and illustrations.
+randomizeAsteroidTargets();
+
+window.scrollTo(0, 0);
 
   });
 }
