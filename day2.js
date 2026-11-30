@@ -823,14 +823,6 @@ if (asteroidContinueButton && asteroidDefenseScreen) {
 
     asteroidDefenseScreen.hidden = false;
 
-    // Retrieve this researcher's assigned review questions.
-    const assignment = getOrCreateAsteroidAssignment();
-
-    // Display the first assigned question.
-    if (assignment.length > 0) {
-      displayAsteroidQuestion(assignment[0]);
-    }
-
 // Retrieve the researcher's personalized question assignment.
 const assignment = getOrCreateAsteroidAssignment();
 
