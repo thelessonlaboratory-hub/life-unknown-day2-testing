@@ -870,8 +870,7 @@
   "id": "R03-S01",
   "record": "03",
   "difficulty": "standard",
-  "question": "Which statement is supported by this food web?",
-  "diagramId": "WEB-001",
+  "question": "Grass → Rabbit → Fox; Grass → Grasshopper → Frog. Which statement is supported by this food web?",
   "answers": [
     "Grass transfers energy only to rabbits.",
     "Grass transfers energy to both rabbits and grasshoppers.",
@@ -900,7 +899,6 @@
   "record": "03",
   "difficulty": "standard",
   "question": "How many different food chains connect algae to fish in this food web?",
-  "diagramId": "WEB-002",
   "answers": [
     "One",
     "Two",
@@ -908,7 +906,7 @@
     "Four"
   ],
   "correctAnswer": 1,
-  "explanation": "Energy can travel through different feeding pathways within the same food web."
+  "explanation": "Algae → Snail → Fish; Algae → Zooplankton → Fish. How many food chains connect algae to fish?"
 },
 {
   "id": "R03-S04",
@@ -943,8 +941,7 @@
   "id": "R03-S06",
   "record": "03",
   "difficulty": "standard",
-  "question": "According to this food web, which organism provides energy to the hawk?",
-  "diagramId": "WEB-003",
+  "question": "Grass → Mouse → Hawk; Mouse → Snake → Hawk. Which organisms transfer energy directly to the hawk?",
   "answers": [
     "Mouse only",
     "Snake only",
@@ -972,8 +969,7 @@
   "id": "R03-S08",
   "record": "03",
   "difficulty": "standard",
-  "question": "How many different food chains connect grass to the hawk?",
-  "diagramId": "WEB-004",
+  "question": "Grass → Mouse → Hawk; Mouse → Snake → Hawk. How many food chains connect grass to the hawk?",
   "answers": [
     "One",
     "Two",
@@ -1001,8 +997,7 @@
   "id": "R03-S10",
   "record": "03",
   "difficulty": "standard",
-  "question": "Which statement is supported by this food web?",
-  "diagramId": "WEB-005",
+  "question": "Algae → Snail → Heron; Snail → Fish → Heron. Which statement is supported by this food web?",
   "answers": [
     "Herons obtain energy from both snails and fish.",
     "Fish obtain energy directly from herons.",
@@ -1017,8 +1012,7 @@
   "id": "R03-S11",
   "record": "03",
   "difficulty": "standard",
-  "question": "Scientists observe that caterpillars eat oak leaves; mice eat acorns; songbirds eat caterpillars; hawks eat both mice and songbirds. Which additional arrow is needed to make this food web complete?",
-  "diagramId": "WEB-006",
+  "question": "Oak → Caterpillar → Songbird → Hawk; Oak → Mouse. Hawks also eat mice. Which arrow is missing?",
   "answers": [
     "Hawk → Mouse",
     "Mouse → Songbird",
