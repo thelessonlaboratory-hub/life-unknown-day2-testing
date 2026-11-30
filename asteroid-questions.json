@@ -244,7 +244,7 @@
   "id": "R01-S17",
   "record": "01",
   "difficulty": "standard",
-  "question": "A student identifies a raccoon as a primary consumer because it eats berries. Another student identifies it as a secondary consumer because it eats insects that feed on plants. Which conclusion is most accurate?",
+  "question": "A raccoon eats berries and plant-eating insects. Student A classifies it as a primary consumer. Student B classifies it as a secondary consumer. Who is correct?",
   "answers": [
     "Only the first student is correct.",
     "Only the second student is correct.",
@@ -315,8 +315,7 @@
   "id": "R01-S23",
   "record": "01",
   "difficulty": "standard",
-  "question": "Researchers examine the stomach contents of an unfamiliar animal and find grass seeds, beetles that feed on plants, and fragments of small predatory spiders. Which conclusion is best supported by this evidence?",
-  "answers": [
+  "question": "An animal's stomach contains grass seeds, plant-eating beetles, and predatory spiders. Which conclusion is best supported?",
     "The animal is an herbivore and a primary consumer only.",
     "The animal is a carnivore and a tertiary consumer only.",
     "The animal is an omnivore that can occupy several trophic levels.",
@@ -386,7 +385,7 @@
   "id": "R01-A03",
   "record": "01",
   "difficulty": "advanced",
-  "question": "Frogs were once considered to be exclusively carnivores, but in 1989, scientists studying the Brazilian tree frog Xenohyla truncata documented individuals consuming both insects and fruit. Based on this evidence, which conclusion is best supported?",
+  "question": "Although frogs are generally carnivorous, scientists observed the Brazilian tree frog Xenohyla truncata eating both insects and fruit. Which conclusion is best supported?",
   "answers": [
     "The frog must be an autotroph because it consumes fruit.",
     "The frog is an omnivore that can function as a primary consumer and potentially as a secondary consumer.",
@@ -401,7 +400,7 @@
   "id": "R01-A04",
   "record": "01",
   "difficulty": "advanced",
-  "question": "A scientist studies a Venus flytrap, a plant that performs photosynthesis but also captures and digests insects. The insects provide mineral nutrients, including nitrogen, while the plant produces sugars through photosynthesis. Which conclusion is best supported?",
+  "question": "A Venus flytrap obtains mineral nutrients from insects but produces sugars from carbon dioxide through photosynthesis. Which conclusion is best supported?",
   "answers": [
     "The Venus flytrap is a heterotroph because it digests animals.",
     "The Venus flytrap is an autotroph because it produces organic molecules from inorganic carbon.",
@@ -415,7 +414,7 @@
   "id": "R01-A05",
   "record": "01",
   "difficulty": "advanced",
-  "question": "Giant tube worms live near deep-sea hydrothermal vents. They lack a functional digestive tract as adults and depend on bacteria living inside their bodies. These bacteria use chemical energy to produce organic molecules from carbon dioxide, which provide nutrients to the worms. How should scientists classify the bacteria and the tube worms?",
+  "question": "Bacteria living inside giant tube worms use chemical energy to produce organic molecules from carbon dioxide. The worms obtain these molecules from bacteria. How should both be classified?",
   "answers": [
     "Both are autotrophs because neither depends on sunlight.",
     "The bacteria are heterotrophs, while the worms are autotrophs.",
@@ -429,7 +428,7 @@
   "id": "R01-A06",
   "record": "01",
   "difficulty": "advanced",
-  "question": "Scientists discover a flowering plant called Hydnora that lacks chlorophyll and cannot perform photosynthesis. Instead, it obtains organic molecules from the roots of a host plant. How should scientists classify Hydnora?",
+  "question": "Hydnora is a flowering plant that cannot photosynthesize. It obtains organic molecules from a host plant's roots. How should Hydnora be classified?",
   "answers": [
     "An autotroph, because all plants are producers.",
     "A heterotroph, because it obtains organic matter from another organism.",
