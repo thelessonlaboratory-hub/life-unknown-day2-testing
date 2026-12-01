@@ -1234,24 +1234,11 @@ if (independentProfile) {
     "day2NewResearcherFields"
   );
 
-  const dataSource = document.getElementById("day2DataSource");
-
-  researcherOptions.forEach(function (option) {
-    option.addEventListener("change", function () {
-
-      newResearcherFields.hidden = option.value !== "new";
-
-      if (option.value === "a0") {
-        dataSource.textContent = "A0 saved investigation";
-      } else if (option.value === "a1") {
-        dataSource.textContent = "A1 saved investigation";
-      } else {
-        dataSource.textContent =
-          "Expedition reference data — no Day 1 record required";
-      }
-
-    });
+researcherOptions.forEach(function (option) {
+  option.addEventListener("change", function () {
+    newResearcherFields.hidden = option.value !== "new";
   });
+});
 
   // ==========================================
   // DAY 2 — INTRODUCTION NAVIGATION
