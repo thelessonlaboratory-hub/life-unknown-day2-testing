@@ -1319,7 +1319,7 @@
   "id": "R04-S03",
   "record": "04",
   "difficulty": "standard",
-  "question": "A forest food web includes these relationships: Oak Tree → Mouse → Snake → Hawk. If the snake population decreases, which indirect effect is most likely?",
+ "question": "Oak Tree → Mouse → Snake → Hawk. If the snake population decreases, which indirect effect is most likely?",
   "answers": [
     "The mouse population may increase, causing more oak seeds to be consumed.",
     "The oak population will increase because snakes no longer eat oak seeds.",
@@ -1347,7 +1347,7 @@
   "id": "R04-S05",
   "record": "04",
   "difficulty": "standard",
-  "question": "A pond food web includes these relationships: Algae → Snail → Fish; Algae → Insect Larvae → Fish. If the algae population decreases significantly, what is the most likely effect on the fish population?",
+ "question": "Algae→Snail→Fish; Algae→Insect Larvae→Fish. If algae populations decline significantly, how will the fish population most likely be affected?",
   "answers": [
     "The fish population will increase because snails and insect larvae have less food.",
     "The fish population will remain unchanged because fish do not eat algae directly.",
@@ -1503,7 +1503,7 @@
   "id": "R04-S15",
   "record": "04",
   "difficulty": "standard",
-  "question": "Scientists predict that increasing predator populations will reduce prey populations. Over four years, they collect these data: Year 1: 20 predators, 150 prey; Year 2: 30 predators, 120 prey; Year 3: 40 predators, 90 prey; Year 4: 50 predators, 60 prey. Which conclusion is best supported?",
+"question": "Scientists predict more predators will reduce prey populations. Over four years, predators increase from 20 to 50 while prey decrease from 150 to 60. Which conclusion is supported?",
   "answers": [
     "The data support the prediction, but do not prove predation caused the decline.",
     "The data prove that predation is the only factor affecting prey populations.",
@@ -1513,12 +1513,11 @@
   "correctAnswer": 0,
   "explanation": "The trends support the prediction, but additional evidence is needed to establish causation."
 },
-
 {
   "id": "R04-S16",
   "record": "04",
   "difficulty": "standard",
-  "question": "A severe winter reduces a rabbit population from 200 individuals to just 15. Foxes and hawks both depend on rabbits for food. Which outcome is most likely in the following months?",
+ "question": "A severe winter reduces a rabbit population from 200 to 15. Foxes and hawks both depend on rabbits. Which outcome is most likely?",
   "answers": [
     "Both predator populations may decline because fewer rabbits are available.",
     "Foxes will increase because hawks consume fewer rabbits.",
@@ -1532,7 +1531,7 @@
   "id": "R04-S17",
   "record": "04",
   "difficulty": "standard",
-  "question": "In a pond, tadpoles and aquatic snails both feed on algae. A disease causes the snail population to decrease. If algae availability increases, what is one possible effect on the tadpole population?",
+ "question": "Tadpoles and snails both eat algae. Disease reduces the snail population. If algae availability increases, how might the tadpole population respond?",
   "answers": [
     "Tadpoles may increase because more food is available.",
     "Tadpoles will decrease because snails are no longer present.",
@@ -1546,7 +1545,7 @@
   "id": "R04-S18",
   "record": "04",
   "difficulty": "standard",
-  "question": "A pond food web includes these relationships: Algae → Snail → Fish → Heron; Algae → Insect Larvae → Frog → Heron. A disease causes the fish population to decline significantly. Which prediction is best supported?",
+"question": "Algae→Snail→Fish→Heron; Algae→Insect Larvae→Frog→Heron. Disease causes the fish population to decline significantly. Which prediction is best supported?",
   "answers": [
     "Herons may consume more frogs if fewer fish are available.",
     "Frog populations must decrease because fish and frogs share a predator.",
@@ -1574,21 +1573,21 @@
   "id": "R04-S20",
   "record": "04",
   "difficulty": "standard",
-  "question": "A forest food web includes these relationships: Oak trees → Caterpillars → Songbirds; Oak trees → Mice → Owls. A disease causes the caterpillar population to decrease significantly. Which prediction is best supported by the food web?",
+ "question": "Oak trees→Caterpillars→Songbirds; Oak trees→Mice→Owls. Disease causes the caterpillar population to decline significantly. Which prediction is best supported?",
   "answers": [
-    "Songbirds may decrease, while mice may benefit from reduced competition for oak leaves.",
+    "Songbirds may decrease because fewer caterpillars are available as food.",
     "Owls will decrease because they depend directly on caterpillars for food.",
     "Oak trees will decrease because fewer caterpillars consume their leaves.",
     "Mice will decrease because caterpillars are their primary food source."
   ],
   "correctAnswer": 0,
-  "explanation": "Fewer caterpillars may reduce food availability for songbirds while leaving more plant resources available to other consumers."
+  "explanation": "explanation": "Fewer caterpillars may reduce food availability for songbirds. Effects on other populations depend on additional ecological relationships."
 },
 {
   "id": "R04-A02",
   "record": "04",
   "difficulty": "advanced",
-  "question": "A forest experiences a sharp decline in decomposer fungi. Dead leaves and other organic matter begin accumulating on the forest floor. What is one likely long-term effect on the forest ecosystem?",
+  "question": "Decomposer fungi decline in a forest, causing dead leaves and other organic matter to accumulate. What is one likely long-term effect?",
   "answers": [
     "Soil nutrient availability may decrease, limiting plant growth.",
     "Plants will grow faster because decomposers no longer consume sunlight.",
@@ -1598,12 +1597,11 @@
   "correctAnswer": 0,
   "explanation": "Decomposers recycle nutrients from dead organic matter. A decline in decomposition can reduce nutrient availability for producers."
 },
-
 {
   "id": "R04-S21",
   "record": "04",
   "difficulty": "standard",
-  "question": "A disease causes a sharp decline in a forest's mouse population. Owls rely primarily on mice for food. Why might the owl population decline several months after the mouse population decreases?",
+  "question": "Disease sharply reduces a mouse population. Owls rely primarily on mice for food. Why might owl populations decline several months later?",
   "answers": [
     "Owls may survive temporarily on limited food before reduced survival and reproduction affect their population.",
     "Owls must immediately disappear whenever their prey populations decrease.",
@@ -1617,7 +1615,7 @@
   "id": "R04-S22",
   "record": "04",
   "difficulty": "standard",
-  "question": "Scientists introduce insect-eating birds to reduce a population of crop-damaging beetles. However, the birds also consume spiders that prey on the beetles. Why might the beetle population fail to decrease as expected?",
+ "question": "Scientists introduce birds to reduce crop-damaging beetles. However, the birds also eat spiders that prey on beetles. Why might beetle populations fail to decrease?",
   "answers": [
     "Birds cannot affect insect populations through feeding relationships.",
     "The birds may reduce spider populations, weakening another source of beetle predation.",
@@ -1631,7 +1629,7 @@
   "id": "R04-S23",
   "record": "04",
   "difficulty": "standard",
-  "question": "A stream restoration project increases aquatic plant growth. Insect larvae feed on these plants, and small fish feed on the larvae. Which observation would best support the prediction that restoration benefits the food web?",
+ "question": "Stream restoration increases aquatic plant growth. Aquatic Plants→Insect Larvae→Small Fish. Which observation would best support the prediction that restoration benefits the food web?",
   "answers": [
     "Aquatic plants increase, but insect larvae and fish populations are never measured.",
     "Insect larvae and small fish populations increase as aquatic plant growth recovers.",
@@ -1659,7 +1657,7 @@
   "id": "R04-S25",
   "record": "04",
   "difficulty": "standard",
-  "question": "A pond contains several species of fish, insects, and snails that all feed on algae. Some fish also eat the insects and snails. A disease causes the algae population to collapse. Why could this change affect many different populations?",
+ "question": "Fish, insects, and snails consume algae. Some fish also eat insects and snails. Disease causes algae populations to collapse. Why might many populations be affected?",
   "answers": [
     "Algae provide energy to multiple consumers, so their decline can affect several connected feeding pathways.",
     "Algae are predators that regulate every animal population in the pond.",
@@ -1674,7 +1672,7 @@
   "id": "R04-A03",
   "record": "04",
   "difficulty": "advanced",
-  "question": "In a forest, foxes eat both rabbits and mice. Owls also eat mice, while rabbits and mice both consume seeds. A disease causes the fox population to decline. Why is the effect on the mouse population difficult to predict?",
+ "question": "Foxes eat rabbits and mice. Owls also eat mice. Rabbits and mice compete for seeds. Fox populations decline. Why are mouse population changes difficult to predict?",
   "answers": [
     "Mice may face less predation from foxes but increased competition from rabbits.",
     "Mice will increase because foxes are their only predators.",
@@ -1688,7 +1686,7 @@
   "id": "R04-A04",
   "record": "04",
   "difficulty": "advanced",
-  "question": "A lake contains algae, zooplankton that eat algae, small fish that eat zooplankton, and large fish that eat small fish. Scientists introduce additional large fish to reduce the small fish population. What unexpected effect might occur?",
+  "question": "Algae→Zooplankton→Small Fish→Large Fish. Scientists introduce additional large fish to reduce small fish populations. What unexpected effect might occur?",
   "answers": [
     "Algae may decrease because fewer small fish allow zooplankton populations to increase.",
     "Algae will increase because large fish consume sunlight.",
@@ -1702,7 +1700,7 @@
   "id": "R04-A05",
   "record": "04",
   "difficulty": "advanced",
-  "question": "Scientists predict that removing an invasive predator will allow a native fish population to recover. After the predator is removed, the native fish population continues to decline. Researchers discover that the invasive predator had also consumed a species that eats native fish eggs. Which explanation best accounts for the unexpected result?",
+"question": "Native fish continue declining after an invasive predator is removed. The predator also ate a species that consumes native fish eggs. What best explains the continued decline?",
   "answers": [
     "Removing the invasive predator must have increased the native fish population.",
     "The egg-eating species may have increased after predator removal, reducing native fish reproduction.",
