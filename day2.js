@@ -338,6 +338,85 @@ function updateAsteroidAssistDisplay() {
     ? "1 CHARGE AVAILABLE"
     : `${charges} CHARGES AVAILABLE`;
 }
+   function scatterAsteroidFragments(target) {
+  const cockpit = document.querySelector(
+    "#asteroidDefenseScreen .asteroid-cockpit"
+  );
+
+  const image = target.querySelector(
+    ".asteroid-answer-image"
+  );
+
+  if (!cockpit || !image) return;
+
+  const cockpitRect = cockpit.getBoundingClientRect();
+  const imageRect = image.getBoundingClientRect();
+
+  // Divide the asteroid into irregular rock fragments.
+  const fragmentShapes = [
+    "polygon(0% 0%, 38% 0%, 30% 35%, 0% 45%)",
+    "polygon(38% 0%, 70% 0%, 65% 30%, 30% 35%)",
+    "polygon(70% 0%, 100% 0%, 100% 40%, 65% 30%)",
+    "polygon(0% 45%, 30% 35%, 42% 65%, 0% 75%)",
+    "polygon(30% 35%, 65% 30%, 72% 65%, 42% 65%)",
+    "polygon(65% 30%, 100% 40%, 100% 75%, 72% 65%)",
+    "polygon(0% 75%, 42% 65%, 35% 100%, 0% 100%)",
+    "polygon(42% 65%, 72% 65%, 75% 100%, 35% 100%)",
+    "polygon(72% 65%, 100% 75%, 100% 100%, 75% 100%)"
+  ];
+
+  fragmentShapes.forEach((shape, index) => {
+    const fragment = document.createElement("div");
+
+    fragment.className =
+      "asteroid-disintegration-fragment";
+
+    fragment.style.backgroundImage =
+      `url("${image.src}")`;
+
+    fragment.style.width = `${imageRect.width}px`;
+    fragment.style.height = `${imageRect.height}px`;
+
+    fragment.style.left =
+      `${imageRect.left - cockpitRect.left}px`;
+
+    fragment.style.top =
+      `${imageRect.top - cockpitRect.top}px`;
+
+    fragment.style.clipPath = shape;
+
+    // Scatter fragments away from the asteroid's center.
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+
+    const x = (column - 1) * imageRect.width * 0.55
+      + (Math.random() - 0.5) * 20;
+
+    const y = (row - 1) * imageRect.height * 0.55
+      + (Math.random() - 0.5) * 20;
+
+    const rotation = Math.random() * 100 - 50;
+
+    fragment.style.setProperty(
+      "--fragment-x", `${x}px`
+    );
+
+    fragment.style.setProperty(
+      "--fragment-y", `${y}px`
+    );
+
+    fragment.style.setProperty(
+      "--fragment-rotation", `${rotation}deg`
+    );
+
+    cockpit.appendChild(fragment);
+
+    // Remove the fragment after the animation.
+    setTimeout(() => {
+      fragment.remove();
+    }, 800);
+  });
+}
    function eliminateFalseAsteroidTarget() {
   if (!day2ResearchRecord || !currentAsteroidQuestion) return;
   if (asteroidShotInProgress) return;
@@ -399,9 +478,9 @@ asteroidInstructions.textContent =
 setTimeout(() => {
   fireAsteroidLaser(target);
 }, 400);
-
 // Activate digital disintegration.
 setTimeout(() => {
+  scatterAsteroidFragments(target);
   target.classList.add("false-target-disintegrating");
 }, 750);
 
