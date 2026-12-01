@@ -385,17 +385,17 @@ function updateAsteroidAssistDisplay() {
 
     fragment.style.clipPath = shape;
 
-    // Scatter fragments away from the asteroid's center.
-    const column = index % 3;
-    const row = Math.floor(index / 3);
+// Gently crumble the asteroid into fragments.
+const column = index % 3;
+const row = Math.floor(index / 3);
 
-    const x = (column - 1) * imageRect.width * 0.55
-      + (Math.random() - 0.5) * 20;
+const x = (column - 1) * imageRect.width * 0.12
+  + (Math.random() - 0.5) * 4;
 
-    const y = (row - 1) * imageRect.height * 0.55
-      + (Math.random() - 0.5) * 20;
+const y = (row - 1) * imageRect.height * 0.12
+  + (Math.random() - 0.5) * 4;
 
-    const rotation = Math.random() * 100 - 50;
+const rotation = Math.random() * 24 - 12;
 
     fragment.style.setProperty(
       "--fragment-x", `${x}px`
