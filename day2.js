@@ -1395,12 +1395,6 @@ if (version === "new" && !isIndependentResume) {
   );
 
 }
-}
-    // Load or create this researcher's Day 2 record.
-    day2ResearchRecord = loadDay2ResearchRecord(
-      version,
-      researcherName
-    );
 
 initializeRecord03Identities();
 renderRecord03FeedingTable();
