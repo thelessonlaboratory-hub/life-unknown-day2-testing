@@ -316,6 +316,7 @@
   "record": "01",
   "difficulty": "standard",
   "question": "An animal's stomach contains grass seeds, plant-eating beetles, and predatory spiders. Which conclusion is best supported?",
+   "answers": [
     "The animal is an herbivore and a primary consumer only.",
     "The animal is a carnivore and a tertiary consumer only.",
     "The animal is an omnivore that can occupy several trophic levels.",
