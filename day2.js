@@ -375,18 +375,56 @@ function updateAsteroidAssistDisplay() {
   day2ResearchRecord.asteroidAssistCharges -= 1;
 
   saveDay2ResearchRecord();
+// Identify the false target.
+const target = asteroidAnswerButtons[eliminatedIndex];
 
-  // Remove the false target.
-  asteroidAnswerButtons[eliminatedIndex].style.visibility =
-    "hidden";
+// Lock targeting controls during the elimination sequence.
+asteroidShotInProgress = true;
 
-  asteroidAnswerButtons[eliminatedIndex].disabled = true;
+asteroidAnswerButtons.forEach(button => {
+  button.disabled = true;
+});
 
-  updateAsteroidAssistDisplay();
+document.getElementById(
+  "asteroidTargetingAssist"
+).disabled = true;
 
-  document.getElementById(
-    "asteroidTargetingAssist"
-  ).disabled = true;
+updateAsteroidAssistDisplay();
+
+// Begin computer-assisted targeting.
+asteroidInstructions.textContent =
+  "ANALYZING FALSE TARGETS...";
+
+// Fire the existing laser.
+setTimeout(() => {
+  fireAsteroidLaser(target);
+}, 400);
+
+// Activate digital disintegration.
+setTimeout(() => {
+  target.classList.add("false-target-disintegrating");
+}, 750);
+
+// Remove the false target after disintegration.
+setTimeout(() => {
+  target.style.visibility = "hidden";
+  target.classList.remove("false-target-disintegrating");
+
+  asteroidInstructions.textContent =
+    "FALSE TARGET ELIMINATED";
+}, 1550);
+
+// Restore normal targeting controls.
+setTimeout(() => {
+  asteroidAnswerButtons.forEach((button, index) => {
+    button.disabled = index === eliminatedIndex;
+  });
+
+  asteroidInstructions.textContent =
+    "SELECT THE CORRECT TARGET";
+
+  asteroidShotInProgress = false;
+}, 2350);
 }
 function evaluateAsteroidMission() {
   const assignment = day2ResearchRecord.asteroidAssignment;
