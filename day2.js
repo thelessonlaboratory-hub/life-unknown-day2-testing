@@ -1324,7 +1324,10 @@ window.scrollTo(0, 0);
       "alien-day2-researcher-name",
       researcherName
     );
-
+// Remember the active independent researcher.
+if (version === "new") {
+  saveIndependentProfile(researcherName);
+}
     // Load or create this researcher's Day 2 record.
     day2ResearchRecord = loadDay2ResearchRecord(
       version,
