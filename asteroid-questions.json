@@ -471,7 +471,7 @@
   "id": "R02-S03",
   "record": "02",
   "difficulty": "standard",
-  "question": "In a desert ecosystem, a kangaroo rat eats seeds, a rattlesnake eats the kangaroo rat, and a hawk eats the rattlesnake. Which food chain correctly represents the direction of energy transfer?",
+  "question": "A kangaroo rat eats seeds, a rattlesnake eats the rat, and a hawk eats the rattlesnake. Which food chain correctly represents energy transfer?",
   "answers": [
     "Hawk → Rattlesnake → Kangaroo rat → Seeds",
     "Kangaroo rat → Seeds → Rattlesnake → Hawk",
@@ -528,7 +528,7 @@
   "id": "R02-S07",
   "record": "02",
   "difficulty": "standard",
-  "question": "Researchers document the following feeding relationships in a coastal ecosystem: Phytoplankton are consumed by zooplankton. Small fish consume zooplankton. Seabirds consume small fish. Which organism belongs in the missing position? Phytoplankton → ? → Small fish → Seabirds",
+  "question": "Zooplankton eat phytoplankton. Small fish eat zooplankton, and seabirds eat small fish. Complete the food chain: Phytoplankton → ? → Small fish → Seabirds.",
   "answers": [
     "Zooplankton",
     "Kelp",
@@ -542,7 +542,7 @@
   "id": "R02-S08",
   "record": "02",
   "difficulty": "standard",
-  "question": "Two students construct food chains using the same organisms. Student A: Oak tree → Caterpillar → Songbird. Student B: Songbird → Caterpillar → Oak tree. Which observation would best support Student A's model?",
+  "question": "Student A: Oak tree → Caterpillar → Songbird. Student B: Songbird → Caterpillar → Oak tree. Which observation best supports Student A's model?",
   "answers": [
     "The songbird builds its nest in the oak tree.",
     "The caterpillar eats oak leaves, and the songbird eats caterpillars.",
@@ -556,7 +556,7 @@
   "id": "R02-S09",
   "record": "02",
   "difficulty": "standard",
-  "question": "Scientists studying a pond record these observations: Algae produce sugars through photosynthesis. Snails consume algae. Small fish consume snails. Herons consume small fish. Which proposed energy-transfer arrow is not supported by these observations?",
+  "question": "Scientists observe snails eating algae, small fish eating snails, and herons eating small fish. Which energy-transfer arrow is NOT supported?",
   "answers": [
     "Algae → Snail",
     "Snail → Small fish",
@@ -627,7 +627,7 @@
   "id": "R02-S14",
   "record": "02",
   "difficulty": "standard",
-  "question": "A student draws the food chain: Grass → Rabbit → Hawk. The student explains, \"The arrows show which organism is hunting the next organism.\" What is the best evaluation of this explanation?",
+  "question": "Grass → Rabbit → Hawk. A student claims the arrows show which organism hunts the next organism. How should this explanation be evaluated?",
   "answers": [
     "It is correct because arrows point toward prey.",
     "It is correct because rabbits hunt grass.",
@@ -641,7 +641,7 @@
   "id": "R02-S15",
   "record": "02",
   "difficulty": "standard",
-  "question": "Scientists record these feeding relationships in a pond: Algae are eaten by snails. Snails are eaten by small fish. Small fish are eaten by herons. Model A: Algae → Snail → Small fish → Heron. Model B: Algae → Snail → Heron → Small fish. Which statement best evaluates the models?",
+  "question": "Snails eat algae, fish eat snails, and herons eat fish. Model A: Algae→Snail→Fish→Heron. Model B: Algae→Snail→Heron→Fish. Which statement best evaluates these models?",
   "answers": [
     "Both models are correct because they contain the same organisms.",
     "Model A is correct because its arrows match the documented feeding relationships.",
@@ -651,7 +651,6 @@
   "correctAnswer": 1,
   "explanation": "A food-chain model must accurately represent the observed feeding relationships and direction of energy transfer."
 },
-
 {
   "id": "R02-S16",
   "record": "02",
@@ -684,7 +683,7 @@
   "id": "R02-A02",
   "record": "02",
   "difficulty": "advanced",
-  "question": "Scientists estimate that producers in a grassland ecosystem store 10,000 units of energy. Approximately 10% of the energy at one trophic level is transferred to the next. How much energy would be available to primary consumers?",
+  "question": "Producers store 10,000 units of energy. Approximately 10% transfers to each successive trophic level. How much energy is available to primary consumers?",
   "answers": [
     "100 units",
     "1,000 units",
@@ -712,7 +711,7 @@
   "id": "R02-A03",
   "record": "02",
   "difficulty": "advanced",
-  "question": "Scientists examine two food chains that begin with the same producer: Chain 1: Grass → Rabbit → Hawk. Chain 2: Grass → Grasshopper → Frog → Hawk. Assuming similar energy-transfer efficiencies, which statement is most likely correct?",
+  "question": "Chain 1: Grass→Rabbit→Hawk. Chain 2: Grass→Grasshopper→Frog→Hawk. Assuming equal initial energy and similar transfer efficiencies, which statement is most likely correct?",
   "answers": [
     "More energy from the original producer is available to the hawk through Chain 1.",
     "More energy from the original producer is available to the hawk through Chain 2.",
@@ -722,7 +721,6 @@
   "correctAnswer": 0,
   "explanation": "Energy decreases with each trophic transfer, so shorter food chains generally deliver more energy to their final consumers."
 },
-
 {
   "id": "R02-S17",
   "record": "02",
@@ -741,7 +739,7 @@
   "id": "R02-S18",
   "record": "02",
   "difficulty": "standard",
-  "question": "Researchers studying a freshwater ecosystem identify four organisms: aquatic plants, dragonfly nymphs, tadpoles, and bass. Their observations show that tadpoles graze on aquatic plants, dragonfly nymphs prey on tadpoles, and bass consume dragonfly nymphs. Which food chain correctly represents these observations?",
+  "question": "Tadpoles eat aquatic plants, dragonfly nymphs eat tadpoles, and bass eat dragonfly nymphs. Which food chain correctly represents these observations?",
   "answers": [
     "Bass → Dragonfly nymph → Tadpole → Aquatic plants",
     "Aquatic plants → Dragonfly nymph → Tadpole → Bass",
@@ -769,7 +767,7 @@
   "id": "R02-A04",
   "record": "02",
   "difficulty": "advanced",
-  "question": "Scientists estimate that producers in a grassland store 50,000 units of energy. Approximately 10% of the energy at each trophic level is transferred to the next. How much energy would be available to secondary consumers?",
+  "question": "Producers store 50,000 units of energy. Approximately 10% transfers to each successive trophic level. How much energy is available to secondary consumers?",
   "answers": [
     "50 units",
     "500 units",
@@ -783,7 +781,7 @@
   "id": "R02-A05",
   "record": "02",
   "difficulty": "advanced",
-  "question": "A student constructs an energy pyramid with producers at the bottom, primary consumers above them, and secondary consumers at the top. The student labels the secondary consumers as having more available energy than the producers. Which statement best explains the error?",
+  "question": "A student constructs an energy pyramid showing more available energy in secondary consumers than in producers. Which statement best explains the error?",
   "answers": [
     "Energy increases as it moves toward higher trophic levels.",
     "Secondary consumers produce all the energy needed by lower trophic levels.",
@@ -812,8 +810,7 @@
   "id": "R02-S22",
   "record": "02",
   "difficulty": "standard",
-  "question": "Researchers document the following relationships in a forest: beetles consume fallen leaves, shrews consume beetles, and owls consume shrews. A student constructs this model: Fallen leaves → Beetle → Owl → Shrew. Which change would make the model consistent with the observations?",
-  "answers": [
+  "question": "Beetles eat fallen leaves, shrews eat beetles, and owls eat shrews. A student models: Fallen leaves→Beetle→Owl→Shrew. Which correction is needed?",
     "Reverse every arrow in the model.",
     "Switch the positions of the owl and shrew.",
     "Remove the beetle because it consumes dead material.",
@@ -826,7 +823,7 @@
   "id": "R02-S23",
   "record": "02",
   "difficulty": "standard",
-  "question": "Scientists have confirmed these feeding relationships: Grasshoppers eat grass. Frogs eat grasshoppers. Snakes eat frogs. A student adds a hawk to the end of the food chain. What additional evidence would best support this change?",
+  "question": "Scientists confirm this food chain: Grass → Grasshopper → Frog → Snake. A student adds a hawk to the end. What evidence would support this change?",
   "answers": [
     "Hawks and snakes live in the same ecosystem.",
     "Hawks sometimes perch in trees near the grass.",
@@ -840,7 +837,7 @@
   "id": "R02-S24",
   "record": "02",
   "difficulty": "standard",
-  "question": "Scientists observe two feeding relationships in a coastal ecosystem: Phytoplankton are eaten by zooplankton, which are eaten by small fish. Kelp is eaten by sea urchins, which are eaten by sea otters. Which statement correctly compares these food chains?",
+  "question": "Chain 1: Phytoplankton → Zooplankton → Small fish. Chain 2: Kelp → Sea urchin → Sea otter. Which statement correctly compares these food chains?",
   "answers": [
     "Both begin with organisms that capture energy through photosynthesis.",
     "Both begin with carnivores that obtain energy from other animals.",
@@ -854,7 +851,7 @@
   "id": "R02-S25",
   "record": "02",
   "difficulty": "standard",
-  "question": "Researchers observe that a caterpillar eats oak leaves, a spider eats caterpillars, and a songbird eats spiders. Three students propose different food chains: Model A: Oak → Caterpillar → Spider → Songbird. Model B: Oak → Spider → Caterpillar → Songbird. Model C: Songbird → Spider → Caterpillar → Oak. Which model correctly represents the direction of energy transfer?",
+  "question": "Caterpillars eat oak leaves, spiders eat caterpillars, and songbirds eat spiders. A: Oak→Caterpillar→Spider→Songbird. B: Oak→Spider→Caterpillar→Songbird. C: Songbird→Spider→Caterpillar→Oak. Which model is correct?",
   "answers": [
     "Model A, because its arrows follow the observed feeding relationships.",
     "Model B, because spiders are predators.",
