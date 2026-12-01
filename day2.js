@@ -1280,8 +1280,11 @@ researcherOptions.forEach(function (option) {
       return;
     }
 
-    const version = selected.value;
-    let researcherName = "";
+const isIndependentResume = selected.value === "independent-saved";
+
+const version = isIndependentResume ? "new" : selected.value;
+
+let researcherName = "";
 
     if (version === "a0" || version === "a1") {
 
@@ -1295,13 +1298,18 @@ researcherOptions.forEach(function (option) {
         return;
       }
 
-      researcherName = profile.name;
+researcherName = profile.name;
+} else if (isIndependentResume) {
+  if (!independentProfile) {
+    identificationFeedback.textContent =
+      "This saved research record is unavailable.";
+    return;
+  }
 
-    } else {
-
-      researcherName = newResearcherName.value.trim();
-
-    }
+  researcherName = independentProfile.name;
+} else {
+  researcherName = newResearcherName.value.trim();
+}
 
     if (!researcherName) {
       identificationFeedback.textContent =
