@@ -1321,7 +1321,18 @@ researcherName = profile.name;
 
       return;
     }
+// Confirm before replacing an existing independent researcher.
+if (version === "new" && !isIndependentResume && independentProfile) {
+  const confirmed = window.confirm(
+    `A saved investigation already exists for ${independentProfile.name}.\n\n` +
+    `Starting a new independent investigation will replace that saved investigation and its progress.\n\n` +
+    `Do you want to continue?`
+  );
 
+  if (!confirmed) {
+    return;
+  }
+}
     // Save the selected research identity for Day 2.
     localStorage.setItem(
       "alien-day2-selected-investigation",
