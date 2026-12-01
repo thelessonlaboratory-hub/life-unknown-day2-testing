@@ -306,7 +306,38 @@ function getOrCreateAsteroidAssignment() {
 
   return assignment;
 }
+// ==========================================
+// DAY 2 — EMERGENCY TARGETING ASSIST
+// ==========================================
 
+function initializeAsteroidAssist() {
+  const review = getDay2ReviewBanks();
+
+  if (!day2ResearchRecord || !review) return;
+
+  // Allocate one charge per failed Earth Record.
+  if (!Number.isInteger(day2ResearchRecord.asteroidAssistCharges)) {
+    day2ResearchRecord.asteroidAssistCharges =
+      review.banks.length;
+
+    saveDay2ResearchRecord();
+  }
+
+  updateAsteroidAssistDisplay();
+}
+
+function updateAsteroidAssistDisplay() {
+  const charges =
+    day2ResearchRecord.asteroidAssistCharges;
+
+  const status = document.getElementById(
+    "asteroidAssistStatus"
+  );
+
+  status.textContent = charges === 1
+    ? "1 CHARGE AVAILABLE"
+    : `${charges} CHARGES AVAILABLE`;
+}
 function evaluateAsteroidMission() {
   const assignment = day2ResearchRecord.asteroidAssignment;
   const answers = day2ResearchRecord.asteroidAnswers || [];
@@ -827,7 +858,7 @@ if (asteroidContinueButton && asteroidDefenseScreen) {
 const assignment = getOrCreateAsteroidAssignment();
 
 console.log("Asteroid Defense assignment:", assignment);
-
+initializeAsteroidAssist();
 if (assignment.length > 0) {
   displayAsteroidQuestion(assignment[0]);
 }
