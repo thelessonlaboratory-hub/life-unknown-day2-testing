@@ -505,7 +505,7 @@ setTimeout(() => {
   });
 
   asteroidInstructions.textContent =
-    "SELECT THE CORRECT TARGET";
+    "SELECT TARGET — CLICK OR PRESS A–D";
 
   asteroidShotInProgress = false;
 }, 2350);
@@ -593,7 +593,7 @@ if (nextIndex === -1) {
   randomizeAsteroidTargets();
 
   asteroidInstructions.textContent =
-    "SELECT THE CORRECT TARGET";
+    "SELECT TARGET — CLICK OR PRESS A–D";
 
   asteroidShotInProgress = false;
 }
