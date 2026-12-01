@@ -34,6 +34,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const a0Profile = loadDay1Profile("a0");
   const a1Profile = loadDay1Profile("a1");
+   // ==========================================
+// DAY 2 — INDEPENDENT RESEARCHER PROFILE
+// ==========================================
+
+const DAY2_INDEPENDENT_PROFILE_KEY =
+  "alien-day2-independent-profile-v1";
+
+function loadIndependentProfile() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(DAY2_INDEPENDENT_PROFILE_KEY)
+    );
+
+    if (
+      saved?.version === "new" &&
+      typeof saved.name === "string" &&
+      saved.name.trim()
+    ) {
+      return saved;
+    }
+
+  } catch (error) {
+    console.warn(
+      "Could not load independent researcher profile.",
+      error
+    );
+  }
+
+  return null;
+}
+
+function saveIndependentProfile(researcherName) {
+  localStorage.setItem(
+    DAY2_INDEPENDENT_PROFILE_KEY,
+    JSON.stringify({
+      version: "new",
+      name: researcherName
+    })
+  );
+}
+
+const independentProfile = loadIndependentProfile();
 
   // ==========================================
   // DAY 2 — PERSISTENT RESEARCH RECORD
