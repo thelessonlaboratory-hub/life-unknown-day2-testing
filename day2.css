@@ -4931,3 +4931,54 @@ top: -10px;
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
+/* ==========================================
+   ASTEROID — FALSE TARGET DISINTEGRATION
+   ========================================== */
+
+.asteroid-answer.false-target-disintegrating {
+  animation: falseTargetDisintegrate 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes falseTargetDisintegrate {
+  0% {
+    opacity: 1;
+    filter: brightness(1);
+    clip-path: inset(0);
+  }
+
+  15% {
+    opacity: 1;
+    filter: brightness(2.5) sepia(1)
+      saturate(6) hue-rotate(140deg);
+  }
+
+  30% {
+    opacity: 0.4;
+    clip-path: inset(8% 0 12% 0);
+  }
+
+  45% {
+    opacity: 1;
+    filter: brightness(3) sepia(1)
+      saturate(8) hue-rotate(140deg);
+    clip-path: inset(0);
+  }
+
+  60% {
+    opacity: 0.5;
+    clip-path: inset(20% 5% 15% 5%);
+  }
+
+  80% {
+    opacity: 0.2;
+    filter: brightness(2) blur(3px);
+    clip-path: inset(40% 10% 35% 10%);
+  }
+
+  100% {
+    opacity: 0;
+    filter: brightness(3) blur(6px);
+    clip-path: inset(50% 20% 50% 20%);
+  }
+}
