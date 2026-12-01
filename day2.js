@@ -842,7 +842,10 @@ function fireAsteroidLaser(target) {
       if (!currentAsteroidQuestion) return;
 
       asteroidShotInProgress = true;
-
+// Lock emergency targeting during combat and repairs.
+document.getElementById(
+  "asteroidTargetingAssist"
+).disabled = true;
       const isCorrect =
         index === currentAsteroidQuestion.correctAnswer;
 
