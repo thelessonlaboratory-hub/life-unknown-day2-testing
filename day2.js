@@ -478,11 +478,17 @@ asteroidInstructions.textContent =
 setTimeout(() => {
   fireAsteroidLaser(target);
 }, 400);
+
 // Activate digital disintegration.
 setTimeout(() => {
-  scatterAsteroidFragments(target);
   target.classList.add("false-target-disintegrating");
 }, 750);
+
+// Break the asteroid into fragments.
+setTimeout(() => {
+  scatterAsteroidFragments(target);
+  target.style.visibility = "hidden";
+}, 950);
 
 // Remove the false target after disintegration.
 setTimeout(() => {
