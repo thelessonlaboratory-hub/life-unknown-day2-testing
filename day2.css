@@ -5005,19 +5005,24 @@ top: -10px;
       saturate(6) hue-rotate(140deg);
   }
 
-  20% {
+  25% {
     opacity: 1;
   }
 
   65% {
-    opacity: 0.85;
+    transform:
+      translate(var(--fragment-x), var(--fragment-y))
+      rotate(var(--fragment-rotation))
+      scale(1);
+
+    opacity: 1;
   }
 
   100% {
     transform:
       translate(var(--fragment-x), var(--fragment-y))
       rotate(var(--fragment-rotation))
-      scale(0.4);
+      scale(0.8);
 
     opacity: 0;
     filter: brightness(2) blur(1px);
