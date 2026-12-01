@@ -686,6 +686,51 @@ document.getElementById(
 
  let asteroidShotInProgress = false;
  let asteroidExplosionTimer = null;
+   // ==========================================
+// DAY 2 — ASTEROID KEYBOARD TARGETING
+// ==========================================
+
+document.addEventListener("keydown", event => {
+
+  // Only allow keyboard targeting during Asteroid Defense.
+  const defenseScreen = document.getElementById(
+    "asteroidDefenseScreen"
+  );
+
+  if (!defenseScreen || defenseScreen.hidden) return;
+
+  // Prevent targeting during animations or repairs.
+  if (asteroidShotInProgress) return;
+  if (!currentAsteroidQuestion) return;
+
+  // Ignore held keys and keyboard shortcuts.
+  if (event.repeat) return;
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+  // Do not interfere with text entry.
+  if (
+    event.target.matches("input, textarea, select") ||
+    event.target.isContentEditable
+  ) return;
+
+  // Match the keyboard letter to an answer.
+  const answerIndex = ["a", "b", "c", "d"].indexOf(
+    event.key.toLowerCase()
+  );
+
+  if (answerIndex === -1) return;
+
+  const target = asteroidAnswerButtons[answerIndex];
+
+  // Prevent selection of eliminated or disabled targets.
+  if (!target || target.disabled) return;
+  if (target.style.visibility === "hidden") return;
+
+  event.preventDefault();
+
+  // Activate the existing answer selection system.
+  target.click();
+});
    document.getElementById(
   "asteroidTargetingAssist"
 ).addEventListener("click", eliminateFalseAsteroidTarget);
