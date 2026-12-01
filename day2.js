@@ -937,12 +937,10 @@ const assignment = getOrCreateAsteroidAssignment();
 
 console.log("Asteroid Defense assignment:", assignment);
 initializeAsteroidAssist();
-if (assignment.length > 0) {
-  displayAsteroidQuestion(assignment[0]);
-}
 
-// Randomize asteroid locations and illustrations.
-randomizeAsteroidTargets();
+if (assignment.length > 0) {
+  advanceAsteroidQuestion();
+}
 
 window.scrollTo(0, 0);
 
