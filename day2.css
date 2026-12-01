@@ -4982,3 +4982,44 @@ top: -10px;
     clip-path: inset(50% 20% 50% 20%);
   }
 }
+/* ==========================================
+   ASTEROID — DISINTEGRATION FRAGMENTS
+   ========================================== */
+
+.asteroid-disintegration-fragment {
+  position: absolute;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 30;
+
+  animation: asteroidFragmentScatter
+    0.8s ease-out forwards;
+}
+
+@keyframes asteroidFragmentScatter {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+    filter: brightness(2.5) sepia(1)
+      saturate(6) hue-rotate(140deg);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform:
+      translate(var(--fragment-x), var(--fragment-y))
+      rotate(var(--fragment-rotation))
+      scale(0.4);
+
+    opacity: 0;
+    filter: brightness(2) blur(1px);
+  }
+}
