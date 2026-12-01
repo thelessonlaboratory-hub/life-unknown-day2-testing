@@ -1211,7 +1211,20 @@ window.scrollTo(0, 0);
   if (a1Profile) {
     a1Name.textContent = a1Profile.name || "A1 Researcher";
   }
+// Display the saved independent Day 2 researcher.
+const independentOption = document.getElementById(
+  "day2IndependentOption"
+);
 
+const independentName = document.getElementById(
+  "day2IndependentName"
+);
+
+independentOption.hidden = !independentProfile;
+
+if (independentProfile) {
+  independentName.textContent = independentProfile.name;
+}
   // Reveal the name field for a new researcher.
   const researcherOptions = document.querySelectorAll(
     'input[name="day2Researcher"]'
