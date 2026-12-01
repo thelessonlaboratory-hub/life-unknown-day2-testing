@@ -880,7 +880,7 @@
   "id": "R03-S02",
   "record": "03",
   "difficulty": "standard",
-  "question": "Researchers document these feeding relationships: Mice eat grass seeds; rabbits eat grass; snakes eat mice; hawks eat both mice and snakes. Which set of arrows should appear in the food web?",
+ "question": "Mice eat grass seeds; rabbits eat grass; snakes eat mice; hawks eat mice and snakes. Which set of arrows correctly represents these relationships?",
   "answers": [
     "Grass → Mouse;   Grass → Rabbit;   Mouse → Snake;   Mouse → Hawk;   Snake → Hawk",
     "Grass → Mouse;   Rabbit → Grass;   Snake → Mouse;   Hawk → Snake",
@@ -908,7 +908,7 @@
   "id": "R03-S04",
   "record": "03",
   "difficulty": "standard",
-  "question": "A student constructs a food web using these observations: Grasshoppers eat grass; mice eat grass seeds; frogs eat grasshoppers; snakes eat both mice and frogs. The model already includes: Grass → Grasshopper;   Grass → Mouse;   Grasshopper → Frog;   Mouse → Snake. Which additional arrow is needed to complete the food web?",
+  "question": "Model: Grass→Grasshopper→Frog; Grass→Mouse→Snake. Observations support all existing arrows, but snakes also eat frogs. Which arrow completes the food web?",
   "answers": [
     "Snake → Grass",
     "Mouse → Frog",
@@ -922,7 +922,7 @@
   "id": "R03-S05",
   "record": "03",
   "difficulty": "standard",
-  "question": "A food web shows that caterpillars eat oak leaves and songbirds eat caterpillars. A student wants to add a direct arrow from the oak tree to the songbird. Which observation would best justify adding this arrow?",
+"question": "A food web shows Oak→Caterpillar→Songbird. Which observation would justify adding a direct arrow from the oak tree to the songbird?",
   "answers": [
     "Songbirds build nests in oak trees.",
     "Songbirds eat acorns produced by the oak tree.",
@@ -1050,7 +1050,7 @@
   "id": "R03-S14",
   "record": "03",
   "difficulty": "standard",
-  "question": "Scientists record these feeding relationships: Zooplankton eat phytoplankton; small fish eat zooplankton; large fish eat small fish; large fish also eat zooplankton. How many arrows are needed to represent all these feeding relationships?",
+ "question": "Zooplankton eat phytoplankton; small fish eat zooplankton; large fish eat both small fish and zooplankton. How many arrows represent all these relationships?",
   "answers": [
     "Two",
     "Three",
@@ -1074,12 +1074,11 @@
   "correctAnswer": 2,
   "explanation": "Evidence of an additional food source requires another feeding connection in the food web."
 },
-
 {
   "id": "R03-S16",
   "record": "03",
   "difficulty": "standard",
-  "question": "Scientists observe these feeding relationships: Grasshoppers eat grass; frogs eat grasshoppers; snakes eat frogs; hawks eat snakes. A student's food web shows: Grass → Grasshopper → Frog → Hawk. Which organism is missing from the model?",
+ "question": "Grasshoppers eat grass; frogs eat grasshoppers; snakes eat frogs; hawks eat snakes. A student models Grass→Grasshopper→Frog→Hawk. Which organism is missing?",
   "answers": [
     "Rabbit",
     "Mouse",
@@ -1121,7 +1120,7 @@
   "id": "R03-S19",
   "record": "03",
   "difficulty": "standard",
-  "question": "Two students construct food webs using the same feeding observations. Model A includes every observed feeding relationship. Model B includes only the longest food chain. Which model better represents the ecosystem?",
+  "question": "Model A includes every observed feeding relationship. Model B includes only the longest food chain. Which model better represents the ecosystem?",
   "answers": [
     "Model A, because it includes all observed energy-transfer pathways.",
     "Model B, because longer food chains transfer more energy.",
@@ -1150,7 +1149,7 @@
   "id": "R03-S21",
   "record": "03",
   "difficulty": "standard",
-  "question": "Scientists observe these feeding relationships: Grass → Rabbit → Fox; Grass → Grasshopper → Frog → Snake; Rabbit → Snake. Why is a food web more useful than a single food chain for representing these observations?",
+  "question": "Grass→Rabbit→Fox; Grass→Grasshopper→Frog→Snake; Rabbit→Snake. Why is a food web more useful than a single food chain for representing these relationships?",
   "answers": [
     "It shows that energy moves in a cycle between organisms.",
     "It shows multiple connected pathways through which energy transfers.",
@@ -1164,7 +1163,7 @@
   "id": "R03-S22",
   "record": "03",
   "difficulty": "standard",
-  "question": "Scientists observe that insects eat leaves, birds eat insects, and hawks eat birds. A student constructs this model: Leaves → Insects → Birds → Hawks. Which evaluation of the model is most accurate?",
+  "question": "Insects eat leaves, birds eat insects, and hawks eat birds. A student models Leaves→Insects→Birds→Hawks. Which evaluation is most accurate?",
   "answers": [
     "The model is incorrect because leaves are not living organisms.",
     "The model is correct because arrows point toward organisms receiving energy.",
@@ -1221,7 +1220,7 @@
   "id": "R03-A01",
   "record": "03",
   "difficulty": "advanced",
-  "question": "Scientists observe that a species of deer normally eats grasses and shrubs. During severe droughts, however, the deer also consume cactus tissue. Should the cactus-to-deer feeding relationship be included in a food web?",
+ "question": "Deer normally eat grasses and shrubs but also consume cactus during severe droughts. Should the cactus-to-deer relationship be included in a food web?",
   "answers": [
     "No, because food webs should include only an organism's preferred food sources.",
     "Yes, because the relationship has been observed, even if it occurs only under certain conditions.",
@@ -1235,7 +1234,7 @@
   "id": "R03-A02",
   "record": "03",
   "difficulty": "advanced",
-  "question": "A student constructs an urban food web showing rats, cockroaches, pigeons, and other organisms consuming discarded food from trash. The student argues that the food web does not need producers because its energy comes from garbage. Which response best evaluates this claim?",
+ "question": "Rats, cockroaches, and pigeons consume discarded food. A student claims their urban food web needs no producers because energy comes from garbage. Evaluate this claim.",
   "answers": [
     "The student is correct because trash replaces producers in urban ecosystems.",
     "The student is correct because decomposers can create energy from discarded food.",
@@ -1263,7 +1262,7 @@
   "id": "R03-A04",
   "record": "03",
   "difficulty": "advanced",
-  "question": "Researchers observe that a species of bird eats insects during spring and berries during autumn. A food web constructed using only spring observations shows: Insect → Bird. Which conclusion is most scientifically justified?",
+"question": "A bird eats insects in spring and berries in autumn. A food web based on spring observations shows Insect→Bird. Which conclusion is most scientifically justified?",
   "answers": [
     "The model is incorrect because birds cannot eat both insects and berries.",
     "The model accurately represents spring feeding observations but does not represent the bird's full annual diet.",
@@ -1277,7 +1276,7 @@
   "id": "R03-A05",
   "record": "03",
   "difficulty": "advanced",
-  "question": "Scientists observe these relationships in a pond: Algae are eaten by snails and insect larvae; snails are eaten by fish; insect larvae are eaten by fish and frogs; frogs are eaten by herons; fish are also eaten by herons. How many arrows are needed to represent every observed feeding relationship?",
+"question": "Snails and insect larvae eat algae; fish eat snails and larvae; frogs eat larvae; herons eat frogs and fish. How many arrows represent all relationships?",
   "answers": [
     "Five",
     "Six",
