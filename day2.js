@@ -1343,9 +1343,58 @@ if (version === "new" && !isIndependentResume && independentProfile) {
       "alien-day2-researcher-name",
       researcherName
     );
-// Remember the active independent researcher.
-if (version === "new") {
-  saveIndependentProfile(researcherName);
+// Create a fresh investigation or resume a saved one.
+if (version === "new" && !isIndependentResume) {
+
+  const newRecord = createDay2ResearchRecord(
+    version,
+    researcherName
+  );
+
+  const newRecordKey = getDay2RecordKey(
+    version,
+    researcherName
+  );
+
+  // Save the new investigation before removing the old one.
+  try {
+    localStorage.setItem(
+      newRecordKey,
+      JSON.stringify(newRecord)
+    );
+
+    saveIndependentProfile(researcherName);
+
+  } catch (error) {
+    identificationFeedback.textContent =
+      "Unable to save the new investigation. Please try again.";
+
+    console.error(error);
+    return;
+  }
+
+  // Remove the previous independent investigation
+  // if it belongs to a different researcher name.
+  if (
+    independentProfile &&
+    independentProfile.name !== researcherName
+  ) {
+    localStorage.removeItem(
+      getDay2RecordKey("new", independentProfile.name)
+    );
+  }
+
+  day2ResearchRecord = newRecord;
+
+} else {
+
+  // Resume an existing investigation.
+  day2ResearchRecord = loadDay2ResearchRecord(
+    version,
+    researcherName
+  );
+
+}
 }
     // Load or create this researcher's Day 2 record.
     day2ResearchRecord = loadDay2ResearchRecord(
