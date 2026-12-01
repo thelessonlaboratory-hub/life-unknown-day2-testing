@@ -4550,10 +4550,14 @@ transform-origin: center center;
   background: #176d98;
   box-shadow: 0 0 12px rgba(89, 220, 255, 0.55);
 }
-
-.asteroid-assist-button:disabled {
-  opacity: 0.65;
+.asteroid-assist-button:disabled,
+.asteroid-assist-button:disabled:hover {
+  opacity: 0.45;
   cursor: not-allowed;
+  background: #102d40;
+  box-shadow: none;
+  transform: none;
+  filter: none;
 }
 
 .asteroid-assist-status {
