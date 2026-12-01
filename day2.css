@@ -4994,7 +4994,7 @@ top: -10px;
   z-index: 30;
 
   animation: asteroidFragmentScatter
-    0.8s ease-out forwards;
+    0.6s ease-out forwards;
 }
 
 @keyframes asteroidFragmentScatter {
