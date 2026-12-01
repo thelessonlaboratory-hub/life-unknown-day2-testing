@@ -812,6 +812,7 @@
   "record": "02",
   "difficulty": "standard",
   "question": "Beetles eat fallen leaves, shrews eat beetles, and owls eat shrews. A student models: Fallen leaves→Beetle→Owl→Shrew. Which correction is needed?",
+  "answers": [
     "Reverse every arrow in the model.",
     "Switch the positions of the owl and shrew.",
     "Remove the beetle because it consumes dead material.",
@@ -895,7 +896,7 @@
   "id": "R03-S03",
   "record": "03",
   "difficulty": "standard",
-  "question": "How many different food chains connect algae to fish in this food web?",
+    "question": "Algae → Snail → Fish; Algae → Zooplankton → Fish. How many food chains connect algae to fish?",
   "answers": [
     "One",
     "Two",
@@ -903,7 +904,7 @@
     "Four"
   ],
   "correctAnswer": 1,
-  "explanation": "Algae → Snail → Fish; Algae → Zooplankton → Fish. How many food chains connect algae to fish?"
+    "explanation": "Energy can reach fish through two distinct food chains: one through snails and one through zooplankton."
 },
 {
   "id": "R03-S04",
@@ -1582,7 +1583,7 @@
     "Mice will decrease because caterpillars are their primary food source."
   ],
   "correctAnswer": 0,
-  "explanation": "explanation": "Fewer caterpillars may reduce food availability for songbirds. Effects on other populations depend on additional ecological relationships."
+    "explanation": "Fewer caterpillars may reduce food availability for songbirds. Effects on other populations depend on additional ecological relationships."
 },
 {
   "id": "R04-A02",
