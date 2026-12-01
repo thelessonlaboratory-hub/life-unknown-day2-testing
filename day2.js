@@ -338,6 +338,56 @@ function updateAsteroidAssistDisplay() {
     ? "1 CHARGE AVAILABLE"
     : `${charges} CHARGES AVAILABLE`;
 }
+   function eliminateFalseAsteroidTarget() {
+  if (!day2ResearchRecord || !currentAsteroidQuestion) return;
+  if (asteroidShotInProgress) return;
+
+  const charges = day2ResearchRecord.asteroidAssistCharges;
+
+  if (charges <= 0) return;
+
+  // Initialize the saved targeting assistance history.
+  if (!day2ResearchRecord.asteroidAssistUsed) {
+    day2ResearchRecord.asteroidAssistUsed = {};
+  }
+
+  const questionId = currentAsteroidQuestion.id;
+
+  // Allow only one charge per question.
+  if (Object.hasOwn(
+    day2ResearchRecord.asteroidAssistUsed,
+    questionId
+  )) return;
+
+  // Identify the three incorrect answers.
+  const incorrectIndices = [0, 1, 2, 3].filter(
+    index => index !== currentAsteroidQuestion.correctAnswer
+  );
+
+  // Randomly select one incorrect answer.
+  const eliminatedIndex =
+    shuffleAsteroidOptions(incorrectIndices)[0];
+
+  // Save the eliminated answer and spend one charge.
+  day2ResearchRecord.asteroidAssistUsed[questionId] =
+    eliminatedIndex;
+
+  day2ResearchRecord.asteroidAssistCharges -= 1;
+
+  saveDay2ResearchRecord();
+
+  // Remove the false target.
+  asteroidAnswerButtons[eliminatedIndex].style.visibility =
+    "hidden";
+
+  asteroidAnswerButtons[eliminatedIndex].disabled = true;
+
+  updateAsteroidAssistDisplay();
+
+  document.getElementById(
+    "asteroidTargetingAssist"
+  ).disabled = true;
+}
 function evaluateAsteroidMission() {
   const assignment = day2ResearchRecord.asteroidAssignment;
   const answers = day2ResearchRecord.asteroidAnswers || [];
@@ -449,7 +499,29 @@ if (nextIndex === -1) {
     `${(completedQuestions / totalQuestions) * 100}%`;
 
     currentAsteroidQuestion = question;
+// Restore targeting assistance for this question.
+const assistHistory =
+  day2ResearchRecord.asteroidAssistUsed || {};
 
+const assistAlreadyUsed =
+  Object.hasOwn(assistHistory, question.id);
+
+asteroidAnswerButtons.forEach((button, index) => {
+  const eliminated =
+    assistAlreadyUsed &&
+    assistHistory[question.id] === index;
+
+  button.style.visibility =
+    eliminated ? "hidden" : "visible";
+
+  button.disabled = eliminated;
+});
+
+document.getElementById(
+  "asteroidTargetingAssist"
+).disabled =
+  day2ResearchRecord.asteroidAssistCharges <= 0 ||
+  assistAlreadyUsed;
     const questionDisplay =
       document.getElementById("asteroidQuestionText");
 
@@ -492,6 +564,9 @@ if (nextIndex === -1) {
 
  let asteroidShotInProgress = false;
  let asteroidExplosionTimer = null;
+   document.getElementById(
+  "asteroidTargetingAssist"
+).addEventListener("click", eliminateFalseAsteroidTarget);
 
  function explodeAsteroid(target) {
    const cockpit = document.querySelector(
