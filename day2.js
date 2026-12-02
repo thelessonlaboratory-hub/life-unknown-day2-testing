@@ -2697,14 +2697,24 @@ record03Cards.forEach((card) => {
   // ==========================================
 
   let record03SelectedPosition = null;
-     function saveRecord03Draft() {
+  function saveRecord03Draft() {
     if (!day2ResearchRecord) return;
-    if (record03Stage !== "initial") return;
 
     const record = day2ResearchRecord.records["03"];
 
-    record.draftPlacements =
-      structuredClone(record03Placements);
+    if (record03Stage === "initial") {
+
+      record.draftPlacements =
+        structuredClone(record03Placements);
+
+    } else if (record03Stage === "revised") {
+
+      record.revisedDraftPlacements =
+        structuredClone(record03Placements);
+
+    } else {
+      return;
+    }
 
     record.hintUsed = record03HintUsed;
 
@@ -2906,7 +2916,20 @@ record03Stage = saved.stage === "complete"
     : saved.stage === "restoring"
       ? "restoring"
       : "initial";
+// Restore unfinished revised placements when available.
+if (
+  record03Stage === "revised" &&
+  saved.revisedDraftPlacements
+) {
+  Object.keys(record03Placements).forEach((position) => {
+    delete record03Placements[position];
+  });
 
+  Object.assign(
+    record03Placements,
+    structuredClone(saved.revisedDraftPlacements)
+  );
+}
 // Restore final placements when available.
 if (record03Stage === "complete" && saved.finalPlacements) {
   Object.keys(record03Placements).forEach((position) => {
