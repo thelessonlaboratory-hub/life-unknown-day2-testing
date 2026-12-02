@@ -2697,6 +2697,19 @@ record03Cards.forEach((card) => {
   // ==========================================
 
   let record03SelectedPosition = null;
+     function saveRecord03Draft() {
+    if (!day2ResearchRecord) return;
+    if (record03Stage !== "initial") return;
+
+    const record = day2ResearchRecord.records["03"];
+
+    record.draftPlacements =
+      structuredClone(record03Placements);
+
+    record.hintUsed = record03HintUsed;
+
+    saveDay2ResearchRecord();
+  }
 
   function clearRecord03Selection() {
     record03SelectedCard = null;
@@ -2729,6 +2742,7 @@ record03Cards.forEach((card) => {
 
         clearRecord03Selection();
         updateRecord03Display();
+        saveRecord03Draft();
         return;
       }
 
@@ -2756,6 +2770,7 @@ record03Cards.forEach((card) => {
 
         clearRecord03Selection();
         updateRecord03Display();
+        saveRecord03Draft();
         return;
       }
 
@@ -2830,6 +2845,7 @@ record03SelectedPosition = null;
 
     // Keep the starting card in place.
     updateRecord03Display();
+         saveRecord03Draft();
   });
 
   updateRecord03Display();
@@ -2853,11 +2869,14 @@ record03SelectedPosition = null;
       delete record03Placements[position];
     });
 
-    // Restore the original submitted arrangement.
-    if (saved.initialPlacements) {
+    // Restore submitted work or the unfinished draft.
+    const savedPlacements =
+      saved.initialPlacements || saved.draftPlacements;
+
+    if (savedPlacements) {
       Object.assign(
         record03Placements,
-        structuredClone(saved.initialPlacements)
+        structuredClone(savedPlacements)
       );
     }
 
