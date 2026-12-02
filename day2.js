@@ -4467,6 +4467,14 @@ document.getElementById("record04ChainBuilder")
         record04SubmitChain.textContent =
           "Both Chains Submitted";
 record04Continue.hidden = false;
+                 // Lock organism selection after both submissions.
+        record04Diagram.querySelectorAll(
+          ".record04-organism"
+        ).forEach(button => {
+          button.disabled = true;
+        });
+
+        record04ClearChain.disabled = true;
       }
     });
   }
