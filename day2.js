@@ -1542,6 +1542,7 @@ beginEarthAssessment.addEventListener("click", () => {
     record01Card.addEventListener("click", () => {
       document.getElementById("earthArchive").hidden = true;
       record01Screen.hidden = false;
+       saveDay2Location("record01Screen");
       window.scrollTo(0, 0);
     });
   }
@@ -1564,7 +1565,7 @@ if (record02Card && record02Screen) {
   record02Card.addEventListener("click", () => {
     earthArchive.hidden = true;
     record02Screen.hidden = false;
-
+saveDay2Location("record02Screen");
     const saved = day2ResearchRecord?.records["02"];
     const activity1Submitted =
       saved?.stage === "activity2" ||
@@ -2161,6 +2162,7 @@ record02SubmitArrows.addEventListener("click", () => {
     record03Card.addEventListener("click", () => {
       earthArchive.hidden = true;
       record03Screen.hidden = false;
+       saveDay2Location("record03Screen");
       window.scrollTo(0, 0);
     });
   }
@@ -2895,10 +2897,13 @@ record.hintUsed = record03HintUsed;
       "archiveProgressFill"
     ).style.width = `${completedRecords * 25}%`;
 
-    // Return to the Earth Research Archive.
-    record03Screen.hidden = true;
-    earthArchive.hidden = false;
-    window.scrollTo(0, 0);
+// Return to the Earth Research Archive.
+record03Screen.hidden = true;
+earthArchive.hidden = false;
+
+saveDay2Location("earthArchive");
+
+window.scrollTo(0, 0);
 
     console.log("File 03 final submission saved:", {
       initialScore: record03InitialScore,
@@ -3242,11 +3247,14 @@ document.getElementById(
   const record01Return =
     document.getElementById("record01Return");
 
-  record01Return.addEventListener("click", () => {
-    record01Screen.hidden = true;
-    earthArchive.hidden = false;
-    window.scrollTo(0, 0);
-  });
+record01Return.addEventListener("click", () => {
+  record01Screen.hidden = true;
+  earthArchive.hidden = false;
+
+  saveDay2Location("earthArchive");
+
+  window.scrollTo(0, 0);
+});
 
   // ==========================================
   // RECORD 01 — INTERNAL ANSWER KEY
@@ -3725,10 +3733,13 @@ record01Return.hidden = false;
         "archiveProgressFill"
       ).style.width = `${completedRecords * 25}%`;
 
-      // Return to the Earth Research Archive.
-      record01Screen.hidden = true;
-      earthArchive.hidden = false;
-      window.scrollTo(0, 0);
+// Return to the Earth Research Archive.
+record01Screen.hidden = true;
+earthArchive.hidden = false;
+
+saveDay2Location("earthArchive");
+
+window.scrollTo(0, 0);
 
       return;
     }
@@ -4484,6 +4495,7 @@ if (record04QuibIntroduction && record04Activity1 && record04BeginAssessment) {
     record04Card.addEventListener("click", () => {
       earthArchive.hidden = true;
       record04Screen.hidden = false;
+       saveDay2Location("record04Screen");
 
       requestAnimationFrame(drawRecord04Arrows);
       window.scrollTo(0, 0);
@@ -4700,11 +4712,13 @@ record.proficient = record.totalScore >= 7;
           "SUBMIT TO ARCHIVIST QUIB FOR REVIEW →";
       }
 
-      // Return to the Earth Research Archive.
-      document.getElementById("record04Screen").hidden = true;
-      document.getElementById("earthArchive").hidden = false;
+// Return to the Earth Research Archive.
+document.getElementById("record02Screen").hidden = true;
+document.getElementById("earthArchive").hidden = false;
 
-      window.scrollTo(0, 0);
+saveDay2Location("earthArchive");
+
+window.scrollTo(0, 0);
 
 
     });
