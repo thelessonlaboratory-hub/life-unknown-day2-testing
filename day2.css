@@ -5035,7 +5035,7 @@ top: -10px;
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin-right: auto;
+  margin-left: auto;
   padding: 10px 20px;
 
   background: transparent;
@@ -5051,7 +5051,16 @@ top: -10px;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
 }
+/* Position archive navigation inside the expedition header */
 
+#record02Screen > .day2-expedition-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-sizing: border-box;
+}
 #record02Screen #record02Return:hover {
   background: rgba(56, 189, 248, 0.12);
   border-color: #7dd3fc;
