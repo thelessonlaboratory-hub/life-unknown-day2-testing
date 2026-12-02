@@ -1154,7 +1154,7 @@ if (asteroidContinueButton && asteroidDefenseScreen) {
     document.getElementById("quibAsteroidScreen").hidden = true;
 
     asteroidDefenseScreen.hidden = false;
-
+saveDay2Location("asteroidDefenseScreen");
 // Retrieve the researcher's personalized question assignment.
 const assignment = getOrCreateAsteroidAssignment();
 
@@ -1198,10 +1198,12 @@ if (review.needsReview) {
 document.getElementById("quibAsteroidResearcherName2").textContent =
   document.getElementById("day2ResearcherName").textContent;
   quibAsteroidScreen.hidden = false;
+   saveDay2Location("quibAsteroidScreen");
 } else {
   document.getElementById("quibSuccessResearcherName").textContent =
   document.getElementById("day2ResearcherName").textContent;
   quibSuccessScreen.hidden = false;
+   saveDay2Location("quibSuccessScreen");
 }
 
 window.scrollTo(0, 0);
