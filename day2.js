@@ -1631,7 +1631,11 @@ saveDay2Location("record02Screen");
     const activity1Submitted =
       saved?.stage === "activity2" ||
       saved?.stage === "complete";
-
+// Resume an unfinished Activity 1.
+if (saved?.stage === "activity1") {
+  hamburgerContinue.click();
+  return;
+}
     if (activity1Submitted) {
       // Skip the introduction and completed Activity 1.
       document.querySelector(
@@ -1678,7 +1682,11 @@ hamburgerContinue.addEventListener("click", () => {
   hamburgerWorkspace.hidden = true;
   record02QuibTransmission.hidden = true;
   record02Activity1.hidden = false;
-
+// Remember that the researcher has begun Activity 1.
+if (day2ResearchRecord) {
+  day2ResearchRecord.records["02"].stage = "activity1";
+  saveDay2ResearchRecord();
+}
   // Switch the file header to the current activity.
   document.getElementById("record02Progress").textContent =
     "ACTIVITY 01 · REPAIR THE RECORDS";
