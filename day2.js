@@ -2288,7 +2288,24 @@ record02SubmitArrows.addEventListener("click", () => {
       window.scrollTo(0, 0);
     });
   }
+// ==========================================
+// RECORD 03 — RETURN TO EARTH RESEARCH ARCHIVE
+// ==========================================
 
+const record03Return = document.getElementById(
+  "record03Return"
+);
+
+record03Return.addEventListener("click", () => {
+
+  record03Screen.hidden = true;
+  earthArchive.hidden = false;
+
+  saveDay2Location("earthArchive");
+
+  window.scrollTo(0, 0);
+
+});
   // ==========================================
   // RECORD 03 — FIXED FOOD WEB ARROWS
   // ==========================================
