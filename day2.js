@@ -1454,7 +1454,45 @@ restoreRecord02Sequences();
 
     identificationFeedback.textContent = "";
     day2Identification.hidden = true;
+// Resume the researcher's last saved location.
+const savedScreen = day2ResearchRecord.currentScreen;
 
+const savedRecordCards = {
+  record01Screen: record01Card,
+  record02Screen: record02Card,
+  record03Screen: record03Card,
+  record04Screen: record04Card
+};
+
+// Resume an Earth Record using its existing navigation.
+if (savedRecordCards[savedScreen]) {
+
+  savedRecordCards[savedScreen].click();
+
+  console.log("Day 2 location restored:", savedScreen);
+
+  return;
+}
+
+// Resume an introduction screen or the archive.
+const resumableScreens = [
+  "day2Welcome",
+  "quibIntroduction",
+  "earthArchive"
+];
+
+if (resumableScreens.includes(savedScreen)) {
+
+  day2Welcome.hidden = savedScreen !== "day2Welcome";
+  quibIntroduction.hidden = savedScreen !== "quibIntroduction";
+  earthArchive.hidden = savedScreen !== "earthArchive";
+
+  console.log("Day 2 location restored:", savedScreen);
+
+  window.scrollTo(0, 0);
+
+  return;
+}
 if (skipIntroduction) {
   day2Welcome.hidden = true;
   quibIntroduction.hidden = true;
