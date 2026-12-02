@@ -1473,7 +1473,28 @@ if (savedRecordCards[savedScreen]) {
 
   return;
 }
+// Resume Archivist Quib's assessment transmissions.
+if (
+  savedScreen === "quibSuccessScreen" ||
+  savedScreen === "quibAsteroidScreen"
+) {
 
+  submitArchiveButton.click();
+
+  console.log("Day 2 location restored:", savedScreen);
+
+  return;
+}
+
+// Resume the Asteroid Defense mission.
+if (savedScreen === "asteroidDefenseScreen") {
+
+  asteroidContinueButton.click();
+
+  console.log("Day 2 location restored:", savedScreen);
+
+  return;
+}
 // Resume an introduction screen or the archive.
 const resumableScreens = [
   "day2Welcome",
