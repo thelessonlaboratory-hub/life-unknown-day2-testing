@@ -1663,9 +1663,24 @@ if (saved?.stage === "activity1") {
     window.scrollTo(0, 0);
   });
 }
+// ==========================================
+// RECORD 02 — RETURN TO EARTH RESEARCH ARCHIVE
+// ==========================================
 
+const record02Return = document.getElementById(
+  "record02Return"
+);
 
+record02Return.addEventListener("click", () => {
 
+  record02Screen.hidden = true;
+  earthArchive.hidden = false;
+
+  saveDay2Location("earthArchive");
+
+  window.scrollTo(0, 0);
+
+});
 /* FILE 02 — Navigate from Hamburger Incident to Activity 1 */
 
 const hamburgerContinue = document.getElementById("hamburgerContinue");
