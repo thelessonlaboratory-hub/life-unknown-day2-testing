@@ -89,14 +89,15 @@ const independentProfile = loadIndependentProfile();
     return `${DAY2_RECORD_PREFIX}:${version}:${encodeURIComponent(researcherName)}`;
   }
 
-  function createDay2ResearchRecord(version, researcherName) {
-    return {
-      version: 1,
-      researcher: {
-        name: researcherName,
-        day1Version: version
-      },
-      records: {
+function createDay2ResearchRecord(version, researcherName) {
+  return {
+    version: 1,
+    researcher: {
+      name: researcherName,
+      day1Version: version
+    },
+    currentScreen: null,
+    records: {
         "01": {
           stage: "initial",
           answers: {},
@@ -151,6 +152,19 @@ const independentProfile = loadIndependentProfile();
       console.warn("Could not save Day 2 research record.", error);
     }
   }
+   // ==========================================
+// DAY 2 — PERSISTENT SCREEN LOCATION
+// ==========================================
+
+function saveDay2Location(screenId) {
+  if (!day2ResearchRecord) return;
+
+  day2ResearchRecord.currentScreen = screenId;
+
+  saveDay2ResearchRecord();
+
+  console.log("Day 2 location saved:", screenId);
+}
 // ==========================================
 // DAY 2 — IDENTIFY ASTEROID REVIEW BANKS
 // ==========================================
