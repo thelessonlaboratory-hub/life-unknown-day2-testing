@@ -4530,9 +4530,13 @@ record04Continue.hidden = count < 2;
       ? "✓ RECORD SUBMITTED"
       : "◦ VERIFICATION PENDING";
 
-    // Restore saved population predictions.
-    const savedPredictions = saved?.predictions || [];
-    const predictionsComplete = saved?.activity2Complete === true;
+    // Restore submitted predictions or unfinished draft.
+    const predictionsComplete =
+      saved?.activity2Complete === true;
+
+    const savedPredictions = predictionsComplete
+      ? (saved?.predictions || [])
+      : (saved?.draftPredictions || []);
 
     document.querySelectorAll(
       "#record04Activity2 .record04-prediction-row"
@@ -4810,7 +4814,56 @@ if (directionCorrect) {
   const record04PredictionFeedback = document.getElementById(
     "record04PredictionFeedback"
   );
+  // FILE 04 — SAVE UNFINISHED POPULATION PREDICTIONS
 
+  function saveRecord04PredictionDraft() {
+    if (!day2ResearchRecord) return;
+
+    const record = day2ResearchRecord.records["04"];
+
+    if (record.submitted || record.activity2Complete) return;
+
+    const responses = [];
+
+    document.querySelectorAll(
+      "#record04Activity2 .record04-prediction-row"
+    ).forEach((row) => {
+
+      const report = row.closest(
+        ".record04-disturbance-report"
+      ).dataset.report;
+
+      const organism = row.dataset.organism;
+
+      const prediction = row.querySelector(
+        ".record04-prediction"
+      ).value;
+
+      const likelihood = row.querySelector(
+        ".record04-likelihood"
+      ).value;
+
+      responses.push({
+        report,
+        organism,
+        prediction,
+        likelihood
+      });
+    });
+
+    record.draftPredictions = responses;
+
+    saveDay2ResearchRecord();
+  }
+
+  document.querySelectorAll(
+    "#record04Activity2 .record04-prediction-row select"
+  ).forEach((select) => {
+    select.addEventListener(
+      "change",
+      saveRecord04PredictionDraft
+    );
+  });
   if (record04SubmitPredictions) {
     record04SubmitPredictions.addEventListener("click", () => {
 
