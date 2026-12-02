@@ -4629,7 +4629,24 @@ if (record04QuibIntroduction && record04Activity1 && record04BeginAssessment) {
   const record04Screen = document.getElementById(
     "record04Screen"
   );
+// ==========================================
+// RECORD 04 — RETURN TO EARTH RESEARCH ARCHIVE
+// ==========================================
 
+const record04Return = document.getElementById(
+  "record04Return"
+);
+
+record04Return.addEventListener("click", () => {
+
+  record04Screen.hidden = true;
+  earthArchive.hidden = false;
+
+  saveDay2Location("earthArchive");
+
+  window.scrollTo(0, 0);
+
+});
   if (record04Card && record04Screen) {
     record04Card.addEventListener("click", () => {
       earthArchive.hidden = true;
