@@ -4235,7 +4235,17 @@ if (day2ResearchRecord) {
   );
 
   let record04SelectedChain = [];
+  function saveRecord04ChainDraft() {
+    if (!day2ResearchRecord) return;
 
+    const record = day2ResearchRecord.records["04"];
+
+    if (record.submitted || record.activity1Complete) return;
+
+    record.draftChain = [...record04SelectedChain];
+
+    saveDay2ResearchRecord();
+  }
   function renderRecord04Chain() {
     if (!record04ChainDisplay) return;
 
@@ -4313,6 +4323,7 @@ if (day2ResearchRecord) {
 
         record04SelectedChain.push(name);
         renderRecord04Chain();
+                 saveRecord04ChainDraft();
       });
     });
   }
@@ -4321,6 +4332,7 @@ if (day2ResearchRecord) {
     record04ClearChain.addEventListener("click", () => {
       record04SelectedChain = [];
       renderRecord04Chain();
+      saveRecord04ChainDraft();
     });
   }
 
@@ -4419,6 +4431,7 @@ function isRecord04ChainCorrect(chain) {
         record.chains = structuredClone(
           record04SubmittedChains
         );
+                 record.draftChain = [];
 // Score each submitted food chain.
 // Award one point for each scientifically valid chain.
 record.chainScore = record04SubmittedChains.filter(
@@ -4471,8 +4484,13 @@ record04Continue.hidden = false;
       ? structuredClone(saved.chains).slice(0, 2)
       : [];
 
-    // Start with an empty, unsubmitted selection.
-    record04SelectedChain = [];
+    // Restore the unfinished food chain selection.
+    record04SelectedChain =
+      record04SubmittedChains.length < 2 &&
+      Array.isArray(saved?.draftChain)
+        ? [...saved.draftChain]
+        : [];
+
     renderRecord04Chain();
 
     const count = record04SubmittedChains.length;
