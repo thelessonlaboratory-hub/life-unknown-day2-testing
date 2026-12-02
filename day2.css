@@ -5037,7 +5037,7 @@ top: -10px;
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin-right: auto;
+  margin-left: auto;
   padding: 10px 20px;
 
   background: transparent;
