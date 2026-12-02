@@ -1769,7 +1769,20 @@ record02ArrowGroups.forEach((group) => {
       // Select the student's chosen direction.
       button.classList.add("selected");
       button.setAttribute("aria-pressed", "true");
+// Persist the student's unfinished arrow selection.
+if (day2ResearchRecord) {
+  const record = day2ResearchRecord.records["02"];
 
+  if (!record.arrowAnswers) {
+    record.arrowAnswers = {};
+  }
+
+  const key = `${group.dataset.chain}-${group.dataset.arrow}`;
+
+  record.arrowAnswers[key] = button.dataset.direction;
+
+  saveDay2ResearchRecord();
+}
       // Count completed relationships.
       const completed = document.querySelectorAll(
         "#record02Activity1 .record02-arrow-choice button.selected"
