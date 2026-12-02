@@ -945,51 +945,6 @@ body {
   background-color: #17374b;
   -webkit-text-fill-color: #ffffff;
 }
-
-
-/* ========================================
-   RECORD 01 — RETURN TO ARCHIVE BUTTON
-   ======================================== */
-
-#record01Return {
-  display: block;
-  width: 100%;
-  margin-top: 16px;
-  padding: 16px 24px;
-
-  background: #123449;
-  color: #e8faff;
-  border: 2px solid #79dce8;
-  border-radius: 10px;
-
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-align: center;
-
-  cursor: pointer;
-  transition: background 0.2s ease,
-              box-shadow 0.2s ease,
-              transform 0.2s ease;
-}
-
-#record01Return:hover {
-  background: #20546a;
-  box-shadow: 0 0 18px rgba(121, 220, 232, 0.35);
-  transform: translateY(-2px);
-}
-
-#record01Return:focus-visible {
-  outline: 3px solid #a5f5ff;
-  outline-offset: 3px;
-}
-
-#record01Return[hidden] {
-  display: none !important;
-}
-
-
 /* ========================================
    DAY 2 — INTRODUCTION NAVIGATION
    ======================================== */
