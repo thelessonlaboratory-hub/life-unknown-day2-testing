@@ -1804,7 +1804,28 @@ if (day2ResearchRecord) {
 const record02Sequences = document.querySelectorAll(
   "#record02Activity2 .record02-sequence"
 );
+// Persist the current arrangements of both food chains.
+function saveRecord02Sequences() {
+  if (!day2ResearchRecord) return;
 
+  const record = day2ResearchRecord.records["02"];
+
+  if (record.submitted) return;
+
+  const currentSequences = {};
+
+  record02Sequences.forEach((sequence) => {
+    const ecosystem = sequence.dataset.ecosystem;
+
+    currentSequences[ecosystem] = Array.from(
+      sequence.querySelectorAll(".record02-sequence-organism")
+    ).map(card => card.dataset.organism);
+  });
+
+  record.sequenceAnswers = currentSequences;
+
+  saveDay2ResearchRecord();
+}
 function restoreRecord02Sequences() {
   if (!day2ResearchRecord) return;
 
@@ -1913,7 +1934,7 @@ record02Sequences.forEach((sequence) => {
     // Clear selection.
     selectedCard.classList.remove("selected");
     selectedCard = null;
-
+saveRecord02Sequences();
   });
 
 });
@@ -1961,6 +1982,8 @@ record02ResetAll.addEventListener("click", () => {
       card.classList.remove("selected");
     });
   });
+
+  saveRecord02Sequences();
 });
 
 /* ========================================
