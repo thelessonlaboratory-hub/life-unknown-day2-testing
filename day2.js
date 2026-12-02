@@ -4634,7 +4634,10 @@ if (record04Continue && record04Activity2) {
     // Hide Activity 1 and reveal Activity 2.
     record04Activity1.hidden = true;
     record04Activity2.hidden = false;
-
+    if (day2ResearchRecord) {
+      day2ResearchRecord.records["04"].stage = "activity2";
+      saveDay2ResearchRecord();
+    }
     window.scrollTo(0, 0);
   });
 }
@@ -4658,7 +4661,10 @@ if (record04QuibIntroduction && record04Activity1 && record04BeginAssessment) {
     // Hide Quib's message and reveal the investigation.
     record04QuibIntroduction.hidden = true;
     record04Activity1.hidden = false;
-
+    if (day2ResearchRecord) {
+      day2ResearchRecord.records["04"].stage = "activity1";
+      saveDay2ResearchRecord();
+    }
     // Draw the food-web arrows after the diagram becomes visible.
     requestAnimationFrame(drawRecord04Arrows);
 
@@ -4697,7 +4703,35 @@ record04Return.addEventListener("click", () => {
       earthArchive.hidden = true;
       record04Screen.hidden = false;
        saveDay2Location("record04Screen");
+      const saved = day2ResearchRecord?.records["04"];
 
+      if (
+        saved?.stage === "activity2" ||
+        saved?.submitted === true
+      ) {
+
+        record04QuibIntroduction.hidden = true;
+        record04Activity1.hidden = false;
+        record04Activity2.hidden = true;
+
+        record04Continue.click();
+
+      } else if (
+        saved?.stage === "activity1" ||
+        saved?.chains?.length > 0
+      ) {
+
+        record04QuibIntroduction.hidden = true;
+        record04Activity1.hidden = false;
+        record04Activity2.hidden = true;
+
+      } else {
+
+        record04QuibIntroduction.hidden = false;
+        record04Activity1.hidden = true;
+        record04Activity2.hidden = true;
+
+      }
       requestAnimationFrame(drawRecord04Arrows);
       window.scrollTo(0, 0);
     });
