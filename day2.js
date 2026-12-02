@@ -2121,7 +2121,17 @@ record02ResetAll.disabled = true;
     "archiveProgressFill"
   ).style.width = `${completedRecords * 25}%`;
 
-// Return to the Earth Research Archive.
+    // Enable archive submission when all four records are complete.
+    const submitArchive = document.getElementById(
+      "submitArchive"
+    );
+
+    if (completedRecords === 4) {
+      submitArchive.disabled = false;
+      submitArchive.textContent =
+        "SUBMIT TO ARCHIVIST QUIB FOR REVIEW →";
+    }
+   // Return to the Earth Research Archive.
 document.getElementById("record02Screen").hidden = true;
 document.getElementById("earthArchive").hidden = false;
 
@@ -3080,7 +3090,16 @@ record.hintUsed = record03HintUsed;
     document.getElementById(
       "archiveProgressFill"
     ).style.width = `${completedRecords * 25}%`;
+    // Enable archive submission when all four records are complete.
+    const submitArchive = document.getElementById(
+      "submitArchive"
+    );
 
+    if (completedRecords === 4) {
+      submitArchive.disabled = false;
+      submitArchive.textContent =
+        "SUBMIT TO ARCHIVIST QUIB FOR REVIEW →";
+    }
 // Return to the Earth Research Archive.
 record03Screen.hidden = true;
 earthArchive.hidden = false;
@@ -3916,7 +3935,16 @@ record01Return.hidden = false;
       document.getElementById(
         "archiveProgressFill"
       ).style.width = `${completedRecords * 25}%`;
+    // Enable archive submission when all four records are complete.
+    const submitArchive = document.getElementById(
+      "submitArchive"
+    );
 
+    if (completedRecords === 4) {
+      submitArchive.disabled = false;
+      submitArchive.textContent =
+        "SUBMIT TO ARCHIVIST QUIB FOR REVIEW →";
+    }
 // Return to the Earth Research Archive.
 record01Screen.hidden = true;
 earthArchive.hidden = false;
