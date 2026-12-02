@@ -2726,8 +2726,11 @@ record03Cards.forEach((card) => {
 
   record03Slots.forEach((slot) => {
     slot.addEventListener("click", () => {
-// Prevent changes after final submission.
-    if (record03Stage === "complete") return;
+// Allow changes only during active reconstruction.
+    if (
+      record03Stage !== "initial" &&
+      record03Stage !== "revised"
+    ) return;
       const position = slot.dataset.position;
       const currentLetter = record03Placements[position];
 
