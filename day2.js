@@ -2001,11 +2001,13 @@ record02ResetAll.disabled = true;
     "archiveProgressFill"
   ).style.width = `${completedRecords * 25}%`;
 
-  // Return to the Earth Research Archive.
-  document.getElementById("record02Screen").hidden = true;
-  document.getElementById("earthArchive").hidden = false;
+// Return to the Earth Research Archive.
+document.getElementById("record02Screen").hidden = true;
+document.getElementById("earthArchive").hidden = false;
 
-  window.scrollTo(0, 0);
+saveDay2Location("earthArchive");
+
+window.scrollTo(0, 0);
 
 });
 
@@ -4713,7 +4715,7 @@ record.proficient = record.totalScore >= 7;
       }
 
 // Return to the Earth Research Archive.
-document.getElementById("record02Screen").hidden = true;
+document.getElementById("record04Screen").hidden = true;
 document.getElementById("earthArchive").hidden = false;
 
 saveDay2Location("earthArchive");
