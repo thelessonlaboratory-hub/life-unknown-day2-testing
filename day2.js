@@ -1453,15 +1453,20 @@ restoreRecord02Sequences();
     identificationFeedback.textContent = "";
     day2Identification.hidden = true;
 
-    if (skipIntroduction) {
-      day2Welcome.hidden = true;
-      quibIntroduction.hidden = true;
-      earthArchive.hidden = false;
-    } else {
-      day2Welcome.hidden = false;
-      quibIntroduction.hidden = true;
-      earthArchive.hidden = true;
-    }
+if (skipIntroduction) {
+  day2Welcome.hidden = true;
+  quibIntroduction.hidden = true;
+  earthArchive.hidden = false;
+
+  saveDay2Location("earthArchive");
+
+} else {
+  day2Welcome.hidden = false;
+  quibIntroduction.hidden = true;
+  earthArchive.hidden = true;
+
+  saveDay2Location("day2Welcome");
+}
 
     window.scrollTo(0, 0);
   }
@@ -1492,27 +1497,36 @@ restoreRecord02Sequences();
   const beginEarthAssessment =
     document.getElementById("beginEarthAssessment");
 
-  // Scene 1 → Scene 2: Meet Archivist Quib.
-  day2WelcomeContinue.addEventListener("click", () => {
-    day2Welcome.hidden = true;
-    quibIntroduction.hidden = false;
-    window.scrollTo(0, 0);
-  });
+// Scene 1 → Scene 2: Meet Archivist Quib.
+day2WelcomeContinue.addEventListener("click", () => {
+  day2Welcome.hidden = true;
+  quibIntroduction.hidden = false;
 
-  // Skip both introduction scenes.
-  day2WelcomeSkip.addEventListener("click", () => {
-    day2Welcome.hidden = true;
-    quibIntroduction.hidden = true;
-    earthArchive.hidden = false;
-    window.scrollTo(0, 0);
-  });
+  saveDay2Location("quibIntroduction");
 
-  // Scene 2 → Earth Research Archive.
-  beginEarthAssessment.addEventListener("click", () => {
-    quibIntroduction.hidden = true;
-    earthArchive.hidden = false;
-    window.scrollTo(0, 0);
-  });
+  window.scrollTo(0, 0);
+});
+
+// Skip both introduction scenes.
+day2WelcomeSkip.addEventListener("click", () => {
+  day2Welcome.hidden = true;
+  quibIntroduction.hidden = true;
+  earthArchive.hidden = false;
+
+  saveDay2Location("earthArchive");
+
+  window.scrollTo(0, 0);
+});
+
+// Scene 2 → Earth Research Archive.
+beginEarthAssessment.addEventListener("click", () => {
+  quibIntroduction.hidden = true;
+  earthArchive.hidden = false;
+
+  saveDay2Location("earthArchive");
+
+  window.scrollTo(0, 0);
+});
 
 
   // Open Earth Record 01
