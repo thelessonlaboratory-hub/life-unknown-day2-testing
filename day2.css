@@ -5029,9 +5029,11 @@ top: -10px;
     filter: brightness(2) blur(1px);
   }
 }
-/* Earth Record 02 — Archive return navigation */
+/* ========================================
+   EARTH RECORDS — SHARED ARCHIVE NAVIGATION
+   ======================================== */
 
-#record02Screen #record02Return {
+.archive-return-button {
   display: block;
   width: fit-content;
   max-width: 100%;
@@ -5051,17 +5053,19 @@ top: -10px;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
 }
+
+.archive-return-button:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: #7dd3fc;
+}
+
 /* Position archive navigation inside the expedition header */
 
-#record02Screen > .day2-expedition-header {
+.record-screen > .day2-expedition-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
   box-sizing: border-box;
-}
-#record02Screen #record02Return:hover {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: #7dd3fc;
 }
