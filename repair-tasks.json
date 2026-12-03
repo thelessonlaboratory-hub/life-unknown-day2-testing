@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "R01-W01",
+      "type": "wiring",
+      "record": "01",
+      "concept": "Feeding classifications",
+      "system": "LIFE SUPPORT CIRCUIT",
+      "reference": "Herbivores consume plants or algae. Carnivores consume animals. Omnivores consume both plant and animal matter.",
+      "instructions": "Reconnect each feeding classification to its correct definition.",
+      "data": {
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Herbivore",
+            "right": "Consumes plants or algae"
+          },
+          {
+            "id": "p2",
+            "left": "Carnivore",
+            "right": "Consumes animals"
+          },
+          {
+            "id": "p3",
+            "left": "Omnivore",
+            "right": "Consumes both plant and animal matter"
+          }
+        ]
+      }
+    }
+  ]
+}
