@@ -1176,7 +1176,13 @@ function openEmergencyRepairPanel() {
   document.getElementById(
     "resumeAsteroidDefense"
   ).disabled = true;
+  // Clear feedback from any previous repair.
+  const feedback = document.getElementById(
+    "repairTaskFeedback"
+  );
 
+  feedback.textContent = "";
+  feedback.classList.remove("correct", "incorrect");
   // Display the repair overlay.
   emergencyRepairOverlay.hidden = false;
 
@@ -1190,7 +1196,55 @@ function openEmergencyRepairPanel() {
 asteroidRepairButton.addEventListener("click", () => {
   openEmergencyRepairPanel();
 });
+// Restore the ship without advancing the assessment.
+function markEmergencyRepairRestored() {
 
+  if (!day2ResearchRecord?.pendingAsteroidRepair) {
+    return;
+  }
+
+  if (emergencyRepairOverlay.hidden) {
+    return;
+  }
+
+  // Repair the physical ship damage.
+  const cockpit = document.querySelector(
+    "#asteroidDefenseScreen .asteroid-cockpit"
+  );
+
+  const crack = document.getElementById(
+    "windshieldCrack"
+  );
+
+  crack.hidden = true;
+  crack.classList.remove("appearing");
+  cockpit.classList.remove("shaking");
+
+  // Activate the restored panel appearance.
+  emergencyRepairPanel.classList.add("restored");
+
+  document.getElementById(
+    "repairSystemStatusText"
+  ).textContent = "SYSTEM OPERATIONAL";
+
+  // Display successful repair feedback.
+  const feedback = document.getElementById(
+    "repairTaskFeedback"
+  );
+
+  feedback.classList.remove("incorrect");
+  feedback.classList.add("correct");
+
+  feedback.textContent =
+    "Repair successful. All affected systems restored.";
+
+  // Allow the student to resume when ready.
+  document.getElementById(
+    "resumeAsteroidDefense"
+  ).disabled = false;
+
+  console.log("Emergency repair successfully completed.");
+}
 // Complete the repair and return to asteroid defense.
 // Reserved for integration with successful repair tasks.
 function completeAsteroidRepair() {
@@ -1234,7 +1288,37 @@ function completeAsteroidRepair() {
   // Continue to the next assigned question.
   advanceAsteroidQuestion();
 }
+// Resume asteroid defense only after successful repair.
+const resumeAsteroidDefenseButton =
+  document.getElementById("resumeAsteroidDefense");
 
+resumeAsteroidDefenseButton.addEventListener(
+  "click",
+  () => {
+
+    if (!day2ResearchRecord?.pendingAsteroidRepair) {
+      return;
+    }
+
+    if (emergencyRepairOverlay.hidden) {
+      return;
+    }
+
+    if (!emergencyRepairPanel.classList.contains(
+      "restored"
+    )) {
+      return;
+    }
+
+    if (resumeAsteroidDefenseButton.disabled) {
+      return;
+    }
+
+    console.log("Resuming asteroid defense.");
+
+    completeAsteroidRepair();
+  }
+);
 function fireAsteroidLaser(target) {
   const cockpit = document.querySelector(
     "#asteroidDefenseScreen .asteroid-cockpit"
