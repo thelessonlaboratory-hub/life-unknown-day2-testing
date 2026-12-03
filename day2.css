@@ -5550,3 +5550,84 @@ top: -10px;
   }
 
 }
+/* ==========================================
+   FIX THE WIRING — CONNECTION STATES
+   ========================================== */
+
+/* SVG connection layer */
+
+.repair-wiring-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.repair-wiring-wire {
+  fill: none;
+  stroke: var(--wire-color, #38bdf8);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(
+    0 0 4px var(--wire-color, #38bdf8)
+  );
+}
+
+.repair-wiring-wire.temporary {
+  opacity: 0.8;
+}
+
+/* Selected terminal */
+
+.repair-wiring-terminal.selected,
+.repair-wiring-terminal.selected:hover {
+  border-color: var(--wire-color);
+  background: #20384b;
+  box-shadow:
+    0 0 0 1px var(--wire-color),
+    0 0 10px var(--wire-color);
+}
+
+.repair-wiring-terminal.selected
+.repair-wiring-port {
+  border-color: var(--wire-color);
+  box-shadow:
+    0 0 0 3px #20384b,
+    0 0 8px var(--wire-color);
+}
+
+.repair-wiring-terminal.selected
+.repair-wiring-port::after {
+  background: var(--wire-color);
+}
+
+/* Successfully connected terminal */
+
+.repair-wiring-terminal.matched,
+.repair-wiring-terminal.matched:disabled {
+  border-color: var(--wire-color);
+  background: #172b3c;
+  color: #e2edf5;
+  opacity: 1;
+  cursor: default;
+  box-shadow:
+    0 0 6px var(--wire-color);
+}
+
+.repair-wiring-terminal.matched
+.repair-wiring-port {
+  border-color: var(--wire-color);
+  background: #091521;
+  box-shadow:
+    0 0 0 3px #20384b,
+    0 0 6px var(--wire-color);
+}
+
+.repair-wiring-terminal.matched
+.repair-wiring-port::after {
+  background: var(--wire-color);
+}
