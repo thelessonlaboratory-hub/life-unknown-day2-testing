@@ -5024,3 +5024,360 @@ top: -10px;
   gap: 12px;
   box-sizing: border-box;
 }
+/* ========================================
+   DAY 2 — EMERGENCY SHIP REPAIR PANEL
+   ======================================== */
+
+/* Full-screen overlay */
+
+.emergency-repair-overlay[hidden] {
+  display: none !important;
+}
+
+.emergency-repair-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(3, 10, 18, 0.68);
+  backdrop-filter: blur(2px);
+}
+
+/* Main repair console */
+
+.emergency-repair-panel {
+  --repair-accent: #fbbf24;
+  --repair-status: #ef4444;
+
+  width: 100%;
+  max-width: 960px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+
+  padding: 24px;
+
+  border: 2px solid var(--repair-accent);
+  border-radius: 16px;
+
+  background: linear-gradient(
+    155deg,
+    #1b2b3b,
+    #101c29 55%,
+    #09131f
+  );
+
+  box-shadow:
+    0 0 35px rgba(0, 0, 0, 0.7),
+    inset 0 0 30px rgba(0, 0, 0, 0.25);
+
+  color: #edf7ff;
+
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+/* Emergency system header */
+
+.repair-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+
+  border-bottom: 1px solid #405366;
+}
+
+.repair-panel-eyebrow {
+  color: var(--repair-accent);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#emergencyRepairTitle {
+  margin: 6px 0 0;
+  color: #edf7ff;
+  font-size: clamp(18px, 2.5vw, 25px);
+  letter-spacing: 1px;
+}
+
+/* System status indicator */
+
+.repair-system-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 14px;
+
+  border: 1px solid #405366;
+  border-radius: 6px;
+  background: #09131f;
+
+  color: var(--repair-status);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.repair-status-light {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+  background: var(--repair-status);
+  box-shadow: 0 0 10px var(--repair-status);
+}
+
+/* Scientific reference */
+
+.repair-scientific-reference {
+  padding: 14px 18px;
+  margin-bottom: 16px;
+
+  border: 1px solid #315b73;
+  border-left: 4px solid #38bdf8;
+  border-radius: 8px;
+
+  background: #0c2030;
+}
+
+#repairReferenceTitle {
+  margin: 0 0 8px;
+  color: #7dd3fc;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+#repairReferenceText {
+  margin: 0;
+  color: #d7e8f3;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Shared interactive repair workspace */
+
+.repair-task-section {
+  padding: 18px;
+
+  border: 1px solid #405366;
+  border-radius: 10px;
+
+  background: #080f19;
+}
+
+#repairTaskTitle {
+  margin: 0 0 8px;
+
+  color: #edf7ff;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+#repairTaskInstructions {
+  margin: 0 0 14px;
+
+  color: #a9c2d4;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.repair-task-workspace {
+  position: relative;
+  min-height: 150px;
+}
+
+/* Immediate corrective feedback */
+
+.repair-task-feedback {
+  min-height: 38px;
+  padding: 10px 4px;
+
+  color: #b9d5e6;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.repair-task-feedback.correct {
+  color: #86efac;
+}
+
+.repair-task-feedback.incorrect {
+  color: #fcd38d;
+}
+
+/* Repair progress indicators */
+
+.repair-progress {
+  padding: 12px 14px;
+
+  border: 1px solid #405366;
+  border-radius: 8px;
+
+  background: #0a1623;
+}
+
+.repair-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 10px;
+
+  color: #b9d5e6;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#repairProgressCount {
+  color: var(--repair-accent);
+}
+
+.repair-progress-indicators {
+  display: flex;
+  gap: 6px;
+}
+
+.repair-progress-indicator {
+  flex: 1;
+  height: 9px;
+
+  border: 1px solid #526475;
+  border-radius: 3px;
+
+  background: #283746;
+
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+.repair-progress-indicator.restored {
+  border-color: #4ade80;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+/* Resume asteroid defense button */
+
+.repair-resume-button {
+  display: block;
+  width: 100%;
+
+  margin-top: 16px;
+  padding: 14px 18px;
+
+  border: 1px solid #86efac;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    135deg,
+    #166534,
+    #15803d
+  );
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+
+.repair-resume-button:not(:disabled):hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.4);
+}
+
+.repair-resume-button:disabled {
+  border-color: #405366;
+  background: #253443;
+  color: #8294a5;
+  cursor: not-allowed;
+}
+
+.repair-resume-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Successfully restored system */
+
+.emergency-repair-panel.restored {
+  --repair-accent: #4ade80;
+  --repair-status: #4ade80;
+
+  box-shadow:
+    0 0 30px rgba(34, 197, 94, 0.25),
+    inset 0 0 20px rgba(34, 197, 94, 0.06);
+}
+
+/* Compact screens */
+
+@media (max-width: 700px),
+       (max-height: 750px) {
+
+  .emergency-repair-overlay {
+    padding: 12px;
+  }
+
+  .emergency-repair-panel {
+    max-height: calc(100vh - 24px);
+    padding: 16px;
+  }
+
+  .repair-panel-header {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .repair-scientific-reference {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .repair-task-section {
+    padding: 12px;
+  }
+
+  .repair-task-workspace {
+    min-height: 120px;
+  }
+
+  #repairReferenceText {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .emergency-repair-panel,
+  .repair-progress-indicator,
+  .repair-resume-button {
+    transition: none;
+  }
+}
