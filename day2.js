@@ -1812,7 +1812,361 @@ function renderWiringTask(task) {
     }
 
   }
+  // ==========================================
+  // DRAG-TO-CONNECT INTERACTION
+  // ==========================================
 
+  let wiringDrag = null;
+
+  let suppressWiringClick = false;
+
+  // Create a separate SVG layer for the moving wire.
+  const dragWireLayer = document.createElementNS(
+    svgNamespace,
+    "svg"
+  );
+
+  dragWireLayer.setAttribute(
+    "class",
+    "repair-wiring-connections repair-wiring-drag-layer"
+  );
+
+  dragWireLayer.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+  board.appendChild(dragWireLayer);
+
+  // Draw the wire between the starting port
+  // and the student's current pointer position.
+  function drawWiringDrag(clientX, clientY) {
+
+    if (!wiringDrag) return;
+
+    dragWireLayer.replaceChildren();
+
+    const layerRect =
+      dragWireLayer.getBoundingClientRect();
+
+    const portRect = wiringDrag.terminal
+      .querySelector(".repair-wiring-port")
+      .getBoundingClientRect();
+
+    const x1 =
+      portRect.left +
+      portRect.width / 2 -
+      layerRect.left;
+
+    const y1 =
+      portRect.top +
+      portRect.height / 2 -
+      layerRect.top;
+
+    const x2 = clientX - layerRect.left;
+
+    const y2 = clientY - layerRect.top;
+
+    const midpoint = (x1 + x2) / 2;
+
+    dragWireLayer.setAttribute(
+      "viewBox",
+      `0 0 ${layerRect.width} ${layerRect.height}`
+    );
+
+    const wire = document.createElementNS(
+      svgNamespace,
+      "path"
+    );
+
+    wire.setAttribute(
+      "d",
+      `M ${x1} ${y1}
+       C ${midpoint} ${y1},
+         ${midpoint} ${y2},
+         ${x2} ${y2}`
+    );
+
+    wire.setAttribute(
+      "class",
+      "repair-wiring-wire"
+    );
+
+    wire.style.setProperty(
+      "--wire-color",
+      getActiveWireColor()
+    );
+
+    dragWireLayer.appendChild(wire);
+
+  }
+
+  // Remove the moving wire and target highlights.
+  function clearWiringDragPreview() {
+
+    dragWireLayer.replaceChildren();
+
+    terminals.forEach(terminal => {
+
+      terminal.classList.remove("drag-target");
+
+      if (
+        !terminal.classList.contains("matched") &&
+        !terminal.classList.contains("selected")
+      ) {
+
+        terminal.style.removeProperty(
+          "--wire-color"
+        );
+
+      }
+
+    });
+
+    board.classList.remove("dragging");
+
+  }
+
+  // Identify an available terminal under the pointer.
+  function getWiringDropTarget(clientX, clientY) {
+
+    const element = document.elementFromPoint(
+      clientX,
+      clientY
+    );
+
+    const terminal = element?.closest(
+      ".repair-wiring-terminal"
+    );
+
+    if (
+      !terminal ||
+      !board.contains(terminal) ||
+      terminal.disabled ||
+      !wiringDrag ||
+      terminal.dataset.side ===
+        wiringDrag.terminal.dataset.side
+    ) {
+
+      return null;
+
+    }
+
+    return terminal;
+
+  }
+
+  // Prevent a completed drag from also triggering a click.
+  board.addEventListener("click", event => {
+
+    if (
+      suppressWiringClick &&
+      event.detail !== 0
+    ) {
+
+      event.preventDefault();
+
+      event.stopImmediatePropagation();
+
+      suppressWiringClick = false;
+
+    }
+
+  }, true);
+
+  // Register pointer interactions for each terminal.
+  terminals.forEach(terminal => {
+
+    terminal.addEventListener(
+      "pointerdown",
+      event => {
+
+        if (
+          terminal.disabled ||
+          wiringAttemptInProgress ||
+          wiringDrag ||
+          !event.isPrimary ||
+          event.button !== 0
+        ) return;
+
+        suppressWiringClick = false;
+
+        wiringDrag = {
+
+          terminal: terminal,
+
+          pointerId: event.pointerId,
+
+          startX: event.clientX,
+
+          startY: event.clientY,
+
+          active: false
+
+        };
+
+        terminal.setPointerCapture(
+          event.pointerId
+        );
+
+      }
+    );
+
+    terminal.addEventListener(
+      "pointermove",
+      event => {
+
+        if (
+          !wiringDrag ||
+          wiringDrag.pointerId !== event.pointerId
+        ) return;
+
+        const distance = Math.hypot(
+
+          event.clientX - wiringDrag.startX,
+
+          event.clientY - wiringDrag.startY
+
+        );
+
+        // Distinguish dragging from ordinary clicking.
+        if (!wiringDrag.active) {
+
+          if (distance < 8) return;
+
+          wiringDrag.active = true;
+
+          selectWiringTerminal(
+            wiringDrag.terminal
+          );
+
+          board.classList.add("dragging");
+
+        }
+
+        drawWiringDrag(
+          event.clientX,
+          event.clientY
+        );
+
+        // Remove the previous drop-target highlight.
+        terminals.forEach(button => {
+
+          button.classList.remove("drag-target");
+
+          if (
+            !button.classList.contains("matched") &&
+            !button.classList.contains("selected")
+          ) {
+
+            button.style.removeProperty(
+              "--wire-color"
+            );
+
+          }
+
+        });
+
+        const target = getWiringDropTarget(
+          event.clientX,
+          event.clientY
+        );
+
+        // Highlight either correct or incorrect targets.
+        if (target) {
+
+          target.classList.add("drag-target");
+
+          target.style.setProperty(
+            "--wire-color",
+            getActiveWireColor()
+          );
+
+        }
+
+      }
+    );
+
+    terminal.addEventListener(
+      "pointerup",
+      event => {
+
+        if (
+          !wiringDrag ||
+          wiringDrag.pointerId !== event.pointerId
+        ) return;
+
+        const source = wiringDrag.terminal;
+
+        const wasDragging = wiringDrag.active;
+
+        const target = wasDragging
+          ? getWiringDropTarget(
+              event.clientX,
+              event.clientY
+            )
+          : null;
+
+        wiringDrag = null;
+
+        clearWiringDragPreview();
+
+        // Allow ordinary clicks to work normally.
+        if (!wasDragging) return;
+
+        suppressWiringClick = true;
+
+        if (target) {
+
+          attemptWiringConnection(
+            source,
+            target
+          );
+
+        } else {
+
+          clearWiringSelection();
+
+        }
+
+      }
+    );
+
+    // Cancel an interrupted drag safely.
+    function cancelWiringDrag(event) {
+
+      if (
+        !wiringDrag ||
+        wiringDrag.pointerId !== event.pointerId
+      ) return;
+
+      const wasDragging = wiringDrag.active;
+
+      wiringDrag = null;
+
+      clearWiringDragPreview();
+
+      if (wasDragging) {
+
+        suppressWiringClick = true;
+
+        clearWiringSelection();
+
+      }
+
+    }
+
+    terminal.addEventListener(
+      "pointercancel",
+      cancelWiringDrag
+    );
+
+    terminal.addEventListener(
+      "lostpointercapture",
+      cancelWiringDrag
+    );
+
+  });
   // Enable click and keyboard-based connections.
   terminals.forEach(terminal => {
 
