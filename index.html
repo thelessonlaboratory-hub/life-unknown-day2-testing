@@ -2161,6 +2161,122 @@
 </div>
 
 </section>
+<!-- ========================================
+     DAY 2 — EMERGENCY SHIP REPAIR PANEL
+     ======================================== -->
 
+<div id="emergencyRepairOverlay"
+     class="emergency-repair-overlay"
+     hidden>
+
+  <section id="emergencyRepairPanel"
+           class="emergency-repair-panel"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="emergencyRepairTitle">
+
+    <!-- Emergency system header -->
+    <header class="repair-panel-header">
+
+      <div class="repair-header-text">
+
+        <div class="repair-panel-eyebrow">
+          ⚠ EMERGENCY REPAIR PANEL
+        </div>
+
+        <h2 id="emergencyRepairTitle">
+          SYSTEM MALFUNCTION
+        </h2>
+
+      </div>
+
+      <div id="repairSystemStatus"
+           class="repair-system-status"
+           role="status">
+
+        <span class="repair-status-light"
+              aria-hidden="true"></span>
+
+        <span id="repairSystemStatusText">
+          SYSTEM OFFLINE
+        </span>
+
+      </div>
+
+    </header>
+
+    <!-- Scientific reference -->
+    <section class="repair-scientific-reference"
+             aria-labelledby="repairReferenceTitle">
+
+      <h3 id="repairReferenceTitle">
+        SCIENTIFIC REFERENCE
+      </h3>
+
+      <p id="repairReferenceText">
+        Scientific repair instructions will appear here.
+      </p>
+
+    </section>
+
+    <!-- Shared interactive workspace -->
+    <section class="repair-task-section"
+             aria-labelledby="repairTaskTitle">
+
+      <h3 id="repairTaskTitle">
+        REPAIR TASK
+      </h3>
+
+      <p id="repairTaskInstructions">
+        Complete the repair to restore the damaged system.
+      </p>
+
+      <div id="repairTaskWorkspace"
+           class="repair-task-workspace">
+      </div>
+
+    </section>
+
+    <!-- Immediate corrective feedback -->
+    <div id="repairTaskFeedback"
+         class="repair-task-feedback"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <!-- Repair progress -->
+    <div class="repair-progress">
+
+      <div class="repair-progress-label">
+
+        <span id="repairProgressLabel">
+          REPAIR PROGRESS
+        </span>
+
+        <span id="repairProgressCount">
+          0 / 3
+        </span>
+
+      </div>
+
+      <div id="repairProgressIndicators"
+           class="repair-progress-indicators">
+      </div>
+
+    </div>
+
+    <!-- Student-controlled return to asteroid defense -->
+    <button id="resumeAsteroidDefense"
+            class="repair-resume-button"
+            type="button"
+            disabled>
+
+      RESUME ASTEROID DEFENSE →
+
+    </button>
+
+  </section>
+
+</div>
 </body>
 </html>
