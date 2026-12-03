@@ -713,7 +713,18 @@ if (nextIndex === -1) {
 
   asteroidInstructions.textContent = "MISSION COMPLETE";
 
-  evaluateAsteroidMission();
+  // Evaluate the mission only if results have not been saved.
+  if (
+    !day2ResearchRecord.asteroidResults ||
+    !["B", "C"].includes(day2ResearchRecord.studentPathway)
+  ) {
+    evaluateAsteroidMission();
+  } else {
+    console.log(
+      "Completed asteroid mission restored.",
+      day2ResearchRecord.studentPathway
+    );
+  }
 
   return;
 }
