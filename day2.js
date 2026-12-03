@@ -686,13 +686,21 @@ function restorePendingAsteroidRepair() {
   document.getElementById(
     "asteroidImpactWarning"
   ).hidden = false;
-  // Reopen an unfinished emergency repair automatically.
+   
+  // Automatically restore the saved repair stage.
   if (pending.stage === "in-progress") {
 
     openEmergencyRepairPanel();
 
     console.log("Unfinished emergency repair resumed.");
+
+  } else if (pending.stage === "completed") {
+
+    openEmergencyRepairPanel();
+
+    console.log("Completed emergency repair resumed.");
   }
+   
   console.log("Pending asteroid repair restored:", pending);
 
   return true;
@@ -1191,12 +1199,21 @@ function openEmergencyRepairPanel() {
   feedback.classList.remove("correct", "incorrect");
   // Display the repair overlay.
   emergencyRepairOverlay.hidden = false;
-  // Save that the student has entered the repair panel.
-  pending.stage = "in-progress";
 
-  saveDay2ResearchRecord();
+     // Preserve completed repairs when reopening the panel.
+  if (pending.stage === "completed") {
 
-  console.log("Repair stage saved:", pending.stage);
+    markEmergencyRepairRestored();
+
+  } else {
+
+    // Save that the student has entered the repair panel.
+    pending.stage = "in-progress";
+
+    saveDay2ResearchRecord();
+
+    console.log("Repair stage saved:", pending.stage);
+  }
   console.log(
     "Emergency repair panel opened:",
     day2ResearchRecord.pendingAsteroidRepair
@@ -1253,7 +1270,13 @@ function markEmergencyRepairRestored() {
   document.getElementById(
     "resumeAsteroidDefense"
   ).disabled = false;
+  // Save successful repair completion.
+  day2ResearchRecord.pendingAsteroidRepair.stage =
+    "completed";
 
+  saveDay2ResearchRecord();
+
+  console.log("Repair stage saved: completed");
   console.log("Emergency repair successfully completed.");
 }
 // Complete the repair and return to asteroid defense.
