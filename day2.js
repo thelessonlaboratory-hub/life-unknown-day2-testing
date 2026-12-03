@@ -926,8 +926,9 @@ document.getElementById(
     });
   }
 
-  loadAsteroidQuestionBank();
-   loadRepairTaskBank();
+loadAsteroidQuestionBank();
+
+const repairTaskBankReady = loadRepairTaskBank();
 
  // ==========================================
  // DAY 2 — ASTEROID TARGET SELECTION
@@ -1247,38 +1248,90 @@ emergencyRepairPanel.addEventListener(
   }
 );
 // Open the shared emergency repair panel.
-function openEmergencyRepairPanel() {
+async function openEmergencyRepairPanel() {
 
   // A repair must be associated with saved ship damage.
   if (!day2ResearchRecord?.pendingAsteroidRepair) {
     console.warn("No pending asteroid repair found.");
     return;
   }
-  // Retrieve the question responsible for the damage.
-  const pending = day2ResearchRecord.pendingAsteroidRepair;
+  // Retrieve the pending repair.
+  const pending =
+    day2ResearchRecord.pendingAsteroidRepair;
 
-  const question =
-    day2ResearchRecord.asteroidAssignment?.[
-      pending.questionIndex
-    ];
+  // Wait until the repair task bank has loaded.
+  await repairTaskBankReady;
 
-  if (!question) {
-    console.warn(
-      "Unable to retrieve the scientific repair reference."
-    );
+  // Confirm that the same repair is still pending.
+  if (
+    day2ResearchRecord?.pendingAsteroidRepair !== pending
+  ) {
     return;
   }
 
-  // Populate the scientific reference.
+  // TEMPORARY: Use the prototype wiring task.
+  // Replace with concept-specific task selection
+  // before final publication.
+  const task = repairTaskBank.find(
+    task => task.id === "R01-W01"
+  );
+
+  if (!task) {
+
+    console.error(
+      "Unable to retrieve the prototype repair task."
+    );
+
+    alert(
+      "Unable to load repair instructions. Please refresh and try again."
+    );
+
+    return;
+  }
+
+  // Populate the damaged system heading.
+  document.getElementById(
+    "emergencyRepairTitle"
+  ).textContent = task.system;
+
+  // Populate the task-specific scientific reference.
   document.getElementById(
     "repairReferenceText"
-  ).textContent = question.explanation;
+  ).textContent = task.reference;
+
+  // Populate the repair task title.
+  document.getElementById(
+    "repairTaskTitle"
+  ).textContent = "FIX THE WIRING";
+
+  // Populate the student instructions.
+  document.getElementById(
+    "repairTaskInstructions"
+  ).textContent = task.instructions;
+
+  // Clear any previous workspace content.
+  document.getElementById(
+    "repairTaskWorkspace"
+  ).replaceChildren();
+
+  // Initialize the repair progress count.
+  document.getElementById(
+    "repairProgressCount"
+  ).textContent =
+    `0 / ${task.data.pairs.length}`;
+
+  // Clear any previous progress indicators.
+  document.getElementById(
+    "repairProgressIndicators"
+  ).replaceChildren();
 
   console.log(
-    "Scientific repair reference loaded:",
-    question.id,
-    question.explanation
+    "Repair task loaded:",
+    task.id,
+    task.type,
+    task.concept
   );
+   
   // Initialize the damaged system appearance.
   emergencyRepairPanel.classList.remove("restored");
 
