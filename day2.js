@@ -1125,12 +1125,58 @@ const asteroidRepairButton = document.getElementById(
   "asteroidRepairButton"
 );
 
+const emergencyRepairOverlay = document.getElementById(
+  "emergencyRepairOverlay"
+);
+
+const emergencyRepairPanel = document.getElementById(
+  "emergencyRepairPanel"
+);
+
+// Open the shared emergency repair panel.
+function openEmergencyRepairPanel() {
+
+  // A repair must be associated with saved ship damage.
+  if (!day2ResearchRecord?.pendingAsteroidRepair) {
+    console.warn("No pending asteroid repair found.");
+    return;
+  }
+
+  // Initialize the damaged system appearance.
+  emergencyRepairPanel.classList.remove("restored");
+
+  document.getElementById(
+    "repairSystemStatusText"
+  ).textContent = "SYSTEM OFFLINE";
+
+  document.getElementById(
+    "resumeAsteroidDefense"
+  ).disabled = true;
+
+  // Display the repair overlay.
+  emergencyRepairOverlay.hidden = false;
+
+  console.log(
+    "Emergency repair panel opened:",
+    day2ResearchRecord.pendingAsteroidRepair
+  );
+}
+
+// Open the panel instead of automatically repairing the ship.
 asteroidRepairButton.addEventListener("click", () => {
+  openEmergencyRepairPanel();
+});
+
+// Complete the repair and return to asteroid defense.
+// Reserved for integration with successful repair tasks.
+function completeAsteroidRepair() {
+
   // Clear the saved repair requirement.
   if (day2ResearchRecord) {
     delete day2ResearchRecord.pendingAsteroidRepair;
     saveDay2ResearchRecord();
   }
+
   const cockpit = document.querySelector(
     "#asteroidDefenseScreen .asteroid-cockpit"
   );
@@ -1147,6 +1193,9 @@ asteroidRepairButton.addEventListener("click", () => {
     "asteroidImpactWarning"
   ).hidden = true;
 
+  // Close the emergency repair overlay.
+  emergencyRepairOverlay.hidden = true;
+
   // Restore the scientific targeting console.
   cockpit.querySelector(
     ".asteroid-console-heading"
@@ -1160,8 +1209,7 @@ asteroidRepairButton.addEventListener("click", () => {
 
   // Continue to the next assigned question.
   advanceAsteroidQuestion();
-
-});
+}
 
 function fireAsteroidLaser(target) {
   const cockpit = document.querySelector(
