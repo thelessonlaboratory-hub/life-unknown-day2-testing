@@ -1141,7 +1141,31 @@ function openEmergencyRepairPanel() {
     console.warn("No pending asteroid repair found.");
     return;
   }
+  // Retrieve the question responsible for the damage.
+  const pending = day2ResearchRecord.pendingAsteroidRepair;
 
+  const question =
+    day2ResearchRecord.asteroidAssignment?.[
+      pending.questionIndex
+    ];
+
+  if (!question) {
+    console.warn(
+      "Unable to retrieve the scientific repair reference."
+    );
+    return;
+  }
+
+  // Populate the scientific reference.
+  document.getElementById(
+    "repairReferenceText"
+  ).textContent = question.explanation;
+
+  console.log(
+    "Scientific repair reference loaded:",
+    question.id,
+    question.explanation
+  );
   // Initialize the damaged system appearance.
   emergencyRepairPanel.classList.remove("restored");
 
