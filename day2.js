@@ -1616,9 +1616,39 @@ function renderWiringTask(task) {
     );
 
   }
+  // Update the shared repair progress display.
+  function updateWiringProgress() {
 
-  // Validate a proposed connection.
+    const completed = matchedPairs.size;
 
+    const required = task.data.pairs.length;
+
+    document.getElementById(
+      "repairProgressCount"
+    ).textContent =
+      `${completed} / ${required}`;
+
+    const indicators = Array.from(
+      document.querySelectorAll(
+        "#repairProgressIndicators .repair-progress-indicator"
+      )
+    );
+
+    indicators.forEach((indicator, index) => {
+
+      indicator.classList.toggle(
+        "restored",
+        index < completed
+      );
+
+    });
+
+    console.log(
+      "Wiring repair progress:",
+      `${completed} / ${required}`
+    );
+
+  }
      // Validate a proposed connection.
   function attemptWiringConnection(first, second) {
 
@@ -1680,7 +1710,8 @@ function renderWiringTask(task) {
         "Connection restored.",
         true
       );
-
+      // Update progress after a successful connection.
+      updateWiringProgress();
       console.log(
         "Correct wiring connection:",
         pairId,
@@ -1688,6 +1719,28 @@ function renderWiringTask(task) {
         `${matchedPairs.size} / ${task.data.pairs.length}`
       );
 
+             // Restore the ship when every connection is complete.
+      if (
+        matchedPairs.size === task.data.pairs.length
+      ) {
+
+        markEmergencyRepairRestored();
+
+        document.getElementById(
+          "resumeAsteroidDefense"
+        ).focus({
+          preventScroll: true
+        });
+
+        console.log(
+          "Wiring repair completed:",
+          task.id
+        );
+
+        return;
+
+      }
+       
       // Preserve keyboard navigation.
       const nextTerminal = terminals.find(
         terminal => !terminal.disabled
@@ -2366,7 +2419,14 @@ async function openEmergencyRepairPanel() {
   if (pending.stage === "completed") {
 
     markEmergencyRepairRestored();
+    // Prevent interaction with an already completed task.
+    document.querySelectorAll(
+      "#repairTaskWorkspace .repair-wiring-terminal"
+    ).forEach(terminal => {
 
+      terminal.disabled = true;
+
+    });
   } else {
 
     // Save that the student has entered the repair panel.
