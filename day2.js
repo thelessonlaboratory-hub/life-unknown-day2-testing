@@ -614,7 +614,86 @@ function evaluateAsteroidMission() {
     day2ResearchRecord.studentPathway
   );
 }
+   // Restore unresolved asteroid damage after resuming.
+function restorePendingAsteroidRepair() {
+  const pending = day2ResearchRecord?.pendingAsteroidRepair;
+
+  if (!pending) return false;
+
+  const question =
+    day2ResearchRecord.asteroidAssignment[pending.questionIndex];
+
+  if (!question) {
+    console.warn("Pending asteroid repair question not found.");
+    return false;
+  }
+
+  // Restore the question responsible for the damage.
+  displayAsteroidQuestion(question);
+  randomizeAsteroidTargets();
+
+  // Prevent additional targeting until repair is complete.
+  asteroidShotInProgress = true;
+
+  asteroidAnswerButtons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === pending.selectedAnswer) {
+      button.style.visibility = "hidden";
+    }
+  });
+
+  document.getElementById(
+    "asteroidTargetingAssist"
+  ).disabled = true;
+
+  // Restore windshield damage.
+  const crack = document.getElementById("windshieldCrack");
+
+  crack.hidden = false;
+  crack.classList.remove("appearing");
+
+  // Hide the normal targeting console.
+  const cockpit = document.querySelector(
+    "#asteroidDefenseScreen .asteroid-cockpit"
+  );
+
+  cockpit.querySelector(
+    ".asteroid-console-heading"
+  ).hidden = true;
+
+  document.getElementById(
+    "asteroidQuestionText"
+  ).hidden = true;
+
+  asteroidInstructions.hidden = true;
+
+  // Restore scientific feedback.
+  document.getElementById(
+    "asteroidImpactExplanation"
+  ).textContent = question.explanation;
+
+  const correctIndex = question.correctAnswer;
+  const correctLetter = ["A", "B", "C", "D"][correctIndex];
+  const correctText = question.answers[correctIndex];
+
+  document.getElementById(
+    "asteroidImpactCorrect"
+  ).textContent =
+    `CORRECT ANSWER: ${correctLetter} — ${correctText}`;
+
+  // Restore the emergency feedback and repair button.
+  document.getElementById(
+    "asteroidImpactWarning"
+  ).hidden = false;
+
+  console.log("Pending asteroid repair restored:", pending);
+
+  return true;
+}
 function advanceAsteroidQuestion() {
+     // Resolve outstanding ship damage before advancing.
+  if (restorePendingAsteroidRepair()) return;
   const assignment = day2ResearchRecord.asteroidAssignment;
   const answers = day2ResearchRecord.asteroidAnswers || [];
 
