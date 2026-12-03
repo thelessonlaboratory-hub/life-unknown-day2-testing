@@ -1247,6 +1247,137 @@ emergencyRepairPanel.addEventListener(
     }
   }
 );
+
+   // ==========================================
+// DAY 2 — FIX THE WIRING
+// ==========================================
+
+// Generate matching terminals from repair task data.
+function renderWiringTask(task) {
+
+  const workspace = document.getElementById(
+    "repairTaskWorkspace"
+  );
+
+  workspace.replaceChildren();
+
+  // Create the wiring board.
+  const board = document.createElement("div");
+
+  board.className = "repair-wiring-board";
+
+  // Create the two terminal columns.
+  const leftColumn = document.createElement("div");
+
+  leftColumn.className =
+    "repair-wiring-column repair-wiring-left";
+
+  const rightColumn = document.createElement("div");
+
+  rightColumn.className =
+    "repair-wiring-column repair-wiring-right";
+
+  // Create column headings.
+  const leftHeading = document.createElement("h4");
+
+  leftHeading.className = "repair-wiring-heading";
+  leftHeading.textContent = "INPUT TERMINALS";
+
+  const rightHeading = document.createElement("h4");
+
+  rightHeading.className = "repair-wiring-heading";
+  rightHeading.textContent = "OUTPUT TERMINALS";
+
+  leftColumn.appendChild(leftHeading);
+  rightColumn.appendChild(rightHeading);
+
+  // Preserve the original input order.
+  const leftPairs = [...task.data.pairs];
+
+  // Shuffle the output terminals.
+  let rightPairs = shuffleAsteroidOptions(
+    task.data.pairs
+  );
+
+  // Prevent an entirely aligned set of answers.
+  if (
+    rightPairs.length > 1 &&
+    rightPairs.every(
+      (pair, index) => pair.id === leftPairs[index].id
+    )
+  ) {
+    rightPairs.push(rightPairs.shift());
+  }
+
+  // Generate a reusable terminal button.
+  function createTerminal(pair, side) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className =
+      `repair-wiring-terminal repair-wiring-terminal-${side}`;
+
+    button.dataset.pairId = pair.id;
+    button.dataset.side = side;
+
+    const label = document.createElement("span");
+
+    label.className = "repair-wiring-terminal-label";
+
+    label.textContent =
+      side === "left" ? pair.left : pair.right;
+
+    const port = document.createElement("span");
+
+    port.className = "repair-wiring-port";
+
+    port.setAttribute("aria-hidden", "true");
+
+    button.appendChild(label);
+    button.appendChild(port);
+
+    return button;
+  }
+
+  // Populate the input terminals.
+  leftPairs.forEach(pair => {
+
+    leftColumn.appendChild(
+      createTerminal(pair, "left")
+    );
+
+  });
+
+  // Populate the output terminals.
+  rightPairs.forEach(pair => {
+
+    rightColumn.appendChild(
+      createTerminal(pair, "right")
+    );
+
+  });
+
+  // Assemble the wiring board.
+  board.appendChild(leftColumn);
+  board.appendChild(rightColumn);
+
+  workspace.appendChild(board);
+
+  console.log(
+    "Wiring terminals rendered:",
+    {
+      task: task.id,
+      inputTerminals: leftPairs.length,
+      outputTerminals: rightPairs.length,
+      inputOrder: leftPairs.map(pair => pair.id),
+      outputOrder: rightPairs.map(pair => pair.id)
+    }
+  );
+
+}
+   
 // Open the shared emergency repair panel.
 async function openEmergencyRepairPanel() {
 
@@ -1314,6 +1445,11 @@ async function openEmergencyRepairPanel() {
     "repairTaskWorkspace"
   ).replaceChildren();
 
+     // Render the appropriate repair minigame.
+  if (task.type === "wiring") {
+    renderWiringTask(task);
+  }
+   
   // Initialize the repair progress count.
   document.getElementById(
     "repairProgressCount"
