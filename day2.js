@@ -1364,7 +1364,501 @@ function renderWiringTask(task) {
   board.appendChild(rightColumn);
 
   workspace.appendChild(board);
+  // Track the current wiring task state.
+  let selectedTerminal = null;
 
+  const matchedPairs = new Set();
+     // Assign wire colors in order of successful connection.
+  const wireColors = [
+    "#38bdf8", // Blue
+    "#facc15", // Yellow
+    "#f87171", // Red
+    "#c084fc"  // Purple
+  ];
+
+  const connectionColors = new Map();
+
+  let wiringAttemptInProgress = false;
+
+  function getActiveWireColor() {
+
+    return wireColors[
+      matchedPairs.size % wireColors.length
+    ];
+
+  }
+  // Create the SVG layer for visible wires.
+  const svgNamespace =
+    "http://www.w3.org/2000/svg";
+
+  const wireLayer = document.createElementNS(
+    svgNamespace,
+    "svg"
+  );
+
+  wireLayer.setAttribute(
+    "class",
+    "repair-wiring-connections"
+  );
+
+  wireLayer.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+  board.appendChild(wireLayer);
+
+  // Draw all successfully established connections.
+  function redrawWiringConnections() {
+
+    wireLayer.replaceChildren();
+
+    const layerRect =
+      wireLayer.getBoundingClientRect();
+
+    if (
+      layerRect.width === 0 ||
+      layerRect.height === 0
+    ) {
+      return;
+    }
+
+    wireLayer.setAttribute(
+      "viewBox",
+      `0 0 ${layerRect.width} ${layerRect.height}`
+    );
+
+    matchedPairs.forEach(pairId => {
+
+      const leftTerminal = terminals.find(
+        terminal =>
+          terminal.dataset.side === "left" &&
+          terminal.dataset.pairId === pairId
+      );
+
+      const rightTerminal = terminals.find(
+        terminal =>
+          terminal.dataset.side === "right" &&
+          terminal.dataset.pairId === pairId
+      );
+
+      if (!leftTerminal || !rightTerminal) {
+        return;
+      }
+
+      const leftPort = leftTerminal.querySelector(
+        ".repair-wiring-port"
+      );
+
+      const rightPort = rightTerminal.querySelector(
+        ".repair-wiring-port"
+      );
+
+      const leftRect =
+        leftPort.getBoundingClientRect();
+
+      const rightRect =
+        rightPort.getBoundingClientRect();
+
+      // Calculate the center of each connection port.
+      const x1 =
+        leftRect.left +
+        leftRect.width / 2 -
+        layerRect.left;
+
+      const y1 =
+        leftRect.top +
+        leftRect.height / 2 -
+        layerRect.top;
+
+      const x2 =
+        rightRect.left +
+        rightRect.width / 2 -
+        layerRect.left;
+
+      const y2 =
+        rightRect.top +
+        rightRect.height / 2 -
+        layerRect.top;
+
+      const midpoint = (x1 + x2) / 2;
+
+      const wire = document.createElementNS(
+        svgNamespace,
+        "path"
+      );
+
+      wire.setAttribute(
+        "d",
+        `M ${x1} ${y1}
+         C ${midpoint} ${y1},
+           ${midpoint} ${y2},
+           ${x2} ${y2}`
+      );
+
+      wire.setAttribute(
+        "class",
+        "repair-wiring-wire"
+      );
+
+      wire.style.setProperty(
+        "--wire-color",
+        connectionColors.get(pairId)
+      );
+
+      wireLayer.appendChild(wire);
+
+    });
+
+  }
+
+  // Redraw connections if the board changes size.
+  const wiringResizeObserver =
+    new ResizeObserver(() => {
+
+      redrawWiringConnections();
+
+    });
+
+  wiringResizeObserver.observe(board);
+
+  // Stop observing a board when it is replaced.
+  const wiringRemovalObserver =
+    new MutationObserver(() => {
+
+      if (!board.isConnected) {
+
+        wiringResizeObserver.disconnect();
+
+        wiringRemovalObserver.disconnect();
+
+      }
+
+    });
+
+  wiringRemovalObserver.observe(workspace, {
+    childList: true
+  });
+  const terminals = Array.from(
+    board.querySelectorAll(
+      ".repair-wiring-terminal"
+    )
+  );
+
+  const feedback = document.getElementById(
+    "repairTaskFeedback"
+  );
+
+  // Display feedback without affecting assessment scoring.
+  function showWiringFeedback(message, correct) {
+
+    feedback.classList.remove(
+      "correct",
+      "incorrect"
+    );
+
+    feedback.classList.add(
+      correct ? "correct" : "incorrect"
+    );
+
+    feedback.textContent = message;
+
+  }
+
+  // Clear the currently selected terminal.
+  function clearWiringSelection() {
+
+    terminals.forEach(terminal => {
+
+      terminal.classList.remove("selected");
+             if (!terminal.classList.contains("matched")) {
+
+        terminal.style.removeProperty(
+          "--wire-color"
+        );
+
+      }
+
+      terminal.setAttribute(
+        "aria-pressed",
+        "false"
+      );
+
+    });
+
+    selectedTerminal = null;
+
+  }
+
+  // Select an available terminal.
+  function selectWiringTerminal(terminal) {
+
+    clearWiringSelection();
+
+    selectedTerminal = terminal;
+
+    terminal.classList.add("selected");
+         terminal.style.setProperty(
+      "--wire-color",
+      getActiveWireColor()
+    );
+
+    terminal.setAttribute(
+      "aria-pressed",
+      "true"
+    );
+
+    feedback.textContent = "";
+
+    feedback.classList.remove(
+      "correct",
+      "incorrect"
+    );
+
+  }
+
+  // Validate a proposed connection.
+
+     // Validate a proposed connection.
+  function attemptWiringConnection(first, second) {
+
+    if (
+      wiringAttemptInProgress ||
+      first.disabled ||
+      second.disabled ||
+      first.dataset.side === second.dataset.side
+    ) {
+      return;
+    }
+
+    const color = getActiveWireColor();
+
+    const correct =
+      first.dataset.pairId ===
+      second.dataset.pairId;
+
+    clearWiringSelection();
+
+    // Highlight both terminals using the active wire color.
+    [first, second].forEach(terminal => {
+
+      terminal.style.setProperty(
+        "--wire-color",
+        color
+      );
+
+      terminal.classList.add("selected");
+
+    });
+
+    if (correct) {
+
+      const pairId = first.dataset.pairId;
+
+      connectionColors.set(pairId, color);
+
+      matchedPairs.add(pairId);
+
+      [first, second].forEach(terminal => {
+
+        terminal.classList.remove("selected");
+
+        terminal.classList.add("matched");
+
+        terminal.disabled = true;
+
+        terminal.setAttribute(
+          "aria-pressed",
+          "false"
+        );
+
+      });
+
+      redrawWiringConnections();
+
+      showWiringFeedback(
+        "Connection restored.",
+        true
+      );
+
+      console.log(
+        "Correct wiring connection:",
+        pairId,
+        color,
+        `${matchedPairs.size} / ${task.data.pairs.length}`
+      );
+
+      // Preserve keyboard navigation.
+      const nextTerminal = terminals.find(
+        terminal => !terminal.disabled
+      );
+
+      if (nextTerminal) {
+
+        nextTerminal.focus({
+          preventScroll: true
+        });
+
+      } else {
+
+        emergencyRepairPanel.focus({
+          preventScroll: true
+        });
+
+      }
+
+    } else {
+
+      wiringAttemptInProgress = true;
+
+      // Identify the two attempted connection ports.
+      const leftTerminal =
+        first.dataset.side === "left"
+          ? first
+          : second;
+
+      const rightTerminal =
+        first.dataset.side === "right"
+          ? first
+          : second;
+
+      const layerRect =
+        wireLayer.getBoundingClientRect();
+
+      const leftRect = leftTerminal
+        .querySelector(".repair-wiring-port")
+        .getBoundingClientRect();
+
+      const rightRect = rightTerminal
+        .querySelector(".repair-wiring-port")
+        .getBoundingClientRect();
+
+      const x1 =
+        leftRect.left +
+        leftRect.width / 2 -
+        layerRect.left;
+
+      const y1 =
+        leftRect.top +
+        leftRect.height / 2 -
+        layerRect.top;
+
+      const x2 =
+        rightRect.left +
+        rightRect.width / 2 -
+        layerRect.left;
+
+      const y2 =
+        rightRect.top +
+        rightRect.height / 2 -
+        layerRect.top;
+
+      const midpoint = (x1 + x2) / 2;
+
+      wireLayer.setAttribute(
+        "viewBox",
+        `0 0 ${layerRect.width} ${layerRect.height}`
+      );
+
+      // Draw a temporary wire for the incorrect connection.
+      const temporaryWire =
+        document.createElementNS(
+          svgNamespace,
+          "path"
+        );
+
+      temporaryWire.setAttribute(
+        "d",
+        `M ${x1} ${y1}
+         C ${midpoint} ${y1},
+           ${midpoint} ${y2},
+           ${x2} ${y2}`
+      );
+
+      temporaryWire.setAttribute(
+        "class",
+        "repair-wiring-wire temporary"
+      );
+
+      temporaryWire.style.setProperty(
+        "--wire-color",
+        color
+      );
+
+      wireLayer.appendChild(temporaryWire);
+
+      showWiringFeedback(
+        "Connection unsuccessful. Check the scientific reference and try again.",
+        false
+      );
+
+      console.log(
+        "Incorrect wiring connection:",
+        first.dataset.pairId,
+        second.dataset.pairId
+      );
+
+      // Remove the unsuccessful connection.
+      setTimeout(() => {
+
+        temporaryWire.remove();
+
+        clearWiringSelection();
+
+        wiringAttemptInProgress = false;
+
+      }, 650);
+
+    }
+
+  }
+
+  // Enable click and keyboard-based connections.
+  terminals.forEach(terminal => {
+
+    terminal.setAttribute(
+      "aria-pressed",
+      "false"
+    );
+
+    terminal.addEventListener("click", () => {
+
+      if (
+        terminal.disabled ||
+        wiringAttemptInProgress
+      ) return;
+
+      // Clicking the selected terminal cancels selection.
+      if (selectedTerminal === terminal) {
+
+        clearWiringSelection();
+
+        return;
+
+      }
+
+      // Select the first terminal or change selection.
+      if (
+        !selectedTerminal ||
+        selectedTerminal.dataset.side ===
+          terminal.dataset.side
+      ) {
+
+        selectWiringTerminal(terminal);
+
+        return;
+
+      }
+
+      // Attempt to connect opposite terminals.
+      attemptWiringConnection(
+        selectedTerminal,
+        terminal
+      );
+
+    });
+
+  });
   console.log(
     "Wiring terminals rendered:",
     {
