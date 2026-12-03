@@ -981,7 +981,11 @@ const asteroidRepairButton = document.getElementById(
 );
 
 asteroidRepairButton.addEventListener("click", () => {
-
+  // Clear the saved repair requirement.
+  if (day2ResearchRecord) {
+    delete day2ResearchRecord.pendingAsteroidRepair;
+    saveDay2ResearchRecord();
+  }
   const cockpit = document.querySelector(
     "#asteroidDefenseScreen .asteroid-cockpit"
   );
