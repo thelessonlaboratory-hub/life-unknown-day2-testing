@@ -1146,7 +1146,60 @@ const emergencyRepairOverlay = document.getElementById(
 const emergencyRepairPanel = document.getElementById(
   "emergencyRepairPanel"
 );
+// Keep keyboard navigation inside the repair panel.
+emergencyRepairPanel.addEventListener(
+  "keydown",
+  event => {
 
+    if (event.key !== "Tab") return;
+
+    const focusable = Array.from(
+      emergencyRepairPanel.querySelectorAll(
+        'button, input, select, textarea, a[href], [tabindex]'
+      )
+    ).filter(element =>
+      !element.disabled &&
+      element.tabIndex >= 0 &&
+      element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility === "visible"
+    );
+
+    // Keep focus inside an empty or inactive workspace.
+    if (focusable.length === 0) {
+
+      event.preventDefault();
+      emergencyRepairPanel.focus();
+
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    const active = document.activeElement;
+
+    if (!focusable.includes(active)) {
+
+      event.preventDefault();
+
+      if (event.shiftKey) {
+        last.focus();
+      } else {
+        first.focus();
+      }
+
+    } else if (event.shiftKey && active === first) {
+
+      event.preventDefault();
+      last.focus();
+
+    } else if (!event.shiftKey && active === last) {
+
+      event.preventDefault();
+      first.focus();
+    }
+  }
+);
 // Open the shared emergency repair panel.
 function openEmergencyRepairPanel() {
 
@@ -1199,7 +1252,15 @@ function openEmergencyRepairPanel() {
   feedback.classList.remove("correct", "incorrect");
   // Display the repair overlay.
   emergencyRepairOverlay.hidden = false;
+  // Prevent interaction with the underlying cockpit.
+  document.getElementById(
+    "asteroidDefenseScreen"
+  ).inert = true;
 
+  // Move keyboard focus into the repair panel.
+  emergencyRepairPanel.focus({
+    preventScroll: true
+  });
      // Preserve completed repairs when reopening the panel.
   if (pending.stage === "completed") {
 
@@ -1308,6 +1369,11 @@ function completeAsteroidRepair() {
   // Close the emergency repair overlay.
   emergencyRepairOverlay.hidden = true;
 
+     // Restore interaction with the cockpit.
+  document.getElementById(
+    "asteroidDefenseScreen"
+  ).inert = false;
+   
   // Restore the scientific targeting console.
   cockpit.querySelector(
     ".asteroid-console-heading"
@@ -1321,6 +1387,19 @@ function completeAsteroidRepair() {
 
   // Continue to the next assigned question.
   advanceAsteroidQuestion();
+     // Return keyboard focus to an available asteroid target.
+  const nextTarget = Array.from(
+    asteroidAnswerButtons
+  ).find(button =>
+    !button.disabled &&
+    button.style.visibility !== "hidden"
+  );
+
+  if (nextTarget) {
+    nextTarget.focus({
+      preventScroll: true
+    });
+  }
 }
 // Resume asteroid defense only after successful repair.
 const resumeAsteroidDefenseButton =
