@@ -686,7 +686,13 @@ function restorePendingAsteroidRepair() {
   document.getElementById(
     "asteroidImpactWarning"
   ).hidden = false;
+  // Reopen an unfinished emergency repair automatically.
+  if (pending.stage === "in-progress") {
 
+    openEmergencyRepairPanel();
+
+    console.log("Unfinished emergency repair resumed.");
+  }
   console.log("Pending asteroid repair restored:", pending);
 
   return true;
@@ -1185,7 +1191,12 @@ function openEmergencyRepairPanel() {
   feedback.classList.remove("correct", "incorrect");
   // Display the repair overlay.
   emergencyRepairOverlay.hidden = false;
+  // Save that the student has entered the repair panel.
+  pending.stage = "in-progress";
 
+  saveDay2ResearchRecord();
+
+  console.log("Repair stage saved:", pending.stage);
   console.log(
     "Emergency repair panel opened:",
     day2ResearchRecord.pendingAsteroidRepair
