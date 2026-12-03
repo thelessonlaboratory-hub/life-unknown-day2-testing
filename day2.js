@@ -1456,10 +1456,28 @@ async function openEmergencyRepairPanel() {
   ).textContent =
     `0 / ${task.data.pairs.length}`;
 
-  // Clear any previous progress indicators.
-  document.getElementById(
+  // Generate the repair progress indicators.
+  const progressIndicators = document.getElementById(
     "repairProgressIndicators"
-  ).replaceChildren();
+  );
+
+  progressIndicators.replaceChildren();
+
+  for (
+    let i = 0;
+    i < task.data.pairs.length;
+    i++
+  ) {
+
+    const indicator = document.createElement("span");
+
+    indicator.className = "repair-progress-indicator";
+
+    indicator.setAttribute("aria-hidden", "true");
+
+    progressIndicators.appendChild(indicator);
+
+  }
 
   console.log(
     "Repair task loaded:",
