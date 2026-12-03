@@ -5631,3 +5631,50 @@ top: -10px;
 .repair-wiring-port::after {
   background: var(--wire-color);
 }
+/* ==========================================
+   FIX THE WIRING — DRAG INTERACTION
+   ========================================== */
+
+.repair-wiring-terminal:not(:disabled) {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.repair-wiring-board.dragging,
+.repair-wiring-board.dragging
+.repair-wiring-terminal:not(:disabled) {
+  cursor: grabbing;
+}
+
+/* Keep the moving wire above the permanent wires. */
+
+.repair-wiring-drag-layer {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Highlight a potential connection destination. */
+
+.repair-wiring-terminal.drag-target,
+.repair-wiring-terminal.drag-target:hover {
+  border-color: var(--wire-color);
+  background: #20384b;
+  box-shadow:
+    0 0 0 1px var(--wire-color),
+    0 0 10px var(--wire-color);
+}
+
+.repair-wiring-terminal.drag-target
+.repair-wiring-port {
+  border-color: var(--wire-color);
+  box-shadow:
+    0 0 0 3px #20384b,
+    0 0 8px var(--wire-color);
+}
+
+.repair-wiring-terminal.drag-target
+.repair-wiring-port::after {
+  background: var(--wire-color);
+}
