@@ -313,7 +313,52 @@ function getDay2ReviewBanks() {
       }
     }
   }
+// ==========================================
+// DAY 2 — LOAD EMERGENCY REPAIR TASK BANK
+// ==========================================
 
+let repairTaskBank = [];
+
+async function loadRepairTaskBank() {
+
+  try {
+
+    const response = await fetch("repair-tasks.json");
+
+    if (!response.ok) {
+      throw new Error("Repair task bank could not be loaded.");
+    }
+
+    const data = await response.json();
+
+    if (
+      data.version !== 1 ||
+      !Array.isArray(data.tasks)
+    ) {
+      throw new Error("Invalid repair task bank.");
+    }
+
+    repairTaskBank = data.tasks;
+
+    console.log(
+      "Repair tasks loaded:",
+      repairTaskBank.length
+    );
+
+    console.log(
+      "Available repair task IDs:",
+      repairTaskBank.map(task => task.id)
+    );
+
+  } catch (error) {
+
+    console.error(
+      "Repair task loading failed:",
+      error
+    );
+
+  }
+}
 function createAsteroidAssignment(failedRecords) {
   const assignment = [];
 
@@ -882,6 +927,7 @@ document.getElementById(
   }
 
   loadAsteroidQuestionBank();
+   loadRepairTaskBank();
 
  // ==========================================
  // DAY 2 — ASTEROID TARGET SELECTION
