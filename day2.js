@@ -1098,6 +1098,14 @@ document.getElementById(
           correct: isCorrect
         });
 
+        // Record the required repair after an incorrect answer.
+        if (!isCorrect) {
+          day2ResearchRecord.pendingAsteroidRepair = {
+            questionIndex: questionIndex,
+            selectedAnswer: index
+          };
+        }
+
         saveDay2ResearchRecord();
       }
 
