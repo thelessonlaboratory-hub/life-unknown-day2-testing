@@ -691,6 +691,67 @@ function restorePendingAsteroidRepair() {
 
   return true;
 }
+   // Display a clean cockpit after mission completion.
+function displayCompletedAsteroidMission() {
+
+  // Permanently lock targeting for this completed mission.
+  asteroidShotInProgress = true;
+  currentAsteroidQuestion = null;
+
+  // Remove all remaining asteroid targets.
+  asteroidAnswerButtons.forEach(button => {
+    button.disabled = true;
+    button.style.visibility = "hidden";
+  });
+
+  // Disable Emergency Targeting.
+  document.getElementById(
+    "asteroidTargetingAssist"
+  ).disabled = true;
+
+  // Ensure the cockpit is fully repaired.
+  const cockpit = document.querySelector(
+    "#asteroidDefenseScreen .asteroid-cockpit"
+  );
+
+  cockpit.classList.remove("shaking");
+
+  const crack = document.getElementById("windshieldCrack");
+  crack.hidden = true;
+  crack.classList.remove("appearing");
+
+  // Remove any remaining emergency feedback.
+  document.getElementById(
+    "asteroidImpactWarning"
+  ).hidden = true;
+
+  // Replace the targeting console with a completion message.
+  cockpit.querySelector(
+    ".asteroid-console-heading"
+  ).hidden = true;
+
+  const questionDisplay = document.getElementById(
+    "asteroidQuestionText"
+  );
+
+  questionDisplay.hidden = false;
+  questionDisplay.textContent =
+    "All asteroid threats neutralized. Ship systems operational.";
+
+  asteroidInstructions.hidden = false;
+  asteroidInstructions.textContent = "MISSION COMPLETE";
+
+  // Display completed mission progress.
+  document.getElementById(
+    "asteroidMissionProgress"
+  ).textContent = "ALL QUESTIONS COMPLETE";
+
+  document.getElementById(
+    "asteroidProgressFill"
+  ).style.width = "100%";
+
+  console.log("Completed asteroid mission interface displayed.");
+}
 function advanceAsteroidQuestion() {
      // Resolve outstanding ship damage before advancing.
   if (restorePendingAsteroidRepair()) return;
@@ -703,15 +764,9 @@ function advanceAsteroidQuestion() {
       !answers.some(answer => answer.questionIndex === index)
   );
 
-
 if (nextIndex === -1) {
-  asteroidShotInProgress = true;
 
-  document.getElementById(
-    "asteroidProgressFill"
-  ).style.width = "100%";
-
-  asteroidInstructions.textContent = "MISSION COMPLETE";
+  displayCompletedAsteroidMission();
 
   // Evaluate the mission only if results have not been saved.
   if (
