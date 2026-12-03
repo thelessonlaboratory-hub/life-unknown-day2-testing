@@ -5381,3 +5381,172 @@ top: -10px;
     transition: none;
   }
 }
+/* ==========================================
+   DAY 2 — FIX THE WIRING
+   ========================================== */
+
+.repair-wiring-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  column-gap: clamp(50px, 12vw, 150px);
+  position: relative;
+  padding: 16px;
+  border: 1px solid #344b60;
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      rgba(85, 130, 160, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(85, 130, 160, 0.04) 1px,
+      transparent 1px
+    ),
+    #091521;
+  background-size: 20px 20px;
+}
+
+.repair-wiring-column {
+  display: grid;
+  grid-template-rows: auto;
+  grid-auto-rows: 72px;
+  gap: 12px;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.repair-wiring-heading {
+  margin: 0;
+  padding-bottom: 4px;
+  color: #8eb5c9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+}
+
+.repair-wiring-right .repair-wiring-heading {
+  text-align: right;
+}
+/* Wiring terminal buttons */
+
+.repair-wiring-terminal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border: 1px solid #526c80;
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    #20384b,
+    #142536
+  );
+  color: #e2edf5;
+  font-family: inherit;
+  font-size: clamp(12px, 1.2vw, 15px);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.repair-wiring-terminal-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.repair-wiring-terminal-left {
+  font-weight: 600;
+}
+
+.repair-wiring-terminal-right {
+  padding-left: 18px;
+}
+
+/* Physical connection ports */
+
+.repair-wiring-port {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  transform: translateY(-50%);
+  border: 2px solid #9eb4c5;
+  border-radius: 50%;
+  background: #091521;
+  box-shadow: 0 0 0 3px #20384b;
+  pointer-events: none;
+}
+
+.repair-wiring-port::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #647c90;
+}
+
+.repair-wiring-terminal-left .repair-wiring-port {
+  right: -8px;
+}
+
+.repair-wiring-terminal-right .repair-wiring-port {
+  left: -8px;
+}
+
+/* Interactive terminal states */
+
+.repair-wiring-terminal:not(:disabled):hover {
+  border-color: #67d5ef;
+  background: #23465a;
+  box-shadow: 0 0 12px rgba(103, 213, 239, 0.15);
+}
+
+.repair-wiring-terminal:focus-visible {
+  outline: 2px solid #67d5ef;
+  outline-offset: 4px;
+}
+
+/* Compact screen adjustments */
+
+@media (max-width: 700px) {
+
+  .repair-wiring-board {
+    column-gap: 36px;
+    padding: 12px;
+  }
+
+  .repair-wiring-column {
+    grid-auto-rows: 88px;
+    gap: 10px;
+  }
+
+  .repair-wiring-terminal {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .repair-wiring-heading {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repair-wiring-terminal {
+    transition: none;
+  }
+
+}
