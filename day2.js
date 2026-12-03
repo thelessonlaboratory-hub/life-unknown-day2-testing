@@ -1281,7 +1281,6 @@ function markEmergencyRepairRestored() {
 }
 // Complete the repair and return to asteroid defense.
 // Reserved for integration with successful repair tasks.
-   window.testRepairRestoration = markEmergencyRepairRestored;
 function completeAsteroidRepair() {
 
   // Clear the saved repair requirement.
