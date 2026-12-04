@@ -1291,24 +1291,95 @@ function renderWiringTask(task) {
   leftColumn.appendChild(leftHeading);
   rightColumn.appendChild(rightHeading);
 
-  // Preserve the original input order.
-  const leftPairs = [...task.data.pairs];
+    // Retrieve the persistent repair record.
+  const pending =
+    day2ResearchRecord.pendingAsteroidRepair;
 
-  // Shuffle the output terminals.
-  let rightPairs = shuffleAsteroidOptions(
-    task.data.pairs
+  const pairIds = task.data.pairs.map(
+    pair => pair.id
   );
 
-  // Prevent an entirely aligned set of answers.
-  if (
-    rightPairs.length > 1 &&
-    rightPairs.every(
-      (pair, index) => pair.id === leftPairs[index].id
-    )
-  ) {
-    rightPairs.push(rightPairs.shift());
+  // Verify that a saved terminal arrangement is valid.
+  function validWiringOrder(order) {
+
+    return (
+      Array.isArray(order) &&
+      order.length === pairIds.length &&
+      new Set(order).size === pairIds.length &&
+      order.every(id => pairIds.includes(id))
+    );
+
   }
 
+  // Initialize the task state only when necessary.
+  if (
+    pending.taskId !== task.id ||
+    !pending.taskState ||
+    !validWiringOrder(pending.taskState.leftOrder) ||
+    !validWiringOrder(pending.taskState.rightOrder)
+  ) {
+
+    const shuffledPairs = shuffleAsteroidOptions(
+      task.data.pairs
+    );
+
+    // Prevent an entirely aligned set of answers.
+    if (
+      shuffledPairs.length > 1 &&
+      shuffledPairs.every(
+        (pair, index) => pair.id === pairIds[index]
+      )
+    ) {
+
+      shuffledPairs.push(shuffledPairs.shift());
+
+    }
+
+    pending.taskId = task.id;
+
+    pending.taskState = {
+
+      leftOrder: [...pairIds],
+
+      rightOrder: shuffledPairs.map(
+        pair => pair.id
+      ),
+
+      connections: []
+
+    };
+
+    saveDay2ResearchRecord();
+
+    console.log(
+      "New wiring task state initialized:",
+      pending.taskState
+    );
+
+  } else {
+
+    console.log(
+      "Saved wiring task state retrieved:",
+      pending.taskState
+    );
+
+  }
+
+  const wiringState = pending.taskState;
+
+  // Reconstruct the saved terminal arrangement.
+  const leftPairs = wiringState.leftOrder.map(
+    id => task.data.pairs.find(
+      pair => pair.id === id
+    )
+  );
+
+  const rightPairs = wiringState.rightOrder.map(
+    id => task.data.pairs.find(
+      pair => pair.id === id
+    )
+  );
+   
   // Generate a reusable terminal button.
   function createTerminal(pair, side) {
 
@@ -1377,7 +1448,30 @@ function renderWiringTask(task) {
   ];
 
   const connectionColors = new Map();
+  // Save all successfully established connections.
+  function saveWiringConnections() {
 
+    // Ensure this board still belongs to the active repair.
+    if (
+      day2ResearchRecord?.pendingAsteroidRepair !== pending
+    ) return;
+
+    wiringState.connections = Array.from(
+      matchedPairs,
+      pairId => ({
+        pairId: pairId,
+        color: connectionColors.get(pairId)
+      })
+    );
+
+    saveDay2ResearchRecord();
+
+    console.log(
+      "Wiring connections saved:",
+      wiringState.connections
+    );
+
+  }
   let wiringAttemptInProgress = false;
 
   function getActiveWireColor() {
@@ -1649,6 +1743,115 @@ function renderWiringTask(task) {
     );
 
   }
+     // Reconstruct all previously saved connections.
+  function restoreWiringConnections() {
+
+    let savedConnections = Array.isArray(
+      wiringState.connections
+    )
+      ? wiringState.connections
+      : [];
+
+    // Support repairs completed before persistence
+    // was introduced.
+    if (pending.stage === "completed") {
+
+      savedConnections = [...savedConnections];
+
+      const savedIds = new Set(
+        savedConnections.map(
+          connection => connection?.pairId
+        )
+      );
+
+      pairIds.forEach(pairId => {
+
+        if (!savedIds.has(pairId)) {
+
+          savedConnections.push({
+
+            pairId: pairId,
+
+            color: wireColors[
+              savedConnections.length % wireColors.length
+            ]
+
+          });
+
+        }
+
+      });
+
+    }
+
+    savedConnections.forEach(connection => {
+
+      if (
+        !connection ||
+        !pairIds.includes(connection.pairId) ||
+        matchedPairs.has(connection.pairId)
+      ) return;
+
+      const pairId = connection.pairId;
+
+      const color = wireColors.includes(
+        connection.color
+      )
+        ? connection.color
+        : getActiveWireColor();
+
+      matchedPairs.add(pairId);
+
+      connectionColors.set(pairId, color);
+
+      terminals.forEach(terminal => {
+
+        if (terminal.dataset.pairId !== pairId) {
+          return;
+        }
+
+        terminal.classList.add("matched");
+
+        terminal.style.setProperty(
+          "--wire-color",
+          color
+        );
+
+        terminal.disabled = true;
+
+        terminal.setAttribute(
+          "aria-pressed",
+          "false"
+        );
+
+      });
+
+    });
+
+    // Synchronize the saved state and progress display.
+    saveWiringConnections();
+
+    updateWiringProgress();
+
+    redrawWiringConnections();
+
+    console.log(
+      "Saved wiring connections restored:",
+      matchedPairs.size,
+      "/",
+      task.data.pairs.length
+    );
+
+    // Restore the ship if every connection is complete.
+    if (
+      matchedPairs.size === task.data.pairs.length
+    ) {
+
+      markEmergencyRepairRestored();
+
+    }
+
+  }
      // Validate a proposed connection.
   function attemptWiringConnection(first, second) {
 
@@ -1688,6 +1891,9 @@ function renderWiringTask(task) {
       connectionColors.set(pairId, color);
 
       matchedPairs.add(pairId);
+
+             // Persist the successful connection immediately.
+      saveWiringConnections();
 
       [first, second].forEach(terminal => {
 
@@ -2266,6 +2472,8 @@ function renderWiringTask(task) {
     });
 
   });
+     // Restore saved connections after the board is assembled.
+  restoreWiringConnections();
   console.log(
     "Wiring terminals rendered:",
     {
@@ -2345,11 +2553,6 @@ async function openEmergencyRepairPanel() {
   document.getElementById(
     "repairTaskWorkspace"
   ).replaceChildren();
-
-     // Render the appropriate repair minigame.
-  if (task.type === "wiring") {
-    renderWiringTask(task);
-  }
    
   // Initialize the repair progress count.
   document.getElementById(
@@ -2406,6 +2609,14 @@ async function openEmergencyRepairPanel() {
   feedback.classList.remove("correct", "incorrect");
   // Display the repair overlay.
   emergencyRepairOverlay.hidden = false;
+   
+     // Render the repair after the progress indicators
+  // are initialized and the overlay is visible.
+  if (task.type === "wiring") {
+
+    renderWiringTask(task);
+
+  }
   // Prevent interaction with the underlying cockpit.
   document.getElementById(
     "asteroidDefenseScreen"
@@ -2415,18 +2626,17 @@ async function openEmergencyRepairPanel() {
   emergencyRepairPanel.focus({
     preventScroll: true
   });
-     // Preserve completed repairs when reopening the panel.
+  // Preserve completed repairs when reopening the panel.
   if (pending.stage === "completed") {
 
-    markEmergencyRepairRestored();
-    // Prevent interaction with an already completed task.
-    document.querySelectorAll(
-      "#repairTaskWorkspace .repair-wiring-terminal"
-    ).forEach(terminal => {
+    if (
+      !emergencyRepairPanel.classList.contains("restored")
+    ) {
 
-      terminal.disabled = true;
+      markEmergencyRepairRestored();
 
-    });
+    }
+
   } else {
 
     // Save that the student has entered the repair panel.
