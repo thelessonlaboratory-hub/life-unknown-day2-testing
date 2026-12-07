@@ -2643,7 +2643,381 @@ function renderLeverTask(task) {
   assembly.appendChild(consolePanel);
 
   workspace.appendChild(assembly);
+  // ==========================================
+  // LEVER GAMEPLAY — INTERACTION AND VALIDATION
+  // ==========================================
 
+  const pending =
+    day2ResearchRecord.pendingAsteroidRepair;
+
+  const levers = Array.from(
+    consolePanel.querySelectorAll(
+      ".repair-lever-option"
+    )
+  );
+
+  const feedback = document.getElementById(
+    "repairTaskFeedback"
+  );
+
+  let leverAttemptInProgress = false;
+  let leverRepairComplete = false;
+  let leverDrag = null;
+  let suppressLeverClick = false;
+
+  // Confirm that this repair is still active.
+  function isCurrentLeverRepair() {
+
+    return (
+      assembly.isConnected &&
+      !emergencyRepairOverlay.hidden &&
+      day2ResearchRecord?.pendingAsteroidRepair === pending
+    );
+
+  }
+
+  // Update the shared repair progress display.
+  function updateLeverProgress(completed) {
+
+    document.getElementById(
+      "repairProgressCount"
+    ).textContent = completed ? "1 / 1" : "0 / 1";
+
+    document.querySelectorAll(
+      "#repairProgressIndicators .repair-progress-indicator"
+    ).forEach(indicator => {
+
+      indicator.classList.toggle(
+        "restored",
+        completed
+      );
+
+    });
+
+  }
+
+  // Lock the correct lever in its activated position.
+  function displaySuccessfulLever(lever) {
+
+    leverRepairComplete = true;
+    leverAttemptInProgress = false;
+
+    lever.classList.add("pulled", "correct");
+
+    lever.setAttribute("aria-pressed", "true");
+
+    bulb.classList.remove("incorrect");
+    bulb.classList.add("correct");
+
+    levers.forEach(button => {
+
+      button.disabled = true;
+
+    });
+
+    updateLeverProgress(true);
+
+  }
+
+  // Activate a selected electrical circuit.
+  function activateLever(lever) {
+
+    if (
+      !isCurrentLeverRepair() ||
+      leverAttemptInProgress ||
+      leverRepairComplete ||
+      leverDrag ||
+      lever.disabled
+    ) return;
+
+    leverAttemptInProgress = true;
+
+    // Move the selected handle downward.
+    lever.classList.add("pulled");
+
+    lever.setAttribute("aria-pressed", "true");
+
+    // Validate the selected scientific answer.
+    const correct =
+      lever.dataset.optionId === task.data.correctOption;
+
+    feedback.classList.remove(
+      "correct",
+      "incorrect"
+    );
+
+    if (correct) {
+
+      // Illuminate the bulb and restore the system.
+      displaySuccessfulLever(lever);
+
+      markEmergencyRepairRestored();
+
+      document.getElementById(
+        "resumeAsteroidDefense"
+      ).focus({
+        preventScroll: true
+      });
+
+      console.log("Lever repair completed:", task.id);
+
+      return;
+
+    }
+
+    // Temporarily activate the incorrect circuit.
+    lever.classList.add("incorrect");
+
+    bulb.classList.remove("correct");
+    bulb.classList.add("incorrect");
+
+    feedback.classList.add("incorrect");
+
+    feedback.textContent =
+      "Incorrect circuit. Consult the scientific reference and try again.";
+
+    console.log(
+      "Incorrect lever activated:",
+      lever.dataset.optionId
+    );
+
+    // Spring back after the temporary red illumination.
+    setTimeout(() => {
+
+      if (!isCurrentLeverRepair()) return;
+
+      lever.classList.remove(
+        "pulled",
+        "incorrect"
+      );
+
+      lever.setAttribute(
+        "aria-pressed",
+        "false"
+      );
+
+      bulb.classList.remove("incorrect");
+
+      leverAttemptInProgress = false;
+
+    }, 800);
+
+  }
+
+  // ==========================================
+  // LEVER GAMEPLAY — CLICK AND KEYBOARD
+  // ==========================================
+
+  levers.forEach(lever => {
+
+    lever.addEventListener("click", event => {
+
+      // Prevent a completed drag from also
+      // registering as a separate click.
+      if (
+        suppressLeverClick &&
+        event.detail !== 0
+      ) {
+
+        suppressLeverClick = false;
+
+        event.preventDefault();
+
+        return;
+
+      }
+
+      activateLever(lever);
+
+    });
+
+  });
+
+  // ==========================================
+  // LEVER GAMEPLAY — PHYSICAL DRAGGING
+  // ==========================================
+
+  levers.forEach(lever => {
+
+    lever.addEventListener("pointerdown", event => {
+
+      if (
+        lever.disabled ||
+        leverAttemptInProgress ||
+        leverRepairComplete ||
+        leverDrag ||
+        !event.isPrimary ||
+        event.button !== 0
+      ) return;
+
+      suppressLeverClick = false;
+
+      // Allow ordinary clicking on answer labels.
+      // Physical dragging begins on the mounting plate.
+      if (
+        !event.target.closest(".repair-lever-plate")
+      ) return;
+
+      const travel = parseFloat(
+        getComputedStyle(lever).getPropertyValue(
+          "--lever-travel"
+        )
+      ) || 80;
+
+      leverDrag = {
+        lever: lever,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        travel: travel,
+        distance: 0,
+        active: false
+      };
+
+      lever.setPointerCapture(event.pointerId);
+
+    });
+
+    lever.addEventListener("pointermove", event => {
+
+      if (
+        !leverDrag ||
+        leverDrag.lever !== lever ||
+        leverDrag.pointerId !== event.pointerId
+      ) return;
+
+      const movementX =
+        event.clientX - leverDrag.startX;
+
+      const movementY =
+        event.clientY - leverDrag.startY;
+
+      // Distinguish a deliberate drag from a click.
+      if (!leverDrag.active) {
+
+        if (
+          Math.hypot(movementX, movementY) < 8
+        ) return;
+
+        leverDrag.active = true;
+
+        lever.classList.add("dragging");
+
+      }
+
+      // Restrict the handle to its mechanical track.
+      const distance = Math.max(
+        0,
+        Math.min(
+          movementY,
+          leverDrag.travel
+        )
+      );
+
+      leverDrag.distance = distance;
+
+      lever.style.setProperty(
+        "--lever-offset",
+        `${distance}px`
+      );
+
+    });
+
+    lever.addEventListener("pointerup", event => {
+
+      if (
+        !leverDrag ||
+        leverDrag.lever !== lever ||
+        leverDrag.pointerId !== event.pointerId
+      ) return;
+
+      const wasDragging = leverDrag.active;
+
+      // Require at least 60% of the available travel.
+      const distance = Math.max(
+        0,
+        Math.min(
+          event.clientY - leverDrag.startY,
+          leverDrag.travel
+        )
+      );
+
+      const fullyActivated =
+        distance >= leverDrag.travel * 0.6;
+
+      leverDrag = null;
+
+      lever.classList.remove("dragging");
+
+      lever.style.removeProperty("--lever-offset");
+
+      // A normal click is handled separately.
+      if (!wasDragging) return;
+
+      suppressLeverClick = true;
+
+      if (fullyActivated) {
+
+        activateLever(lever);
+
+      }
+
+      // Otherwise, the handle returns to its
+      // original position without submitting an answer.
+
+    });
+
+    // Safely cancel interrupted drag interactions.
+    function cancelLeverDrag(event) {
+
+      if (
+        !leverDrag ||
+        leverDrag.lever !== lever ||
+        leverDrag.pointerId !== event.pointerId
+      ) return;
+
+      if (leverDrag.active) {
+
+        suppressLeverClick = true;
+
+      }
+
+      leverDrag = null;
+
+      lever.classList.remove("dragging");
+
+      lever.style.removeProperty("--lever-offset");
+
+    }
+
+    lever.addEventListener(
+      "pointercancel",
+      cancelLeverDrag
+    );
+
+    lever.addEventListener(
+      "lostpointercapture",
+      cancelLeverDrag
+    );
+
+  });
+
+  // Preserve the completed visual state if the
+  // student reopens an already completed repair.
+  if (pending.stage === "completed") {
+
+    const correctLever = levers.find(
+      lever =>
+        lever.dataset.optionId === task.data.correctOption
+    );
+
+    if (correctLever) {
+
+      displaySuccessfulLever(correctLever);
+
+    }
+
+  }
   console.log("Lever task rendered:", {
     task: task.id,
     options: options.map(option => option.id)
