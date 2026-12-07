@@ -6486,9 +6486,12 @@ top: -10px;
     --lever-travel: 40px;
   }
 
-  .repair-lever-answer {
+   .repair-lever-answer {
     min-height: 48px;
   }
+
+}
+
 /* ==========================================
    FIX THE GEARS — MECHANICAL ASSEMBLY
    ========================================== */
@@ -6850,5 +6853,4 @@ top: -10px;
     letter-spacing: 0;
   }
 
-}
 }
