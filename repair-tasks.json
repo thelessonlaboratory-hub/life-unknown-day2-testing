@@ -28,6 +28,37 @@
           }
         ]
       }
+    },
+    {
+      "id": "R01-L01",
+      "type": "lever",
+      "record": "01",
+      "concept": "Trophic levels",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "reference": "Producers convert light or chemical energy into stored chemical energy. Primary consumers obtain energy by consuming producers. Secondary consumers obtain energy by consuming primary consumers.",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Which trophic level obtains energy directly by consuming producers?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Primary consumer"
+          },
+          {
+            "id": "o2",
+            "text": "Secondary consumer"
+          },
+          {
+            "id": "o3",
+            "text": "Producer"
+          },
+          {
+            "id": "o4",
+            "text": "Decomposer"
+          }
+        ],
+        "correctOption": "o1"
+      }
     }
   ]
 }
