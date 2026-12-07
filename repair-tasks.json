@@ -57,7 +57,35 @@
             "text": "Decomposer"
           }
         ],
-        "correctOption": "o1"
+               "correctOption": "o1"
+      }
+    },
+    {
+      "id": "R02-G01",
+      "type": "gears",
+      "record": "02",
+      "concept": "Energy transfer through food chains",
+      "system": "MECHANICAL TRANSPORT SYSTEM",
+      "instructions": "Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "data": {
+        "sequence": [
+          {
+            "id": "s1",
+            "text": "Grass"
+          },
+          {
+            "id": "s2",
+            "text": "Mouse"
+          },
+          {
+            "id": "s3",
+            "text": "Snake"
+          },
+          {
+            "id": "s4",
+            "text": "Hawk"
+          }
+        ]
       }
     }
   ]
