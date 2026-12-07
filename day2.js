@@ -3075,15 +3075,11 @@ async function openEmergencyRepairPanel() {
   pending.taskId = task.id;
 
   saveDay2ResearchRecord();
+   
   // Populate the damaged system heading.
   document.getElementById(
     "emergencyRepairTitle"
   ).textContent = task.system;
-
-  // Populate the task-specific scientific reference.
-  document.getElementById(
-    "repairReferenceText"
-  ).textContent = task.reference;
 
   // Populate the appropriate repair task title.
   const taskTitles = {
