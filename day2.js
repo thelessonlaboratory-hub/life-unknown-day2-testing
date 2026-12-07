@@ -2672,11 +2672,17 @@ async function openEmergencyRepairPanel() {
     return;
   }
 
-  // TEMPORARY: Use the prototype wiring task.
-  // Replace with concept-specific task selection
-  // before final publication.
+  // TEMPORARY: Use the prototype lever task
+  // for new emergency repairs.
+  // Preserve the task assigned to an existing repair.
+  const prototypeTaskId = "R01-L01";
+
+  const selectedTaskId =
+    pending.taskId ||
+    prototypeTaskId;
+
   const task = repairTaskBank.find(
-    task => task.id === "R01-W01"
+    task => task.id === selectedTaskId
   );
 
   if (!task) {
@@ -2691,7 +2697,10 @@ async function openEmergencyRepairPanel() {
 
     return;
   }
+  // Save the selected repair task.
+  pending.taskId = task.id;
 
+  saveDay2ResearchRecord();
   // Populate the damaged system heading.
   document.getElementById(
     "emergencyRepairTitle"
@@ -2702,10 +2711,15 @@ async function openEmergencyRepairPanel() {
     "repairReferenceText"
   ).textContent = task.reference;
 
-  // Populate the repair task title.
+  // Populate the appropriate repair task title.
+  const taskTitles = {
+    wiring: "FIX THE WIRING",
+    lever: "PULL THE LEVER"
+  };
+
   document.getElementById(
     "repairTaskTitle"
-  ).textContent = "FIX THE WIRING";
+  ).textContent = taskTitles[task.type];
 
   // Populate the student instructions.
   document.getElementById(
@@ -2717,11 +2731,17 @@ async function openEmergencyRepairPanel() {
     "repairTaskWorkspace"
   ).replaceChildren();
    
+  // Determine the number of required repair actions.
+  const requiredActions =
+    task.type === "wiring"
+      ? task.data.pairs.length
+      : 1;
+
   // Initialize the repair progress count.
   document.getElementById(
     "repairProgressCount"
   ).textContent =
-    `0 / ${task.data.pairs.length}`;
+    `0 / ${requiredActions}`;
 
   // Generate the repair progress indicators.
   const progressIndicators = document.getElementById(
@@ -2732,7 +2752,7 @@ async function openEmergencyRepairPanel() {
 
   for (
     let i = 0;
-    i < task.data.pairs.length;
+    i < requiredActions;
     i++
   ) {
 
@@ -2773,11 +2793,15 @@ async function openEmergencyRepairPanel() {
   // Display the repair overlay.
   emergencyRepairOverlay.hidden = false;
    
-     // Render the repair after the progress indicators
+  // Render the repair after the progress indicators
   // are initialized and the overlay is visible.
   if (task.type === "wiring") {
 
     renderWiringTask(task);
+
+  } else if (task.type === "lever") {
+
+    renderLeverTask(task);
 
   }
   // Prevent interaction with the underlying cockpit.
