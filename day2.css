@@ -5678,3 +5678,486 @@ top: -10px;
 .repair-wiring-port::after {
   background: var(--wire-color);
 }
+/* ==========================================
+   PULL THE LEVER — CONTROL ASSEMBLY
+   ========================================== */
+
+.repair-lever-assembly {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4px 0 8px;
+}
+
+.repair-lever-question {
+  margin: 0 0 20px;
+  color: #edf7ff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ==========================================
+   SHARED LIGHT BULB
+   ========================================== */
+
+.repair-lever-bulb-assembly {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  isolation: isolate;
+}
+
+/* Unilluminated glass bulb. */
+
+.repair-lever-bulb {
+  position: relative;
+  width: 72px;
+  height: 82px;
+  z-index: 2;
+
+  border: 2px solid #8295a5;
+  border-radius: 50% 50% 38% 38%;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 23%,
+      rgba(255, 255, 255, 0.22),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      #526673,
+      #293b49 75%
+    );
+
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.45);
+
+  transition:
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+/* Glass reflection. */
+
+.repair-lever-bulb::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 13px;
+  width: 11px;
+  height: 23px;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+
+  transform: rotate(28deg);
+}
+
+/* Internal bulb filament. */
+
+.repair-lever-filament {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 24px;
+  height: 32px;
+
+  border: 2px solid #9baab5;
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+
+  transform: translateX(-50%);
+  opacity: 0.65;
+}
+
+.repair-lever-filament::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 3px;
+  right: 3px;
+  height: 7px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #a5b4bf 0px,
+    #a5b4bf 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* Metallic screw base. */
+
+.repair-lever-bulb-base {
+  position: relative;
+  width: 39px;
+  height: 23px;
+  margin-top: -4px;
+  z-index: 3;
+
+  border: 1px solid #9baab5;
+  border-radius: 3px 3px 6px 6px;
+
+  background: repeating-linear-gradient(
+    -8deg,
+    #9baab5 0px,
+    #9baab5 3px,
+    #52616e 3px,
+    #52616e 6px
+  );
+}
+
+/* Bulb mounting bracket. */
+
+.repair-lever-bulb-mount {
+  width: 76px;
+  height: 17px;
+
+  border: 1px solid #718494;
+  border-radius: 7px 7px 0 0;
+
+  background: linear-gradient(
+    180deg,
+    #526574,
+    #293a49
+  );
+
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   METALLIC LEVER CONSOLE
+   ========================================== */
+
+.repair-lever-console {
+  position: relative;
+  display: grid;
+
+  grid-template-columns:
+    repeat(var(--lever-count, 4), minmax(0, 1fr));
+
+  gap: 14px;
+  padding: 18px;
+
+  border: 2px solid #617687;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    155deg,
+    #354957,
+    #263744 45%,
+    #192a37
+  );
+
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.12),
+    inset 0 -4px 5px rgba(0, 0, 0, 0.3),
+    0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Each lever is a keyboard-accessible button. */
+
+.repair-lever-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+
+  color: #edf7ff;
+  font-family: inherit;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.repair-lever-option:focus-visible {
+  outline: 3px solid #87e9ff;
+  outline-offset: 5px;
+}
+
+.repair-lever-option:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* ==========================================
+   INDIVIDUAL LEVER MOUNTING PLATES
+   ========================================== */
+
+.repair-lever-plate {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  max-width: 140px;
+  height: 170px;
+
+  border: 1px solid #8295a5;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    145deg,
+    #263743,
+    #15222d
+  );
+
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Mounting screws. */
+
+.repair-lever-screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+
+  border: 1px solid #b1bec8;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #c0cad1,
+    #647684
+  );
+
+  box-shadow: 0 1px 2px #071321;
+}
+
+.repair-lever-screw::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 1px;
+  right: 1px;
+  height: 1px;
+
+  background: #354957;
+  transform: rotate(-35deg);
+}
+
+.repair-lever-screw.screw-1 {
+  top: 7px;
+  left: 7px;
+}
+
+.repair-lever-screw.screw-2 {
+  top: 7px;
+  right: 7px;
+}
+
+.repair-lever-screw.screw-3 {
+  bottom: 7px;
+  left: 7px;
+}
+
+.repair-lever-screw.screw-4 {
+  bottom: 7px;
+  right: 7px;
+}
+
+/* Recessed mechanical track. */
+
+.repair-lever-track {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 50%;
+
+  width: 30px;
+
+  border: 2px solid #687b89;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    90deg,
+    #03080d,
+    #0c1721 50%,
+    #03080d
+  );
+
+  box-shadow:
+    inset 0 0 8px #000000;
+
+  transform: translateX(-50%);
+}
+
+/* ==========================================
+   MOVABLE LEVER COMPONENTS
+   ========================================== */
+
+.repair-lever-mechanism {
+  position: absolute;
+  top: 23px;
+  left: 0;
+  right: 0;
+  height: 52px;
+
+  transition: transform 0.2s ease;
+}
+
+/* Metallic lever shaft. */
+
+.repair-lever-shaft {
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  width: 12px;
+  height: 52px;
+
+  border: 1px solid #718494;
+  border-radius: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #536572,
+    #c1cbd2 45%,
+    #647684
+  );
+
+  transform: translateX(-50%);
+}
+
+/* Ribbed mechanical handle. */
+
+.repair-lever-handle {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+
+  width: 78%;
+  max-width: 100px;
+  height: 30px;
+
+  border: 1px solid #f0b85b;
+  border-radius: 6px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 7px,
+      rgba(75, 43, 10, 0.4) 7px,
+      rgba(75, 43, 10, 0.4) 9px
+    ),
+    linear-gradient(
+      180deg,
+      #f0b85b,
+      #d9912b 40%,
+      #9a5e1b
+    );
+
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.22),
+    0 4px 5px rgba(0, 0, 0, 0.55);
+
+  transform: translateX(-50%);
+}
+
+.repair-lever-option:not(:disabled):hover
+.repair-lever-handle {
+  filter: brightness(1.12);
+}
+
+/* ==========================================
+   LEVER LABELS
+   ========================================== */
+
+.repair-lever-identifier {
+  display: block;
+  color: #a9c4d5;
+
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.repair-lever-answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 6px;
+
+  border: 1px solid #526c80;
+  border-radius: 6px;
+
+  background: #0d1e2c;
+  color: #edf7ff;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   RESPONSIVE LEVER LAYOUT
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  .repair-lever-console {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .repair-lever-plate {
+    height: 155px;
+  }
+
+  .repair-lever-answer {
+    font-size: 0.78rem;
+    min-height: 70px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .repair-lever-console {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 16px 10px;
+  }
+
+  .repair-lever-plate {
+    height: 145px;
+  }
+
+  .repair-lever-answer {
+    min-height: 48px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repair-lever-bulb,
+  .repair-lever-mechanism {
+    transition: none;
+  }
+
+}
