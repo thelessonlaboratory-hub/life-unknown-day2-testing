@@ -2486,7 +2486,170 @@ function renderWiringTask(task) {
   );
 
 }
-   
+// ==========================================
+// DAY 2 — PULL THE LEVER
+// ==========================================
+
+function renderLeverTask(task) {
+
+  const workspace = document.getElementById(
+    "repairTaskWorkspace"
+  );
+
+  // Create the complete lever assembly.
+  const assembly = document.createElement("div");
+
+  assembly.className = "repair-lever-assembly";
+
+  // Display the scientific question.
+  const question = document.createElement("div");
+
+  question.className = "repair-lever-question";
+
+  question.textContent = task.data.question;
+
+  assembly.appendChild(question);
+
+  // Create the shared light bulb assembly.
+  const bulbAssembly = document.createElement("div");
+
+  bulbAssembly.className =
+    "repair-lever-bulb-assembly";
+
+  bulbAssembly.setAttribute("aria-hidden", "true");
+
+  const bulb = document.createElement("div");
+
+  bulb.className = "repair-lever-bulb";
+
+  const filament = document.createElement("span");
+
+  filament.className = "repair-lever-filament";
+
+  bulb.appendChild(filament);
+
+  const bulbBase = document.createElement("div");
+
+  bulbBase.className = "repair-lever-bulb-base";
+
+  const bulbMount = document.createElement("div");
+
+  bulbMount.className = "repair-lever-bulb-mount";
+
+  bulbAssembly.append(
+    bulb,
+    bulbBase,
+    bulbMount
+  );
+
+  assembly.appendChild(bulbAssembly);
+
+  // Create the metallic control panel.
+  const consolePanel = document.createElement("div");
+
+  consolePanel.className = "repair-lever-console";
+
+  // Randomize the answer positions.
+  const options = shuffleAsteroidOptions(
+    task.data.options
+  );
+
+  consolePanel.style.setProperty(
+    "--lever-count",
+    options.length
+  );
+
+  // Generate a reusable mechanical lever.
+  options.forEach((option, index) => {
+
+    const lever = document.createElement("button");
+
+    lever.type = "button";
+
+    lever.className = "repair-lever-option";
+
+    lever.dataset.optionId = option.id;
+
+    lever.setAttribute("aria-pressed", "false");
+
+    // Mechanical mounting plate.
+    const plate = document.createElement("span");
+
+    plate.className = "repair-lever-plate";
+
+    plate.setAttribute("aria-hidden", "true");
+
+    // Four mounting screws.
+    for (let i = 0; i < 4; i++) {
+
+      const screw = document.createElement("span");
+
+      screw.className =
+        `repair-lever-screw screw-${i + 1}`;
+
+      plate.appendChild(screw);
+
+    }
+
+    // Recessed lever track.
+    const track = document.createElement("span");
+
+    track.className = "repair-lever-track";
+
+    plate.appendChild(track);
+
+    // Movable mechanical components.
+    const mechanism = document.createElement("span");
+
+    mechanism.className = "repair-lever-mechanism";
+
+    const shaft = document.createElement("span");
+
+    shaft.className = "repair-lever-shaft";
+
+    const handle = document.createElement("span");
+
+    handle.className = "repair-lever-handle";
+
+    mechanism.append(shaft, handle);
+
+    plate.appendChild(mechanism);
+
+    // Lever identification label.
+    const identifier = document.createElement("span");
+
+    identifier.className = "repair-lever-identifier";
+
+    identifier.textContent =
+      `LEVER ${String.fromCharCode(65 + index)}`;
+
+    // Scientific answer label.
+    const answer = document.createElement("span");
+
+    answer.className = "repair-lever-answer";
+
+    answer.textContent = option.text;
+
+    lever.append(
+      plate,
+      identifier,
+      answer
+    );
+
+    consolePanel.appendChild(lever);
+
+  });
+
+  assembly.appendChild(consolePanel);
+
+  workspace.appendChild(assembly);
+
+  console.log("Lever task rendered:", {
+    task: task.id,
+    options: options.map(option => option.id)
+  });
+
+}   
 // Open the shared emergency repair panel.
 async function openEmergencyRepairPanel() {
 
