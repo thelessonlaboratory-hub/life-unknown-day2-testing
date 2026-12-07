@@ -2047,7 +2047,7 @@ function renderWiringTask(task) {
       wireLayer.appendChild(temporaryWire);
 
       showWiringFeedback(
-        "Connection unsuccessful. Check the scientific reference and try again.",
+        "Connection unsuccessful. Try again.",
         false
       );
 
@@ -2774,7 +2774,7 @@ function renderLeverTask(task) {
     feedback.classList.add("incorrect");
 
     feedback.textContent =
-      "Incorrect circuit. Consult the scientific reference and try again.";
+      "Incorrect circuit. Try again.";
 
     console.log(
       "Incorrect lever activated:",
