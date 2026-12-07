@@ -3080,6 +3080,434 @@ function renderLeverTask(task) {
   });
 
 }   
+   // ==========================================
+// DAY 2 — FIX THE GEARS
+// ==========================================
+
+function renderGearTask(task) {
+
+  const workspace = document.getElementById(
+    "repairTaskWorkspace"
+  );
+
+  const sequence = task.data.sequence;
+  const gearCount = sequence.length;
+
+  const assembly = document.createElement("div");
+  assembly.className = "repair-gear-assembly";
+
+  // Create the mechanical housing.
+  const housing = document.createElement("div");
+  housing.className = "repair-gear-housing";
+
+  const heading = document.createElement("div");
+  heading.className = "repair-gear-heading";
+  heading.textContent = "MECHANICAL DRIVE ASSEMBLY";
+
+  housing.appendChild(heading);
+
+  const machine = document.createElement("div");
+  machine.className = "repair-gear-machine";
+
+  // ==========================================
+  // GENERATE INTERLOCKING SVG GEARS
+  // ==========================================
+
+  const svgNamespace =
+    "http://www.w3.org/2000/svg";
+
+  const gearTrain = document.createElementNS(
+    svgNamespace,
+    "svg"
+  );
+
+  gearTrain.setAttribute(
+    "class",
+    "repair-gear-train"
+  );
+
+  gearTrain.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+  // Alternate between large and small gears.
+  const radii = Array.from(
+    { length: gearCount },
+    (_, index) => index % 2 === 0 ? 48 : 36
+  );
+
+  const centers = [];
+
+  let centerX = radii[0] + 12;
+
+  radii.forEach((radius, index) => {
+
+    if (index > 0) {
+
+      centerX += radii[index - 1] + radius;
+
+    }
+
+    centers.push(centerX);
+
+  });
+
+  const trainWidth =
+    centers[gearCount - 1] +
+    radii[gearCount - 1] + 12;
+
+  gearTrain.setAttribute(
+    "viewBox",
+    `0 0 ${trainWidth} 132`
+  );
+
+  // Metallic gear finish.
+  gearTrain.innerHTML = `
+    <defs>
+      <linearGradient
+        id="repairGearMetal"
+        x1="0%" y1="0%"
+        x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c1ccd4"/>
+        <stop offset="35%" stop-color="#778996"/>
+        <stop offset="70%" stop-color="#455563"/>
+        <stop offset="100%" stop-color="#253440"/>
+      </linearGradient>
+
+      <radialGradient id="repairGearHub">
+        <stop offset="0%" stop-color="#526775"/>
+        <stop offset="100%" stop-color="#182733"/>
+      </radialGradient>
+    </defs>
+  `;
+
+  function createGear(radius, x, index) {
+
+    const position = document.createElementNS(
+      svgNamespace,
+      "g"
+    );
+
+    position.setAttribute(
+      "transform",
+      `translate(${x} 66)`
+    );
+
+    const rotor = document.createElementNS(
+      svgNamespace,
+      "g"
+    );
+
+    rotor.setAttribute(
+      "class",
+      "repair-gear-rotor"
+    );
+
+    rotor.dataset.gearIndex = index;
+
+    // Use proportional tooth counts.
+    const teeth = radius === 48 ? 16 : 12;
+
+    const points = [];
+
+    for (let i = 0; i < teeth * 4; i++) {
+
+      const angle =
+        i * Math.PI * 2 / (teeth * 4) +
+        (index % 2 === 0 ? 0 : Math.PI / teeth);
+
+      const outerTooth =
+        i % 4 === 1 || i % 4 === 2;
+
+      const pointRadius =
+        radius * (outerTooth ? 1.07 : 0.93);
+
+      points.push(
+        `${Math.cos(angle) * pointRadius},` +
+        `${Math.sin(angle) * pointRadius}`
+      );
+
+    }
+
+    const body = document.createElementNS(
+      svgNamespace,
+      "polygon"
+    );
+
+    body.setAttribute("points", points.join(" "));
+    body.setAttribute("fill", "url(#repairGearMetal)");
+    body.setAttribute("stroke", "#a6b5c0");
+    body.setAttribute("stroke-width", "1.3");
+
+    rotor.appendChild(body);
+
+    function addCircle(cx, cy, r, fill, stroke) {
+
+      const circle = document.createElementNS(
+        svgNamespace,
+        "circle"
+      );
+
+      circle.setAttribute("cx", cx);
+      circle.setAttribute("cy", cy);
+      circle.setAttribute("r", r);
+      circle.setAttribute("fill", fill);
+      circle.setAttribute("stroke", stroke);
+      circle.setAttribute("stroke-width", "1.5");
+
+      rotor.appendChild(circle);
+
+    }
+
+    // Machined inner ring.
+    addCircle(
+      0, 0,
+      radius * 0.77,
+      "none",
+      "#344652"
+    );
+
+    // Recessed holes in the gear face.
+    for (let i = 0; i < 6; i++) {
+
+      const angle = i * Math.PI / 3;
+
+      addCircle(
+        Math.cos(angle) * radius * 0.55,
+        Math.sin(angle) * radius * 0.55,
+        radius * 0.12,
+        "#14232e",
+        "#8a9ca8"
+      );
+
+    }
+
+    // Central mechanical hub.
+    addCircle(
+      0, 0,
+      radius * 0.34,
+      "url(#repairGearHub)",
+      "#a0b0bc"
+    );
+
+    addCircle(
+      0, 0,
+      radius * 0.13,
+      "#101c26",
+      "#718593"
+    );
+
+    position.appendChild(rotor);
+
+    return position;
+
+  }
+
+  radii.forEach((radius, index) => {
+
+    gearTrain.appendChild(
+      createGear(
+        radius,
+        centers[index],
+        index
+      )
+    );
+
+  });
+
+  // ==========================================
+  // GEAR MOUNTING POSITIONS
+  // ==========================================
+
+  const drive = document.createElement("div");
+  drive.className = "repair-gear-drive";
+
+  const driveBoard = document.createElement("div");
+  driveBoard.className = "repair-gear-drive-board";
+
+  driveBoard.style.aspectRatio =
+    `${trainWidth} / 132`;
+
+  driveBoard.appendChild(gearTrain);
+
+  centers.forEach((x, index) => {
+
+    const slot = document.createElement("button");
+
+    slot.type = "button";
+    slot.className = "repair-gear-slot";
+    slot.dataset.slotIndex = index;
+
+    slot.style.left =
+      `${x / trainWidth * 100}%`;
+
+    slot.setAttribute(
+      "aria-label",
+      `Gear ${index + 1}, empty mounting position`
+    );
+
+    slot.disabled = true;
+
+    slot.textContent = index + 1;
+
+    driveBoard.appendChild(slot);
+
+  });
+
+  drive.appendChild(driveBoard);
+
+  const direction = document.createElement("div");
+
+  direction.className = "repair-gear-direction";
+
+  direction.textContent =
+    "FIRST  ───────────────→  LAST";
+
+  drive.appendChild(direction);
+
+  machine.appendChild(drive);
+
+  // ==========================================
+  // VERTICAL CONVEYOR BELT
+  // ==========================================
+
+  const conveyorAssembly =
+    document.createElement("div");
+
+  conveyorAssembly.className =
+    "repair-gear-conveyor-assembly";
+
+  const conveyorStatus =
+    document.createElement("div");
+
+  conveyorStatus.className =
+    "repair-gear-conveyor-status";
+
+  conveyorStatus.textContent = "JAMMED";
+
+  const conveyor = document.createElement("div");
+
+  conveyor.className = "repair-gear-conveyor";
+
+  const belt = document.createElement("div");
+  belt.className = "repair-gear-belt";
+
+  const cargo = document.createElement("div");
+  cargo.className = "repair-gear-cargo";
+
+  cargo.textContent = "CARGO";
+
+  conveyor.append(belt, cargo);
+
+  const conveyorLabel =
+    document.createElement("div");
+
+  conveyorLabel.className =
+    "repair-gear-conveyor-label";
+
+  conveyorLabel.textContent = "CARGO LIFT";
+
+  conveyorAssembly.append(
+    conveyorStatus,
+    conveyor,
+    conveyorLabel
+  );
+
+  machine.appendChild(conveyorAssembly);
+
+  housing.appendChild(machine);
+
+  assembly.appendChild(housing);
+
+  // ==========================================
+  // AVAILABLE GEAR PLATES
+  // ==========================================
+
+  const inventory = document.createElement("div");
+
+  inventory.className = "repair-gear-inventory";
+
+  const inventoryHeading =
+    document.createElement("div");
+
+  inventoryHeading.className =
+    "repair-gear-inventory-heading";
+
+  inventoryHeading.textContent =
+    "AVAILABLE GEAR PLATES";
+
+  inventory.appendChild(inventoryHeading);
+
+  const plateTray = document.createElement("div");
+
+  plateTray.className = "repair-gear-plate-tray";
+
+  plateTray.style.setProperty(
+    "--gear-count",
+    gearCount
+  );
+
+  const shuffledItems =
+    shuffleAsteroidOptions(sequence);
+
+  // Prevent the inventory from revealing
+  // the correct sequence by chance.
+  if (
+    shuffledItems.length > 1 &&
+    shuffledItems.every(
+      (item, index) => item.id === sequence[index].id
+    )
+  ) {
+
+    shuffledItems.push(shuffledItems.shift());
+
+  }
+
+  shuffledItems.forEach(item => {
+
+    const plate = document.createElement("button");
+
+    plate.type = "button";
+    plate.className = "repair-gear-plate";
+    plate.dataset.itemId = item.id;
+    plate.textContent = item.text;
+
+    // Interaction will be enabled in Round 2.
+    plate.disabled = true;
+
+    plateTray.appendChild(plate);
+
+  });
+
+  inventory.appendChild(plateTray);
+
+  assembly.appendChild(inventory);
+
+  // ==========================================
+  // DRIVE ACTIVATION CONTROL
+  // ==========================================
+
+  const engageButton =
+    document.createElement("button");
+
+  engageButton.type = "button";
+  engageButton.className = "repair-gear-engage";
+
+  engageButton.textContent = "ENGAGE DRIVE SYSTEM";
+
+  engageButton.disabled = true;
+
+  assembly.appendChild(engageButton);
+
+  workspace.appendChild(assembly);
+
+  console.log("Gear task rendered:", {
+    task: task.id,
+    gearCount: gearCount
+  });
+
+}
 // Open the shared emergency repair panel.
 async function openEmergencyRepairPanel() {
 
@@ -3102,10 +3530,10 @@ async function openEmergencyRepairPanel() {
     return;
   }
 
-  // TEMPORARY: Use the prototype lever task
+    // TEMPORARY: Use the prototype gear task
   // for new emergency repairs.
   // Preserve the task assigned to an existing repair.
-  const prototypeTaskId = "R01-L01";
+  const prototypeTaskId = "R02-G01";
 
   const selectedTaskId =
     pending.taskId ||
@@ -3140,7 +3568,8 @@ async function openEmergencyRepairPanel() {
   // Populate the appropriate repair task title.
   const taskTitles = {
     wiring: "FIX THE WIRING",
-    lever: "PULL THE LEVER"
+    lever: "PULL THE LEVER",
+    gears: "FIX THE GEARS"
   };
 
   document.getElementById(
@@ -3221,13 +3650,18 @@ async function openEmergencyRepairPanel() {
    
   // Render the repair after the progress indicators
   // are initialized and the overlay is visible.
-  if (task.type === "wiring") {
+
+     if (task.type === "wiring") {
 
     renderWiringTask(task);
 
   } else if (task.type === "lever") {
 
     renderLeverTask(task);
+
+  } else if (task.type === "gears") {
+
+    renderGearTask(task);
 
   }
   // Prevent interaction with the underlying cockpit.
