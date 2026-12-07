@@ -6365,3 +6365,129 @@ top: -10px;
   }
 
 }
+
+/* ==========================================
+   PULL THE LEVER — COMPACT INTERFACE
+   ========================================== */
+
+/* Reduce unnecessary vertical spacing. */
+
+.repair-lever-assembly {
+  padding: 0;
+}
+
+.repair-lever-question {
+  margin-bottom: 10px;
+}
+
+/* Compact light bulb assembly. */
+
+.repair-lever-bulb-assembly {
+  padding-top: 4px;
+}
+
+.repair-lever-bulb {
+  width: 54px;
+  height: 62px;
+}
+
+.repair-lever-bulb::before {
+  top: 8px;
+  left: 10px;
+  width: 8px;
+  height: 17px;
+}
+
+.repair-lever-filament {
+  bottom: 6px;
+  width: 19px;
+  height: 24px;
+}
+
+.repair-lever-filament::after {
+  top: 6px;
+  height: 5px;
+}
+
+.repair-lever-bulb-base {
+  width: 30px;
+  height: 17px;
+  margin-top: -3px;
+}
+
+.repair-lever-bulb-mount {
+  width: 58px;
+  height: 12px;
+}
+
+/* Compact metallic console. */
+
+.repair-lever-console {
+  padding: 12px;
+}
+
+.repair-lever-option {
+  gap: 6px;
+  --lever-travel: 50px;
+}
+
+/* Shorten the mechanical mounting plates. */
+
+.repair-lever-plate {
+  height: 125px;
+}
+
+.repair-lever-track {
+  top: 12px;
+  bottom: 12px;
+}
+
+.repair-lever-mechanism {
+  top: 17px;
+  height: 42px;
+}
+
+.repair-lever-shaft {
+  height: 42px;
+}
+
+.repair-lever-handle {
+  top: 8px;
+  height: 26px;
+}
+
+/* Preserve readable answer labels. */
+
+.repair-lever-answer {
+  min-height: 48px;
+}
+
+/* Preserve the compact layout on smaller screens. */
+
+@media (max-width: 700px) {
+
+  .repair-lever-console {
+    padding: 10px;
+  }
+
+  .repair-lever-answer {
+    min-height: 60px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .repair-lever-plate {
+    height: 115px;
+  }
+
+  .repair-lever-option {
+    --lever-travel: 40px;
+  }
+
+  .repair-lever-answer {
+    min-height: 48px;
+  }
+
+}
