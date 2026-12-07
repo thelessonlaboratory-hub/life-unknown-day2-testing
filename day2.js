@@ -2549,9 +2549,68 @@ function renderLeverTask(task) {
 
   consolePanel.className = "repair-lever-console";
 
-  // Randomize the answer positions.
-  const options = shuffleAsteroidOptions(
-    task.data.options
+  // Retrieve the persistent repair record.
+  const pending =
+    day2ResearchRecord.pendingAsteroidRepair;
+
+  const optionIds = task.data.options.map(
+    option => option.id
+  );
+
+  // Verify that a saved answer arrangement is valid.
+  function validLeverOrder(order) {
+
+    return (
+      Array.isArray(order) &&
+      order.length === optionIds.length &&
+      new Set(order).size === optionIds.length &&
+      order.every(id => optionIds.includes(id))
+    );
+
+  }
+
+  // Initialize the answer arrangement only when necessary.
+  if (
+    pending.taskId !== task.id ||
+    !pending.taskState ||
+    !validLeverOrder(pending.taskState.optionOrder)
+  ) {
+
+    const shuffledOptions = shuffleAsteroidOptions(
+      task.data.options
+    );
+
+    pending.taskId = task.id;
+
+    pending.taskState = {
+
+      optionOrder: shuffledOptions.map(
+        option => option.id
+      )
+
+    };
+
+    saveDay2ResearchRecord();
+
+    console.log(
+      "New lever task state initialized:",
+      pending.taskState
+    );
+
+  } else {
+
+    console.log(
+      "Saved lever task state retrieved:",
+      pending.taskState
+    );
+
+  }
+
+  // Reconstruct the saved answer arrangement.
+  const options = pending.taskState.optionOrder.map(
+    id => task.data.options.find(
+      option => option.id === id
+    )
   );
 
   consolePanel.style.setProperty(
@@ -2646,9 +2705,6 @@ function renderLeverTask(task) {
   // ==========================================
   // LEVER GAMEPLAY — INTERACTION AND VALIDATION
   // ==========================================
-
-  const pending =
-    day2ResearchRecord.pendingAsteroidRepair;
 
   const levers = Array.from(
     consolePanel.querySelectorAll(
