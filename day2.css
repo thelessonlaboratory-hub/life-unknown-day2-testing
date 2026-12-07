@@ -6161,8 +6161,207 @@ top: -10px;
   }
 
 }
-    transition: none;
+/* ==========================================
+   PULL THE LEVER — FUNCTIONAL INTERACTIONS
+   ========================================== */
+
+/* Define the available mechanical travel. */
+
+.repair-lever-option {
+  --lever-travel: 80px;
+}
+
+/* Allow physical dragging on the mounting plate. */
+
+.repair-lever-option:not(:disabled)
+.repair-lever-plate {
+  cursor: grab;
+  touch-action: none;
+}
+
+.repair-lever-option:not(:disabled)
+.repair-lever-handle {
+  cursor: grab;
+}
+
+/* Move the mechanical handle along its track. */
+
+.repair-lever-mechanism {
+  transform: translateY(
+    var(--lever-offset, 0px)
+  );
+
+  transition:
+    transform 0.22s
+    cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* Follow the pointer immediately during dragging. */
+
+.repair-lever-option.dragging
+.repair-lever-mechanism {
+  transition: none;
+}
+
+.repair-lever-option.dragging,
+.repair-lever-option.dragging
+.repair-lever-plate,
+.repair-lever-option.dragging
+.repair-lever-handle {
+  cursor: grabbing;
+}
+
+/* Fully activated mechanical position. */
+
+.repair-lever-option.pulled
+.repair-lever-mechanism {
+  transform: translateY(
+    var(--lever-travel)
+  );
+}
+
+/* ==========================================
+   SHARED LIGHT BULB — INCORRECT CIRCUIT
+   ========================================== */
+
+.repair-lever-bulb.incorrect {
+  border-color: #fca5a5;
+
+  background:
+    radial-gradient(
+      ellipse at 35% 25%,
+      #fee2e2,
+      #f87171 35%,
+      #dc2626 75%
+    );
+
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.35),
+    0 0 14px #ef4444,
+    0 0 32px rgba(239, 68, 68, 0.65),
+    0 0 55px rgba(239, 68, 68, 0.3);
+}
+
+.repair-lever-bulb.incorrect
+.repair-lever-filament {
+  border-color: #fee2e2;
+  opacity: 1;
+}
+
+.repair-lever-bulb.incorrect
+.repair-lever-filament::after {
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* ==========================================
+   SHARED LIGHT BULB — CORRECT CIRCUIT
+   ========================================== */
+
+.repair-lever-bulb.correct {
+  border-color: #bbf7d0;
+
+  background:
+    radial-gradient(
+      ellipse at 35% 25%,
+      #ecfdf5,
+      #86efac 35%,
+      #22c55e 75%
+    );
+
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.4),
+    0 0 16px #4ade80,
+    0 0 36px rgba(74, 222, 128, 0.65),
+    0 0 60px rgba(74, 222, 128, 0.3);
+}
+
+.repair-lever-bulb.correct
+.repair-lever-filament {
+  border-color: #dcfce7;
+  opacity: 1;
+}
+
+.repair-lever-bulb.correct
+.repair-lever-filament::after {
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* ==========================================
+   SELECTED CIRCUIT FEEDBACK
+   ========================================== */
+
+/* Temporarily highlight an incorrect circuit. */
+
+.repair-lever-option.incorrect
+.repair-lever-answer {
+  border-color: #f87171;
+
+  background: rgba(127, 29, 29, 0.45);
+
+  box-shadow:
+    0 0 10px rgba(248, 113, 113, 0.25);
+}
+
+/* Permanently highlight the restored circuit. */
+
+.repair-lever-option.correct
+.repair-lever-answer {
+  border-color: #4ade80;
+
+  background: rgba(20, 83, 45, 0.45);
+
+  box-shadow:
+    0 0 10px rgba(74, 222, 128, 0.25);
+}
+
+.repair-lever-option.correct
+.repair-lever-plate {
+  border-color: #4ade80;
+
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(74, 222, 128, 0.25);
+}
+
+/* ==========================================
+   RESPONSIVE MECHANICAL TRAVEL
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  .repair-lever-option {
+    --lever-travel: 65px;
   }
 
 }
+
+@media (max-width: 480px) {
+
+  .repair-lever-option {
+    --lever-travel: 55px;
+  }
+
+}
+
+/* Respect reduced-motion preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repair-lever-mechanism,
+  .repair-lever-bulb {
+    transition: none;
+  }
+
 }
