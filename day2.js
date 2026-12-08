@@ -3691,7 +3691,28 @@ slot.disabled = controlsLocked;
   // ==========================================
   // INSTALL, MOVE OR SWAP A PLATE
   // ==========================================
+  // Clear the mechanical failure warning
+  // when the student revises the assembly.
+  function clearGearFailure() {
 
+    if (!assembly.classList.contains("gear-jammed")) {
+      return;
+    }
+
+    assembly.classList.remove("gear-jammed");
+
+    conveyorStatus.textContent = "JAMMED";
+
+    const repairFeedback = document.getElementById(
+      "repairTaskFeedback"
+    );
+
+    repairFeedback.textContent = "";
+
+    repairFeedback.classList.remove("incorrect");
+
+  }
+   
   function installGearItem(itemId, targetIndex) {
 
     if (
@@ -3735,6 +3756,8 @@ slot.disabled = controlsLocked;
     // any displaced item returns to inventory.
     installedPlates[targetIndex] = itemId;
 
+    clearGearFailure();
+
     selectedItemId = null;
 
     updateGearAssembly();
@@ -3762,6 +3785,8 @@ slot.disabled = controlsLocked;
     if (sourceIndex === -1) return;
 
     installedPlates[sourceIndex] = null;
+
+    clearGearFailure();
 
     selectedItemId = null;
 
@@ -4244,6 +4269,8 @@ slot.disabled = controlsLocked;
       installedPlates.some(itemId => itemId === null)
     ) return;
 
+    clearGearFailure();
+
     gearActivationInProgress = true;
 
     selectedItemId = null;
@@ -4270,31 +4297,70 @@ slot.disabled = controlsLocked;
         installedPlates[index] === item.id
     );
 
-    // ==========================================
+       // ==========================================
     // INCORRECT ASSEMBLY
     // ==========================================
 
     if (!correctSequence) {
 
-      assembly.classList.add("gear-jammed");
+      // Stage 1: The machinery attempts to start.
+      assembly.classList.add("gear-struggling");
 
-      conveyorStatus.textContent = "JAMMED";
-
-      feedback.classList.add("incorrect");
+      conveyorStatus.textContent = "STARTING";
 
       feedback.textContent =
-        "Drive system jammed. Reconsider the sequence and try again.";
+        "Attempting to engage mechanical drive...";
 
       console.log("Incorrect gear sequence:", task.id);
 
+      // Stage 2: The gears seize and the ship shakes.
       setTimeout(() => {
 
         if (!isCurrentGearRepair()) return;
 
-        assembly.classList.remove(
-          "gear-testing",
-          "gear-jammed"
+        assembly.classList.remove("gear-struggling");
+
+        assembly.classList.add("gear-seized");
+
+        emergencyRepairPanel.classList.add(
+          "gear-impact-shake"
         );
+
+        conveyorStatus.textContent = "STALLING";
+
+        feedback.textContent =
+          "Mechanical resistance detected...";
+
+      }, reducedMotion.matches ? 200 : 1200);
+
+      // Stage 3: Display the mechanical failure.
+      setTimeout(() => {
+
+        if (!isCurrentGearRepair()) return;
+
+        emergencyRepairPanel.classList.remove(
+          "gear-impact-shake"
+        );
+
+        assembly.classList.remove("gear-seized");
+
+        assembly.classList.add("gear-jammed");
+
+        conveyorStatus.textContent = "JAMMED";
+
+        feedback.classList.add("incorrect");
+
+        feedback.textContent =
+          "Drive system jammed. Reconsider the sequence and try again.";
+
+      }, reducedMotion.matches ? 400 : 2000);
+
+      // Restore student control.
+      setTimeout(() => {
+
+        if (!isCurrentGearRepair()) return;
+
+        assembly.classList.remove("gear-testing");
 
         gearActivationInProgress = false;
 
@@ -4307,12 +4373,11 @@ slot.disabled = controlsLocked;
           preventScroll: true
         });
 
-      }, reducedMotion.matches ? 250 : 900);
+      }, reducedMotion.matches ? 600 : 3000);
 
       return;
 
     }
-
     // ==========================================
     // CORRECT ASSEMBLY
     // ==========================================
