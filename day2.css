@@ -7343,3 +7343,202 @@ top: -10px;
   }
 
 }
+/* ==========================================
+   FIX THE GEARS — MECHANICAL FAILURE SEQUENCE
+   ========================================== */
+
+/* Stage 1: Struggling to engage. */
+
+.repair-gear-assembly.gear-struggling
+.repair-gear-rotor {
+  animation:
+    repairGearStruggleLarge 1.2s linear forwards;
+}
+
+.repair-gear-assembly.gear-struggling
+.repair-gear-rotor[data-gear-index="1"],
+.repair-gear-assembly.gear-struggling
+.repair-gear-rotor[data-gear-index="3"] {
+  animation:
+    repairGearStruggleSmall 1.2s linear forwards;
+}
+
+@keyframes repairGearStruggleLarge {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  20% {
+    transform: rotate(18deg);
+  }
+
+  40% {
+    transform: rotate(8deg);
+  }
+
+  65% {
+    transform: rotate(30deg);
+  }
+
+  80% {
+    transform: rotate(16deg);
+  }
+
+  100% {
+    transform: rotate(30deg);
+  }
+}
+
+@keyframes repairGearStruggleSmall {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  20% {
+    transform: rotate(-24deg);
+  }
+
+  40% {
+    transform: rotate(-10.67deg);
+  }
+
+  65% {
+    transform: rotate(-40deg);
+  }
+
+  80% {
+    transform: rotate(-21.33deg);
+  }
+
+  100% {
+    transform: rotate(-40deg);
+  }
+}
+
+/* Stage 2: The gears abruptly seize. */
+
+.repair-gear-assembly.gear-seized
+.repair-gear-rotor {
+  transform: rotate(30deg);
+}
+
+.repair-gear-assembly.gear-seized
+.repair-gear-rotor[data-gear-index="1"],
+.repair-gear-assembly.gear-seized
+.repair-gear-rotor[data-gear-index="3"] {
+  transform: rotate(-40deg);
+}
+
+/* Shake the entire emergency repair panel. */
+
+.gear-impact-shake {
+  animation:
+    repairGearImpactShake 0.8s ease-out;
+}
+
+@keyframes repairGearImpactShake {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  10% {
+    translate: -9px 4px;
+  }
+
+  20% {
+    translate: 8px -5px;
+  }
+
+  30% {
+    translate: -7px -3px;
+  }
+
+  40% {
+    translate: 6px 4px;
+  }
+
+  50% {
+    translate: -5px 2px;
+  }
+
+  60% {
+    translate: 4px -2px;
+  }
+
+  70% {
+    translate: -3px 1px;
+  }
+
+  80% {
+    translate: 2px -1px;
+  }
+
+  90% {
+    translate: -1px 0;
+  }
+}
+
+/* Stage 3: Persistent mechanical failure. */
+
+/* Override the original brief jam animation. */
+
+.repair-gear-assembly.gear-jammed
+.repair-gear-rotor {
+  animation: none;
+  transform: rotate(30deg);
+}
+
+.repair-gear-assembly.gear-jammed
+.repair-gear-rotor[data-gear-index="1"],
+.repair-gear-assembly.gear-jammed
+.repair-gear-rotor[data-gear-index="3"] {
+  animation: none;
+  transform: rotate(-40deg);
+}
+
+.repair-gear-assembly.gear-jammed
+.repair-gear-housing {
+  border-color: #f87171;
+  box-shadow:
+    inset 0 0 30px rgba(239, 68, 68, 0.22),
+    0 0 22px rgba(239, 68, 68, 0.4);
+}
+
+.repair-gear-assembly.gear-jammed
+.repair-gear-conveyor {
+  border-color: #f87171;
+  box-shadow:
+    inset 0 0 20px rgba(239, 68, 68, 0.3),
+    0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+.repair-gear-assembly.gear-jammed
+.repair-gear-belt {
+  filter: sepia(1) saturate(3) hue-rotate(315deg);
+}
+
+.repair-gear-assembly.gear-jammed
+.repair-gear-conveyor-status {
+  color: #fca5a5;
+  text-shadow:
+    0 0 10px rgba(239, 68, 68, 0.8);
+}
+
+/* Reduced-motion accessibility. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repair-gear-assembly.gear-struggling
+  .repair-gear-rotor,
+  .gear-impact-shake {
+    animation: none !important;
+  }
+
+  .repair-gear-assembly.gear-seized
+  .repair-gear-rotor,
+  .repair-gear-assembly.gear-jammed
+  .repair-gear-rotor {
+    transform: none !important;
+  }
+
+}
