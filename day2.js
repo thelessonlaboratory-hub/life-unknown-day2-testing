@@ -3522,6 +3522,616 @@ function renderGearTask(task) {
 
   workspace.appendChild(assembly);
 
+     // ==========================================
+  // FIX THE GEARS — INTERACTIVE ASSEMBLY
+  // ==========================================
+
+  const slots = Array.from(
+    driveBoard.querySelectorAll(".repair-gear-slot")
+  );
+
+  const plates = Array.from(
+    plateTray.querySelectorAll(".repair-gear-plate")
+  );
+
+  // Track which plate occupies each gear.
+  // A null value represents an empty gear.
+  const installedPlates = Array(gearCount).fill(null);
+
+  let selectedItemId = null;
+  let gearDrag = null;
+  let suppressGearClick = false;
+
+  // Retrieve the scientific item associated with a plate.
+  function getGearItem(itemId) {
+
+    return sequence.find(
+      item => item.id === itemId
+    );
+
+  }
+
+  // ==========================================
+  // ASSEMBLY CONTROLS
+  // ==========================================
+
+  const controls = document.createElement("div");
+  controls.className = "repair-gear-controls";
+
+  assembly.insertBefore(controls, engageButton);
+
+  const returnButton = document.createElement("button");
+
+  returnButton.type = "button";
+  returnButton.className = "repair-gear-return";
+  returnButton.textContent = "RETURN SELECTED PLATE";
+
+  controls.append(returnButton, engageButton);
+
+  // ==========================================
+  // UPDATE THE VISIBLE ASSEMBLY
+  // ==========================================
+
+  function updateGearAssembly() {
+
+    slots.forEach((slot, index) => {
+
+      const itemId = installedPlates[index];
+      const item = getGearItem(itemId);
+
+      slot.disabled = false;
+
+      slot.classList.toggle(
+        "installed",
+        Boolean(item)
+      );
+
+      slot.classList.toggle(
+        "selected",
+        Boolean(item) && itemId === selectedItemId
+      );
+
+      slot.classList.toggle(
+        "available-target",
+        selectedItemId !== null &&
+        itemId !== selectedItemId
+      );
+
+      slot.textContent = item
+        ? item.text
+        : index + 1;
+
+      slot.setAttribute(
+        "aria-label",
+        item
+          ? `Gear ${index + 1}: ${item.text}`
+          : `Gear ${index + 1}, empty mounting position`
+      );
+
+      slot.setAttribute(
+        "aria-pressed",
+        String(
+          Boolean(item) &&
+          itemId === selectedItemId
+        )
+      );
+
+    });
+
+    plates.forEach(plate => {
+
+      const itemId = plate.dataset.itemId;
+
+      const installed =
+        installedPlates.includes(itemId);
+
+      plate.disabled = installed;
+
+      plate.classList.toggle(
+        "installed-in-gear",
+        installed
+      );
+
+      plate.classList.toggle(
+        "selected",
+        !installed && itemId === selectedItemId
+      );
+
+      plate.setAttribute(
+        "aria-pressed",
+        String(
+          !installed && itemId === selectedItemId
+        )
+      );
+
+    });
+
+    // Allow removal only when an installed plate
+    // is currently selected.
+    returnButton.disabled =
+      selectedItemId === null ||
+      !installedPlates.includes(selectedItemId);
+
+    // Enable activation only when every gear is filled.
+    engageButton.disabled =
+      installedPlates.some(itemId => itemId === null);
+
+  }
+
+  // ==========================================
+  // SELECT AND DESELECT PLATES
+  // ==========================================
+
+  function selectGearItem(itemId) {
+
+    selectedItemId =
+      selectedItemId === itemId
+        ? null
+        : itemId;
+
+    updateGearAssembly();
+
+  }
+
+  // ==========================================
+  // INSTALL, MOVE OR SWAP A PLATE
+  // ==========================================
+
+  function installGearItem(itemId, targetIndex) {
+
+    if (!getGearItem(itemId)) return;
+
+    if (
+      !Number.isInteger(targetIndex) ||
+      targetIndex < 0 ||
+      targetIndex >= gearCount
+    ) return;
+
+    const sourceIndex =
+      installedPlates.indexOf(itemId);
+
+    // Dropping a plate onto its own gear
+    // does not change the assembly.
+    if (sourceIndex === targetIndex) {
+
+      selectedItemId = null;
+      updateGearAssembly();
+      return;
+
+    }
+
+    const displacedItem =
+      installedPlates[targetIndex];
+
+    // Swap installed plates when necessary.
+    if (sourceIndex !== -1) {
+
+      installedPlates[sourceIndex] =
+        displacedItem;
+
+    }
+
+    // If the source was the inventory,
+    // any displaced item returns to inventory.
+    installedPlates[targetIndex] = itemId;
+
+    selectedItemId = null;
+
+    updateGearAssembly();
+
+    slots[targetIndex].focus({
+      preventScroll: true
+    });
+
+  }
+
+  // ==========================================
+  // RETURN A PLATE TO INVENTORY
+  // ==========================================
+
+  function returnGearItem(itemId) {
+
+    const sourceIndex =
+      installedPlates.indexOf(itemId);
+
+    if (sourceIndex === -1) return;
+
+    installedPlates[sourceIndex] = null;
+
+    selectedItemId = null;
+
+    updateGearAssembly();
+
+    const returnedPlate = plates.find(
+      plate => plate.dataset.itemId === itemId
+    );
+
+    if (returnedPlate) {
+
+      returnedPlate.focus({
+        preventScroll: true
+      });
+
+    }
+
+  }
+
+  returnButton.addEventListener("click", () => {
+
+    if (selectedItemId !== null) {
+
+      returnGearItem(selectedItemId);
+
+    }
+
+  });
+
+  // ==========================================
+  // CLICK AND KEYBOARD INTERACTION
+  // ==========================================
+
+  plates.forEach(plate => {
+
+    plate.addEventListener("click", event => {
+
+      if (
+        suppressGearClick &&
+        event.detail !== 0
+      ) {
+
+        suppressGearClick = false;
+        return;
+
+      }
+
+      if (plate.disabled) return;
+
+      selectGearItem(plate.dataset.itemId);
+
+    });
+
+  });
+
+  slots.forEach((slot, index) => {
+
+    slot.addEventListener("click", event => {
+
+      if (
+        suppressGearClick &&
+        event.detail !== 0
+      ) {
+
+        suppressGearClick = false;
+        return;
+
+      }
+
+      const itemId = installedPlates[index];
+
+      if (selectedItemId !== null) {
+
+        if (selectedItemId === itemId) {
+
+          selectGearItem(itemId);
+
+        } else {
+
+          installGearItem(
+            selectedItemId,
+            index
+          );
+
+        }
+
+      } else if (itemId !== null) {
+
+        selectGearItem(itemId);
+
+      }
+
+    });
+
+  });
+
+  // ==========================================
+  // DRAG-AND-DROP INTERACTION
+  // ==========================================
+
+  function clearGearDropHighlights() {
+
+    slots.forEach(slot => {
+
+      slot.classList.remove("drop-target");
+
+    });
+
+    inventory.classList.remove("drop-target");
+
+  }
+
+  function getGearDropTarget(x, y) {
+
+    const element =
+      document.elementFromPoint(x, y);
+
+    if (!element) return null;
+
+    const slot = element.closest(
+      ".repair-gear-slot"
+    );
+
+    if (slot && slots.includes(slot)) {
+
+      return {
+        type: "slot",
+        element: slot,
+        index: Number(slot.dataset.slotIndex)
+      };
+
+    }
+
+    if (inventory.contains(element)) {
+
+      return {
+        type: "inventory",
+        element: inventory
+      };
+
+    }
+
+    return null;
+
+  }
+
+  function clearGearDrag() {
+
+    if (!gearDrag) return;
+
+    if (gearDrag.ghost) {
+
+      gearDrag.ghost.remove();
+
+    }
+
+    gearDrag.source.classList.remove("dragging");
+
+    clearGearDropHighlights();
+
+    gearDrag = null;
+
+  }
+
+  function enableGearDragging(element, getItemId) {
+
+    element.addEventListener(
+      "pointerdown",
+      event => {
+
+        if (
+          gearDrag ||
+          element.disabled ||
+          !event.isPrimary ||
+          event.button !== 0
+        ) return;
+
+        suppressGearClick = false;
+
+        const itemId = getItemId();
+
+        if (!itemId) return;
+
+        gearDrag = {
+          itemId: itemId,
+          source: element,
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          active: false,
+          ghost: null
+        };
+
+        element.setPointerCapture(
+          event.pointerId
+        );
+
+      }
+    );
+
+    element.addEventListener(
+      "pointermove",
+      event => {
+
+        if (
+          !gearDrag ||
+          gearDrag.source !== element ||
+          gearDrag.pointerId !== event.pointerId
+        ) return;
+
+        const distance = Math.hypot(
+          event.clientX - gearDrag.startX,
+          event.clientY - gearDrag.startY
+        );
+
+        // Distinguish dragging from ordinary clicking.
+        if (!gearDrag.active) {
+
+          if (distance < 8) return;
+
+          gearDrag.active = true;
+
+          selectedItemId = gearDrag.itemId;
+
+          updateGearAssembly();
+
+          element.classList.add("dragging");
+
+          const ghost = document.createElement("div");
+
+          ghost.className =
+            "repair-gear-drag-ghost";
+
+          ghost.textContent =
+            getGearItem(gearDrag.itemId).text;
+
+          document.body.appendChild(ghost);
+
+          gearDrag.ghost = ghost;
+
+        }
+
+        gearDrag.ghost.style.left =
+          `${event.clientX}px`;
+
+        gearDrag.ghost.style.top =
+          `${event.clientY}px`;
+
+        clearGearDropHighlights();
+
+        const target = getGearDropTarget(
+          event.clientX,
+          event.clientY
+        );
+
+        if (target) {
+
+          target.element.classList.add(
+            "drop-target"
+          );
+
+        }
+
+      }
+    );
+
+    element.addEventListener(
+      "pointerup",
+      event => {
+
+        if (
+          !gearDrag ||
+          gearDrag.source !== element ||
+          gearDrag.pointerId !== event.pointerId
+        ) return;
+
+        const wasDragging = gearDrag.active;
+        const itemId = gearDrag.itemId;
+
+        const target = wasDragging
+          ? getGearDropTarget(
+              event.clientX,
+              event.clientY
+            )
+          : null;
+
+        clearGearDrag();
+
+        // An ordinary click is handled separately.
+        if (!wasDragging) return;
+
+        suppressGearClick = true;
+
+        if (target?.type === "slot") {
+
+          installGearItem(
+            itemId,
+            target.index
+          );
+
+        } else if (
+          target?.type === "inventory"
+        ) {
+
+          returnGearItem(itemId);
+
+          selectedItemId = null;
+          updateGearAssembly();
+
+        } else {
+
+          // An invalid drop leaves the original
+          // assembly unchanged.
+          selectedItemId = null;
+          updateGearAssembly();
+
+        }
+
+      }
+    );
+
+    function cancelGearDrag(event) {
+
+      if (
+        !gearDrag ||
+        gearDrag.source !== element ||
+        gearDrag.pointerId !== event.pointerId
+      ) return;
+
+      if (gearDrag.active) {
+
+        suppressGearClick = true;
+
+      }
+
+      clearGearDrag();
+
+      selectedItemId = null;
+
+      updateGearAssembly();
+
+    }
+
+    element.addEventListener(
+      "pointercancel",
+      cancelGearDrag
+    );
+
+    element.addEventListener(
+      "lostpointercapture",
+      cancelGearDrag
+    );
+
+  }
+
+  plates.forEach(plate => {
+
+    enableGearDragging(
+      plate,
+      () => plate.dataset.itemId
+    );
+
+  });
+
+  slots.forEach((slot, index) => {
+
+    enableGearDragging(
+      slot,
+      () => installedPlates[index]
+    );
+
+  });
+
+  // Allow students to cancel a selection.
+  assembly.addEventListener("keydown", event => {
+
+    if (event.key !== "Escape") return;
+
+    if (gearDrag?.active) {
+
+      suppressGearClick = true;
+
+    }
+
+    clearGearDrag();
+
+    selectedItemId = null;
+
+    updateGearAssembly();
+
+  });
+
+  // Initialize all interactive controls.
+  updateGearAssembly();
+
   console.log("Gear task rendered:", {
     task: task.id,
     gearCount: gearCount
