@@ -3209,24 +3209,44 @@ function renderGearTask(task) {
     // Use proportional tooth counts.
     const teeth = radius === 48 ? 16 : 12;
 
+    // Maintain consistent tooth dimensions
+    // across both gear sizes.
+    const toothPitch = Math.PI * 2 / teeth;
+    const rootRadius = radius - 4;
+    const tipRadius = radius + 2.5;
+
+    // Alternate tooth and gap alignment.
+    const phase = index % 2 === 0
+      ? 0
+      : toothPitch / 2;
+
     const points = [];
 
-    for (let i = 0; i < teeth * 4; i++) {
+    // Generate tapered teeth with clearance
+    // for the neighboring gears.
+    const toothProfile = [
+      { offset: -0.36, radius: rootRadius },
+      { offset: -0.14, radius: tipRadius },
+      { offset:  0.14, radius: tipRadius },
+      { offset:  0.36, radius: rootRadius }
+    ];
 
-      const angle =
-        i * Math.PI * 2 / (teeth * 4) +
-        (index % 2 === 0 ? 0 : Math.PI / teeth);
+    for (let i = 0; i < teeth; i++) {
 
-      const outerTooth =
-        i % 4 === 1 || i % 4 === 2;
+      const toothCenter =
+        i * toothPitch + phase;
 
-      const pointRadius =
-        radius * (outerTooth ? 1.07 : 0.93);
+      toothProfile.forEach(point => {
 
-      points.push(
-        `${Math.cos(angle) * pointRadius},` +
-        `${Math.sin(angle) * pointRadius}`
-      );
+        const angle =
+          toothCenter + point.offset * toothPitch;
+
+        points.push(
+          `${Math.cos(angle) * point.radius},` +
+          `${Math.sin(angle) * point.radius}`
+        );
+
+      });
 
     }
 
