@@ -3542,6 +3542,9 @@ function renderGearTask(task) {
   let gearDrag = null;
   let suppressGearClick = false;
 
+  let gearActivationInProgress = false;
+  let gearRepairComplete = false;
+
   // Retrieve the scientific item associated with a plate.
   function getGearItem(itemId) {
 
@@ -3574,12 +3577,16 @@ function renderGearTask(task) {
 
   function updateGearAssembly() {
 
+    const controlsLocked =
+      gearActivationInProgress ||
+      gearRepairComplete;
+
     slots.forEach((slot, index) => {
 
       const itemId = installedPlates[index];
       const item = getGearItem(itemId);
 
-      slot.disabled = false;
+slot.disabled = controlsLocked;
 
       slot.classList.toggle(
         "installed",
@@ -3625,7 +3632,8 @@ function renderGearTask(task) {
       const installed =
         installedPlates.includes(itemId);
 
-      plate.disabled = installed;
+      plate.disabled =
+        installed || controlsLocked;
 
       plate.classList.toggle(
         "installed-in-gear",
@@ -3649,11 +3657,13 @@ function renderGearTask(task) {
     // Allow removal only when an installed plate
     // is currently selected.
     returnButton.disabled =
+      controlsLocked ||
       selectedItemId === null ||
       !installedPlates.includes(selectedItemId);
 
     // Enable activation only when every gear is filled.
     engageButton.disabled =
+      controlsLocked ||
       installedPlates.some(itemId => itemId === null);
 
   }
@@ -3663,6 +3673,11 @@ function renderGearTask(task) {
   // ==========================================
 
   function selectGearItem(itemId) {
+
+    if (
+      gearActivationInProgress ||
+      gearRepairComplete
+    ) return;
 
     selectedItemId =
       selectedItemId === itemId
@@ -3678,6 +3693,11 @@ function renderGearTask(task) {
   // ==========================================
 
   function installGearItem(itemId, targetIndex) {
+
+    if (
+      gearActivationInProgress ||
+      gearRepairComplete
+    ) return;
 
     if (!getGearItem(itemId)) return;
 
@@ -3730,6 +3750,11 @@ function renderGearTask(task) {
   // ==========================================
 
   function returnGearItem(itemId) {
+
+    if (
+      gearActivationInProgress ||
+      gearRepairComplete
+    ) return;
 
     const sourceIndex =
       installedPlates.indexOf(itemId);
@@ -4128,7 +4153,224 @@ function renderGearTask(task) {
     updateGearAssembly();
 
   });
+  // ==========================================
+  // FIX THE GEARS — DRIVE SYSTEM ACTIVATION
+  // ==========================================
 
+  const pending =
+    day2ResearchRecord.pendingAsteroidRepair;
+
+  const feedback = document.getElementById(
+    "repairTaskFeedback"
+  );
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  // Ensure delayed animations cannot affect
+  // a different emergency repair.
+  function isCurrentGearRepair() {
+
+    return (
+      assembly.isConnected &&
+      !emergencyRepairOverlay.hidden &&
+      day2ResearchRecord?.pendingAsteroidRepair === pending
+    );
+
+  }
+
+  // Update the shared repair progress display.
+  function updateGearProgress(completed) {
+
+    document.getElementById(
+      "repairProgressCount"
+    ).textContent = completed ? "1 / 1" : "0 / 1";
+
+    document.querySelectorAll(
+      "#repairProgressIndicators .repair-progress-indicator"
+    ).forEach(indicator => {
+
+      indicator.classList.toggle(
+        "restored",
+        completed
+      );
+
+    });
+
+  }
+
+  // Display the fully restored machinery.
+  function displaySuccessfulGearRepair() {
+
+    gearActivationInProgress = false;
+    gearRepairComplete = true;
+
+    selectedItemId = null;
+
+    assembly.classList.remove(
+      "gear-testing",
+      "gear-jammed"
+    );
+
+    assembly.classList.add(
+      "gear-running",
+      "gear-restored"
+    );
+
+    conveyorStatus.textContent = "OPERATIONAL";
+
+    engageButton.textContent =
+      "DRIVE SYSTEM ENGAGED";
+
+    updateGearAssembly();
+
+    updateGearProgress(true);
+
+  }
+
+  // ==========================================
+  // TEST THE COMPLETE SCIENTIFIC SEQUENCE
+  // ==========================================
+
+  function activateGearDrive() {
+
+    if (!isCurrentGearRepair()) return;
+
+    if (
+      gearActivationInProgress ||
+      gearRepairComplete ||
+      gearDrag ||
+      installedPlates.some(itemId => itemId === null)
+    ) return;
+
+    gearActivationInProgress = true;
+
+    selectedItemId = null;
+
+    updateGearAssembly();
+
+    feedback.textContent = "";
+
+    feedback.classList.remove(
+      "correct",
+      "incorrect"
+    );
+
+    engageButton.textContent =
+      "TESTING DRIVE SYSTEM...";
+
+    conveyorStatus.textContent = "TESTING";
+
+    assembly.classList.add("gear-testing");
+
+    // Validate the entire assembly simultaneously.
+    const correctSequence = sequence.every(
+      (item, index) =>
+        installedPlates[index] === item.id
+    );
+
+    // ==========================================
+    // INCORRECT ASSEMBLY
+    // ==========================================
+
+    if (!correctSequence) {
+
+      assembly.classList.add("gear-jammed");
+
+      conveyorStatus.textContent = "JAMMED";
+
+      feedback.classList.add("incorrect");
+
+      feedback.textContent =
+        "Drive system jammed. Reconsider the sequence and try again.";
+
+      console.log("Incorrect gear sequence:", task.id);
+
+      setTimeout(() => {
+
+        if (!isCurrentGearRepair()) return;
+
+        assembly.classList.remove(
+          "gear-testing",
+          "gear-jammed"
+        );
+
+        gearActivationInProgress = false;
+
+        engageButton.textContent =
+          "ENGAGE DRIVE SYSTEM";
+
+        updateGearAssembly();
+
+        engageButton.focus({
+          preventScroll: true
+        });
+
+      }, reducedMotion.matches ? 250 : 900);
+
+      return;
+
+    }
+
+    // ==========================================
+    // CORRECT ASSEMBLY
+    // ==========================================
+
+    assembly.classList.remove("gear-testing");
+
+    assembly.classList.add("gear-running");
+
+    conveyorStatus.textContent = "RUNNING";
+
+    engageButton.textContent =
+      "DRIVE SYSTEM ENGAGED";
+
+    feedback.textContent =
+      "Sequence verified. Mechanical transport system restarting...";
+
+    console.log("Correct gear sequence:", task.id);
+
+    // Allow the cargo to reach the top
+    // before completing the emergency repair.
+    setTimeout(() => {
+
+      if (!isCurrentGearRepair()) return;
+
+      displaySuccessfulGearRepair();
+
+      markEmergencyRepairRestored();
+
+      document.getElementById(
+        "resumeAsteroidDefense"
+      ).focus({
+        preventScroll: true
+      });
+
+      console.log("Gear repair completed:", task.id);
+
+    }, reducedMotion.matches ? 250 : 3000);
+
+  }
+
+  engageButton.addEventListener(
+    "click",
+    activateGearDrive
+  );
+
+  // Restore the completed appearance if this
+  // emergency repair has already been resolved.
+  if (pending.stage === "completed") {
+
+    sequence.forEach((item, index) => {
+
+      installedPlates[index] = item.id;
+
+    });
+
+    displaySuccessfulGearRepair();
+
+  }
   // Initialize all interactive controls.
   updateGearAssembly();
 
