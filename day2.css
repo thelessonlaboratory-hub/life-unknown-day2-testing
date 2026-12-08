@@ -6854,3 +6854,52 @@ top: -10px;
   }
 
 }
+/* ==========================================
+   FIX THE GEARS — COMPACT INTERFACE
+   ========================================== */
+
+.repair-gear-assembly {
+  gap: 8px;
+}
+
+.repair-gear-housing {
+  padding: 8px;
+}
+
+.repair-gear-heading {
+  margin-bottom: 6px;
+}
+
+.repair-gear-drive {
+  padding: 4px;
+}
+
+.repair-gear-drive-board {
+  max-width: 480px;
+}
+
+.repair-gear-direction {
+  margin-top: 2px;
+}
+
+.repair-gear-conveyor-assembly {
+  padding: 5px;
+  gap: 4px;
+}
+
+.repair-gear-conveyor {
+  min-height: 110px;
+}
+
+.repair-gear-inventory {
+  padding: 8px;
+}
+
+.repair-gear-inventory-heading {
+  margin-bottom: 6px;
+}
+
+.repair-gear-plate {
+  min-height: 44px;
+  padding: 8px 14px;
+}
