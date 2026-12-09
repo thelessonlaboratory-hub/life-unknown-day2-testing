@@ -3358,6 +3358,11 @@ function renderGearTask(task) {
   driveBoard.style.aspectRatio =
     `${trainWidth} / 132`;
 
+     // Maintain consistent gear sizes across
+  // different assembly lengths.
+  driveBoard.style.maxWidth =
+    `${Math.min(480, trainWidth * 1.15)}px`;
+
   driveBoard.appendChild(gearTrain);
 
   centers.forEach((x, index) => {
