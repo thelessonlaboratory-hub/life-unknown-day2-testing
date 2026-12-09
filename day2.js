@@ -3093,6 +3093,15 @@ function renderGearTask(task) {
   const sequence = task.data.sequence;
   const gearCount = sequence.length;
 
+     const pending =
+    day2ResearchRecord.pendingAsteroidRepair;
+
+  const validGearItemIds = new Set(
+    sequence.map(item => item.id)
+  );
+
+  const savedGearState = pending.taskState;
+
   const assembly = document.createElement("div");
   assembly.className = "repair-gear-assembly";
 
@@ -3489,19 +3498,50 @@ function renderGearTask(task) {
     gearCount
   );
 
-  const shuffledItems =
-    shuffleAsteroidOptions(sequence);
+  // ==========================================
+  // RESTORE OR RANDOMIZE GEAR INVENTORY
+  // ==========================================
 
-  // Prevent the inventory from revealing
-  // the correct sequence by chance.
-  if (
-    shuffledItems.length > 1 &&
-    shuffledItems.every(
-      (item, index) => item.id === sequence[index].id
+  const savedInventoryOrder =
+    savedGearState?.inventoryOrder;
+
+  const validInventoryOrder = (
+    Array.isArray(savedInventoryOrder) &&
+    savedInventoryOrder.length === gearCount &&
+    new Set(savedInventoryOrder).size === gearCount &&
+    savedInventoryOrder.every(
+      itemId => validGearItemIds.has(itemId)
     )
-  ) {
+  );
 
-    shuffledItems.push(shuffledItems.shift());
+  let shuffledItems;
+
+  if (validInventoryOrder) {
+
+    // Restore the original randomized order.
+    shuffledItems = savedInventoryOrder.map(
+      itemId => sequence.find(
+        item => item.id === itemId
+      )
+    );
+
+  } else {
+
+    // Randomize only when no valid order exists.
+    shuffledItems = shuffleAsteroidOptions(sequence);
+
+    // Prevent the inventory from revealing
+    // the correct sequence by chance.
+    if (
+      shuffledItems.length > 1 &&
+      shuffledItems.every(
+        (item, index) => item.id === sequence[index].id
+      )
+    ) {
+
+      shuffledItems.push(shuffledItems.shift());
+
+    }
 
   }
 
@@ -3555,9 +3595,55 @@ function renderGearTask(task) {
     plateTray.querySelectorAll(".repair-gear-plate")
   );
 
-  // Track which plate occupies each gear.
+  // ==========================================
+  // RESTORE SAVED GEAR ASSEMBLY
+  // ==========================================
+
+  const savedInstalledPlates =
+    savedGearState?.installedPlates;
+
+  const validInstalledPlates = (
+    Array.isArray(savedInstalledPlates) &&
+    savedInstalledPlates.length === gearCount &&
+    savedInstalledPlates.every(
+      itemId =>
+        itemId === null ||
+        validGearItemIds.has(itemId)
+    ) &&
+    new Set(
+      savedInstalledPlates.filter(
+        itemId => itemId !== null
+      )
+    ).size === savedInstalledPlates.filter(
+      itemId => itemId !== null
+    ).length
+  );
+
   // A null value represents an empty gear.
-  const installedPlates = Array(gearCount).fill(null);
+  const installedPlates = validInstalledPlates
+    ? [...savedInstalledPlates]
+    : Array(gearCount).fill(null);
+
+  // Save the current inventory and assembly.
+  function saveGearTaskState() {
+
+    if (
+      day2ResearchRecord?.pendingAsteroidRepair !== pending
+    ) return;
+
+    pending.taskState = {
+
+      inventoryOrder: shuffledItems.map(
+        item => item.id
+      ),
+
+      installedPlates: [...installedPlates]
+
+    };
+
+    saveDay2ResearchRecord();
+
+  }
 
   let selectedItemId = null;
   let gearDrag = null;
@@ -3773,6 +3859,8 @@ slot.disabled = controlsLocked;
     // any displaced item returns to inventory.
     installedPlates[targetIndex] = itemId;
 
+    saveGearTaskState();
+
     clearGearFailure();
 
     selectedItemId = null;
@@ -3802,6 +3890,8 @@ slot.disabled = controlsLocked;
     if (sourceIndex === -1) return;
 
     installedPlates[sourceIndex] = null;
+
+    saveGearTaskState();
 
     clearGearFailure();
 
@@ -4198,9 +4288,6 @@ slot.disabled = controlsLocked;
   // ==========================================
   // FIX THE GEARS — DRIVE SYSTEM ACTIVATION
   // ==========================================
-
-  const pending =
-    day2ResearchRecord.pendingAsteroidRepair;
 
   const feedback = document.getElementById(
     "repairTaskFeedback"
@@ -4637,6 +4724,10 @@ slot.disabled = controlsLocked;
     displaySuccessfulGearRepair();
 
   }
+
+  // Save the initial or restored assembly.
+  saveGearTaskState();
+
   // Initialize all interactive controls.
   updateGearAssembly();
 
