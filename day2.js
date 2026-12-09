@@ -4743,6 +4743,275 @@ slot.disabled = controlsLocked;
   });
 
 }
+   
+/* ==========================================
+   REFUEL THE SHIP — VISUAL CONSTRUCTION
+   ========================================== */
+
+function renderRefuelTask(task) {
+
+  const workspace = document.getElementById(
+    "repairTaskWorkspace"
+  );
+
+  const categories = task.data.categories;
+  const items = task.data.items;
+
+  const station = document.createElement("div");
+  station.className = "repair-refuel-station";
+  station.dataset.reservoirCount = categories.length;
+
+  station.style.setProperty(
+    "--reservoir-count",
+    categories.length
+  );
+
+  // Main industrial housing.
+  const housing = document.createElement("div");
+  housing.className = "repair-refuel-housing";
+
+  const heading = document.createElement("div");
+  heading.className = "repair-refuel-heading";
+  heading.textContent = "EMERGENCY REFUELING STATION";
+
+  housing.appendChild(heading);
+
+  // Overall fuel system status.
+  const status = document.createElement("div");
+  status.className = "repair-refuel-status";
+  status.textContent = "STANDBY — FUEL REQUIRED";
+
+  housing.appendChild(status);
+
+  // Shared upper fuel distribution manifold.
+  const manifold = document.createElement("div");
+  manifold.className = "repair-refuel-manifold";
+  manifold.setAttribute("aria-hidden", "true");
+
+  const manifoldFlow = document.createElement("div");
+  manifoldFlow.className = "repair-refuel-manifold-flow";
+
+  manifold.appendChild(manifoldFlow);
+  housing.appendChild(manifold);
+
+  // Reservoir array.
+  const reservoirGrid = document.createElement("div");
+  reservoirGrid.className = "repair-refuel-reservoir-grid";
+
+  categories.forEach(category => {
+
+    const reservoir = document.createElement("div");
+    reservoir.className = "repair-refuel-reservoir";
+    reservoir.dataset.categoryId = category.id;
+
+    // Upper pipe connection.
+    const pipe = document.createElement("div");
+    pipe.className = "repair-refuel-pipe";
+
+    const pipeFlow = document.createElement("div");
+    pipeFlow.className = "repair-refuel-pipe-flow";
+
+    pipe.appendChild(pipeFlow);
+
+    // Metal reservoir body.
+    const tank = document.createElement("div");
+    tank.className = "repair-refuel-tank";
+
+    // Analog pressure gauge.
+    const gauge = document.createElement("div");
+    gauge.className = "repair-refuel-gauge";
+    gauge.setAttribute("aria-hidden", "true");
+
+    gauge.innerHTML = `
+      <svg viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="28"
+          fill="#344652" stroke="#aab9c3"
+          stroke-width="2"/>
+        <circle cx="30" cy="30" r="23"
+          fill="#dbe3e8" stroke="#182b37"
+          stroke-width="2"/>
+
+        <path d="M46 17 A21 21 0 0 1 50 35"
+          fill="none" stroke="#45a36d"
+          stroke-width="4"/>
+
+        <path d="M49 38 A21 21 0 0 1 43 47"
+          fill="none" stroke="#dc4545"
+          stroke-width="4"/>
+
+        <g stroke="#344652" stroke-width="1.5">
+          <path d="M30 9 V15"/>
+          <path d="M12 19 L17 22"/>
+          <path d="M9 30 H15"/>
+          <path d="M12 41 L17 38"/>
+          <path d="M19 12 L22 17"/>
+          <path d="M41 12 L38 17"/>
+          <path d="M45 22 L50 19"/>
+          <path d="M45 30 H51"/>
+          <path d="M43 38 L48 41"/>
+        </g>
+
+        <g class="repair-refuel-gauge-needle"
+          transform="rotate(-115 30 30)">
+          <path d="M30 34 V12"
+            stroke="#b42335"
+            stroke-width="2.5"
+            stroke-linecap="round"/>
+        </g>
+
+        <circle cx="30" cy="30" r="3.5"
+          fill="#344652"/>
+
+        <text x="30" y="44"
+          text-anchor="middle"
+          font-size="6"
+          font-weight="bold"
+          fill="#344652">PRESSURE</text>
+      </svg>
+    `;
+
+    // Physical warning indicator.
+    const indicator = document.createElement("span");
+    indicator.className = "repair-refuel-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+
+    // Transparent fuel-level window.
+    const window = document.createElement("div");
+    window.className = "repair-refuel-window";
+    window.setAttribute("aria-hidden", "true");
+
+    const liquid = document.createElement("div");
+    liquid.className = "repair-refuel-liquid";
+
+    const surface = document.createElement("div");
+    surface.className = "repair-refuel-liquid-surface";
+
+    liquid.appendChild(surface);
+
+    // Reserve bubble elements for later animations.
+    for (let i = 0; i < 5; i++) {
+
+      const bubble = document.createElement("span");
+      bubble.className = "repair-refuel-bubble";
+
+      bubble.style.setProperty(
+        "--bubble-index",
+        i
+      );
+
+      liquid.appendChild(bubble);
+    }
+
+    const markings = document.createElement("div");
+    markings.className = "repair-refuel-markings";
+
+    for (let i = 0; i < 5; i++) {
+
+      const mark = document.createElement("span");
+      markings.appendChild(mark);
+    }
+
+    window.append(liquid, markings);
+
+    // Scientific category label.
+    const label = document.createElement("div");
+    label.className = "repair-refuel-tank-label";
+    label.textContent = category.label;
+
+    tank.append(gauge, indicator, window, label);
+
+    // Lower intake coupling.
+    const intake = document.createElement("div");
+    intake.className = "repair-refuel-intake";
+    intake.setAttribute("aria-hidden", "true");
+
+    // Flexible docking area.
+    const dock = document.createElement("div");
+    dock.className = "repair-refuel-dock";
+    dock.dataset.categoryId = category.id;
+
+    const dockHeading = document.createElement("div");
+    dockHeading.className = "repair-refuel-dock-heading";
+    dockHeading.textContent = "CANISTER DOCK";
+
+    const dockContents = document.createElement("div");
+    dockContents.className = "repair-refuel-dock-contents";
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "repair-refuel-dock-placeholder";
+    placeholder.textContent = "AWAITING FUEL";
+
+    dockContents.appendChild(placeholder);
+    dock.append(dockHeading, dockContents);
+
+    reservoir.append(pipe, tank, intake, dock);
+    reservoirGrid.appendChild(reservoir);
+
+  });
+
+  housing.appendChild(reservoirGrid);
+  station.appendChild(housing);
+
+  // Available fuel canisters.
+  const inventory = document.createElement("div");
+  inventory.className = "repair-refuel-inventory";
+
+  const inventoryHeading = document.createElement("div");
+  inventoryHeading.className = "repair-refuel-heading";
+  inventoryHeading.textContent = "AVAILABLE FUEL CANISTERS";
+
+  const tray = document.createElement("div");
+  tray.className = "repair-refuel-tray";
+
+  const shuffledItems = shuffleAsteroidOptions(items);
+
+  shuffledItems.forEach(item => {
+
+    const canister = document.createElement("button");
+    canister.type = "button";
+    canister.className = "repair-refuel-canister";
+    canister.dataset.itemId = item.id;
+    canister.disabled = true;
+
+    const label = document.createElement("span");
+    label.className = "repair-refuel-canister-label";
+    label.textContent = item.text;
+
+    const fuelWindow = document.createElement("span");
+    fuelWindow.className = "repair-refuel-canister-window";
+    fuelWindow.setAttribute("aria-hidden", "true");
+
+    const fuel = document.createElement("span");
+    fuel.className = "repair-refuel-canister-fuel";
+
+    fuelWindow.appendChild(fuel);
+    canister.append(label, fuelWindow);
+
+    tray.appendChild(canister);
+
+  });
+
+  inventory.append(inventoryHeading, tray);
+  station.appendChild(inventory);
+
+  // Pump activation control.
+  const activateButton = document.createElement("button");
+  activateButton.type = "button";
+  activateButton.className = "repair-refuel-activate";
+  activateButton.textContent = "ACTIVATE FUEL PUMPS";
+  activateButton.disabled = true;
+
+  station.appendChild(activateButton);
+  workspace.appendChild(station);
+
+  console.log("Refuel task rendered:", {
+    task: task.id,
+    reservoirs: categories.length,
+    canisters: items.length
+  });
+
+}
+
 // Open the shared emergency repair panel.
 async function openEmergencyRepairPanel() {
 
@@ -4768,7 +5037,7 @@ async function openEmergencyRepairPanel() {
     // TEMPORARY: Use the prototype gear task
   // for new emergency repairs.
   // Preserve the task assigned to an existing repair.
-  const prototypeTaskId = "R02-G01";
+  const prototypeTaskId = "R01-F01";
 
   const selectedTaskId =
     pending.taskId ||
@@ -4804,7 +5073,8 @@ async function openEmergencyRepairPanel() {
   const taskTitles = {
     wiring: "FIX THE WIRING",
     lever: "PULL THE LEVER",
-    gears: "FIX THE GEARS"
+    gears: "FIX THE GEARS",
+    refuel: "REFUEL THE SHIP"
   };
 
   document.getElementById(
@@ -4897,6 +5167,10 @@ async function openEmergencyRepairPanel() {
   } else if (task.type === "gears") {
 
     renderGearTask(task);
+
+  } else if (task.type === "refuel") {
+
+    renderRefuelTask(task);
 
   }
   // Prevent interaction with the underlying cockpit.
