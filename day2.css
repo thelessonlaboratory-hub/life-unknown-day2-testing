@@ -7739,3 +7739,14 @@ top: -10px;
   }
 
 }
+/* ==========================================
+   FIX THE GEARS — FIVE-GEAR PLATE SPACING
+   ========================================== */
+
+.repair-gear-assembly[data-gear-count="5"]
+.repair-gear-slot.installed {
+  width: 16%;
+  max-width: 85px;
+  min-width: 0;
+  box-sizing: border-box;
+}
