@@ -7750,3 +7750,649 @@ top: -10px;
   min-width: 0;
   box-sizing: border-box;
 }
+
+
+/* ==========================================
+   REFUEL THE SHIP — VISUAL CONSTRUCTION
+   ========================================== */
+
+.repair-refuel-station {
+  --fuel-color: #ff27cf;
+  --fuel-highlight: #ffb3f5;
+  --fuel-shadow: #d900a8;
+  --fuel-glow: rgba(255, 39, 207, 0.45);
+
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Industrial machine housing */
+
+.repair-refuel-housing {
+  padding: 10px 14px 12px;
+
+  border: 2px solid #718592;
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #344956,
+      #192c38 50%,
+      #101d28
+    );
+
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.5),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.repair-refuel-heading {
+  margin-bottom: 6px;
+
+  color: #c4d4df;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.repair-refuel-status {
+  margin-bottom: 8px;
+
+  color: #f2c078;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Upper distribution manifold */
+
+.repair-refuel-manifold {
+  position: relative;
+
+  width: calc(
+    100% - 100% / var(--reservoir-count)
+  );
+
+  height: 13px;
+  margin: 0 auto;
+
+  border: 2px solid #a3b3be;
+  border-radius: 5px;
+
+  background: #101c26;
+
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.repair-refuel-manifold-flow {
+  position: absolute;
+  inset: 3px;
+
+  border-radius: 2px;
+  background: var(--fuel-color);
+
+  box-shadow: 0 0 8px var(--fuel-glow);
+  opacity: 0;
+}
+
+/* Reservoir array */
+
+.repair-refuel-reservoir-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(var(--reservoir-count), minmax(0, 1fr));
+
+  gap: 12px;
+  align-items: stretch;
+}
+
+.repair-refuel-reservoir {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Vertical pipe connections */
+
+.repair-refuel-pipe {
+  position: relative;
+
+  width: 13px;
+  height: 20px;
+
+  border-left: 2px solid #a3b3be;
+  border-right: 2px solid #a3b3be;
+
+  background: #101c26;
+}
+
+.repair-refuel-pipe-flow {
+  position: absolute;
+  inset: 0 3px;
+
+  background: var(--fuel-color);
+  box-shadow: 0 0 8px var(--fuel-glow);
+
+  opacity: 0;
+}
+
+/* Metal reservoir body */
+
+.repair-refuel-tank {
+  position: relative;
+
+  width: 100%;
+  max-width: 180px;
+  min-height: 132px;
+
+  padding: 22px 13px 8px;
+
+  border: 2px solid #b0bec7;
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #405461 0%,
+      #8296a2 12%,
+      #b6c3cb 30%,
+      #718592 60%,
+      #405461 100%
+    );
+
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.4),
+    0 3px 7px rgba(0, 0, 0, 0.5);
+}
+
+/* Analog pressure gauge */
+
+.repair-refuel-gauge {
+  position: absolute;
+
+  top: -24px;
+  left: 50%;
+
+  width: 46px;
+  height: 46px;
+
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.repair-refuel-gauge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Physical warning light */
+
+.repair-refuel-indicator {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  width: 9px;
+  height: 9px;
+
+  border: 1px solid #fce0aa;
+  border-radius: 50%;
+
+  background: #f2b65b;
+
+  box-shadow:
+    0 0 6px rgba(242, 182, 91, 0.6);
+}
+
+/* Transparent liquid-level window */
+
+.repair-refuel-window {
+  position: relative;
+
+  height: 78px;
+  overflow: hidden;
+
+  border: 3px solid #b3c0c9;
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #07131d,
+      #142631 45%,
+      #08151f
+    );
+
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.8),
+    0 0 8px rgba(255, 39, 207, 0.15);
+}
+
+/* Glass reflection */
+
+.repair-refuel-window::after {
+  content: "";
+
+  position: absolute;
+
+  top: 5px;
+  bottom: 5px;
+  left: 7px;
+
+  width: 5px;
+  border-radius: 3px;
+
+  background: rgba(255, 255, 255, 0.17);
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Luminous neon pink fuel */
+
+.repair-refuel-liquid {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 14%;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--fuel-highlight),
+      var(--fuel-color) 20%,
+      var(--fuel-shadow) 100%
+    );
+
+  box-shadow:
+    0 0 12px var(--fuel-glow),
+    inset 0 0 8px rgba(255, 179, 245, 0.35);
+}
+
+.repair-refuel-liquid-surface {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+  border-radius: 50%;
+
+  background: var(--fuel-highlight);
+
+  box-shadow:
+    0 0 6px var(--fuel-color);
+}
+
+/* Bubble elements reserved for Round 3 */
+
+.repair-refuel-bubble {
+  position: absolute;
+
+  left: calc(10% + var(--bubble-index) * 18%);
+  bottom: 0;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: var(--fuel-highlight);
+
+  box-shadow:
+    0 0 5px var(--fuel-color);
+
+  opacity: 0;
+}
+
+/* Analog liquid-level markings */
+
+.repair-refuel-markings {
+  position: absolute;
+
+  top: 7px;
+  bottom: 7px;
+  right: 5px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  pointer-events: none;
+}
+
+.repair-refuel-markings span {
+  display: block;
+
+  width: 9px;
+  height: 1px;
+
+  background: #d2e0e8;
+}
+
+/* Reservoir category plate */
+
+.repair-refuel-tank-label {
+  margin-top: 6px;
+  padding: 5px 3px;
+
+  border: 1px solid #a3b3be;
+  border-radius: 3px;
+
+  background: #233b49;
+  color: #edf7ff;
+
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+}
+
+/* Lower fuel intake coupling */
+
+.repair-refuel-intake {
+  width: 22px;
+  height: 13px;
+
+  border: 2px solid #a3b3be;
+
+  background:
+    repeating-linear-gradient(
+      180deg,
+      #526773 0px,
+      #526773 3px,
+      #a3b3be 3px,
+      #a3b3be 5px
+    );
+}
+
+/* Flexible canister docking areas */
+
+.repair-refuel-dock {
+  width: 100%;
+  flex: 1;
+  min-height: 66px;
+
+  padding: 6px;
+
+  border: 1px dashed #8296a2;
+  border-radius: 5px;
+
+  background: #0b1923;
+
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.repair-refuel-dock-heading {
+  margin-bottom: 5px;
+
+  color: #9eb3c1;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.repair-refuel-dock-contents {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.repair-refuel-dock-placeholder {
+  padding: 10px 2px;
+
+  color: #8296a2;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* Available fuel canister inventory */
+
+.repair-refuel-inventory {
+  padding: 8px;
+
+  border: 1px solid #526d80;
+  border-radius: 8px;
+
+  background: #0b1923;
+}
+
+.repair-refuel-tray {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(90px, 1fr));
+
+  gap: 8px;
+}
+
+/* Industrial pressurized canisters */
+
+.repair-refuel-canister {
+  position: relative;
+
+  min-width: 0;
+  min-height: 43px;
+
+  padding: 6px 13px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  border: 1px solid #d4b88b;
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #b89b69,
+      #8b7048 35%,
+      #655035 100%
+    );
+
+  color: #fff1d7;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.repair-refuel-canister:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Metal reinforcing bands */
+
+.repair-refuel-canister::before,
+.repair-refuel-canister::after {
+  content: "";
+
+  position: absolute;
+
+  top: 3px;
+  bottom: 3px;
+
+  width: 5px;
+  border-radius: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #526773,
+      #b0bec7,
+      #526773
+    );
+
+  pointer-events: none;
+}
+
+.repair-refuel-canister::before {
+  left: 4px;
+}
+
+.repair-refuel-canister::after {
+  right: 4px;
+}
+
+.repair-refuel-canister-label {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Small canister fuel-level indicator */
+
+.repair-refuel-canister-window {
+  display: block;
+
+  width: 100%;
+  max-width: 80px;
+  height: 6px;
+
+  overflow: hidden;
+
+  border: 1px solid #a3b3be;
+  border-radius: 3px;
+
+  background: #101c26;
+}
+
+.repair-refuel-canister-fuel {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: var(--fuel-color);
+
+  box-shadow:
+    0 0 6px var(--fuel-glow);
+}
+
+/* Pump activation control */
+
+.repair-refuel-activate {
+  align-self: center;
+
+  width: 100%;
+  max-width: 360px;
+  min-height: 42px;
+
+  padding: 10px 16px;
+
+  border: 1px solid #d4a35f;
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #8b633b,
+      #4b3825
+    );
+
+  color: #ffe2ad;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+}
+
+.repair-refuel-activate:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive refueling layout */
+
+@media (max-width: 700px) {
+
+  .repair-refuel-reservoir-grid {
+    gap: 6px;
+  }
+
+  .repair-refuel-housing {
+    padding: 8px;
+  }
+
+  .repair-refuel-tank {
+    padding: 22px 6px 6px;
+  }
+
+  .repair-refuel-tank-label {
+    font-size: 10px;
+  }
+
+  .repair-refuel-canister {
+    font-size: 11px;
+  }
+
+  .repair-refuel-tray {
+    grid-template-columns:
+      repeat(auto-fit, minmax(75px, 1fr));
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .repair-refuel-reservoir-grid {
+    gap: 4px;
+  }
+
+  .repair-refuel-tank {
+    padding: 22px 3px 5px;
+  }
+
+  .repair-refuel-window {
+    height: 65px;
+  }
+
+  .repair-refuel-tank-label {
+    font-size: 9px;
+  }
+
+  .repair-refuel-dock {
+    padding: 3px;
+  }
+
+  .repair-refuel-dock-heading,
+  .repair-refuel-dock-placeholder {
+    font-size: 8px;
+  }
+
+  .repair-refuel-tray {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
