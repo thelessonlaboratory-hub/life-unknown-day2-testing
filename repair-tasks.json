@@ -85,6 +85,62 @@
             "id": "s4",
             "text": "Hawk"
           }
+              ]
+      }
+    },
+    {
+      "id": "R02-G02",
+      "type": "gears",
+      "record": "02",
+      "concept": "Energy transfer through food chains",
+      "system": "MECHANICAL TRANSPORT SYSTEM",
+      "instructions": "Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "data": {
+        "sequence": [
+          {
+            "id": "s1",
+            "text": "Grass"
+          },
+          {
+            "id": "s2",
+            "text": "Rabbit"
+          },
+          {
+            "id": "s3",
+            "text": "Fox"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02-G03",
+      "type": "gears",
+      "record": "02",
+      "concept": "Energy transfer through food chains",
+      "system": "MECHANICAL TRANSPORT SYSTEM",
+      "instructions": "Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "data": {
+        "sequence": [
+          {
+            "id": "s1",
+            "text": "Algae"
+          },
+          {
+            "id": "s2",
+            "text": "Krill"
+          },
+          {
+            "id": "s3",
+            "text": "Squid"
+          },
+          {
+            "id": "s4",
+            "text": "Seal"
+          },
+          {
+            "id": "s5",
+            "text": "Orca"
+          }
         ]
       }
     }
