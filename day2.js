@@ -3414,11 +3414,32 @@ function renderGearTask(task) {
   belt.className = "repair-gear-belt";
 
   const cargo = document.createElement("div");
-  cargo.className = "repair-gear-cargo";
+
+  cargo.className =
+    "repair-gear-cargo repair-gear-cargo-primary";
 
   cargo.textContent = "CARGO";
 
-  conveyor.append(belt, cargo);
+  const secondCargo = document.createElement("div");
+
+  secondCargo.className =
+    "repair-gear-cargo repair-gear-cargo-secondary";
+
+  secondCargo.textContent = "CARGO";
+
+  const receivingChute = document.createElement("div");
+
+  receivingChute.className =
+    "repair-gear-receiving-chute";
+
+  receivingChute.setAttribute("aria-hidden", "true");
+
+  conveyor.append(
+    belt,
+    cargo,
+    secondCargo,
+    receivingChute
+  );
 
   const conveyorLabel =
     document.createElement("div");
@@ -4282,6 +4303,63 @@ slot.disabled = controlsLocked;
     requestAnimationFrame(animateFrame);
 
   }
+     // ==========================================
+  // CONTINUOUS MECHANICAL DRIVE ROTATION
+  // ==========================================
+
+  let gearDriveAnimationFrame = null;
+
+  function startGearDriveRotation() {
+
+    // Prevent duplicate animation loops.
+    if (gearDriveAnimationFrame !== null) return;
+
+    if (reducedMotion.matches) return;
+
+    const startTime = performance.now();
+
+    function rotateDrive(now) {
+
+      // Stop when the student leaves the repair.
+      if (
+        !isCurrentGearRepair() ||
+        !assembly.classList.contains("gear-running")
+      ) {
+
+        gearDriveAnimationFrame = null;
+
+        return;
+
+      }
+
+      // Respect changes to accessibility settings.
+      if (reducedMotion.matches) {
+
+        setGearRotation(0);
+
+        gearDriveAnimationFrame = null;
+
+        return;
+
+      }
+
+      const elapsed = now - startTime;
+
+      // Large gears complete one revolution
+      // every four seconds.
+      const angle = (elapsed / 4000) * 360;
+
+      setGearRotation(angle);
+
+      gearDriveAnimationFrame =
+        requestAnimationFrame(rotateDrive);
+
+    }
+
+    gearDriveAnimationFrame =
+      requestAnimationFrame(rotateDrive);
+
+  }
   // Ensure delayed animations cannot affect
   // a different emergency repair.
   function isCurrentGearRepair() {
@@ -4331,6 +4409,8 @@ slot.disabled = controlsLocked;
       "gear-running",
       "gear-restored"
     );
+
+    startGearDriveRotation();
 
     conveyorStatus.textContent = "OPERATIONAL";
 
@@ -4504,6 +4584,8 @@ slot.disabled = controlsLocked;
     assembly.classList.remove("gear-testing");
 
     assembly.classList.add("gear-running");
+
+    startGearDriveRotation();
 
     conveyorStatus.textContent = "RUNNING";
 
