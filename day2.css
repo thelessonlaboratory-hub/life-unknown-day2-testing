@@ -7542,3 +7542,36 @@ top: -10px;
   }
 
 }
+/* ==========================================
+   FIX THE GEARS — NATIVE ROTATION CORRECTION
+   ========================================== */
+
+/* Allow JavaScript to control native SVG
+   rotation during an unsuccessful activation. */
+
+.repair-gear-assembly.gear-struggling
+.repair-gear-rotor,
+.repair-gear-assembly.gear-seized
+.repair-gear-rotor,
+.repair-gear-assembly.gear-jammed
+.repair-gear-rotor {
+  animation: none !important;
+  transform: revert !important;
+}
+
+/* Reuse the original asteroid impact animation. */
+
+.emergency-repair-panel.gear-impact-shake {
+  animation:
+    cockpitImpactShake 800ms ease-out;
+}
+
+/* Respect reduced-motion accessibility settings. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .emergency-repair-panel.gear-impact-shake {
+    animation: none !important;
+  }
+
+}
