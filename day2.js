@@ -4762,7 +4762,7 @@ async function openEmergencyRepairPanel() {
     // TEMPORARY: Use the prototype gear task
   // for new emergency repairs.
   // Preserve the task assigned to an existing repair.
-  const prototypeTaskId = "R02-G01";
+  const prototypeTaskId = "R02-G02";
 
   const selectedTaskId =
     pending.taskId ||
