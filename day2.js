@@ -3104,6 +3104,7 @@ function renderGearTask(task) {
 
   const assembly = document.createElement("div");
   assembly.className = "repair-gear-assembly";
+     assembly.dataset.gearCount = gearCount;
 
   // Create the mechanical housing.
   const housing = document.createElement("div");
