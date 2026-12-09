@@ -143,6 +143,62 @@
           }
         ]
       }
-    }
+    },
+    {
+  "id": "R01-F01",
+  "type": "refuel",
+  "record": "01",
+  "concept": "Ecological roles",
+  "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+  "instructions": "Dock each fuel canister beneath the reservoir that corresponds to the organism's ecological role. Then activate the fuel pumps.",
+  "data": {
+    "categories": [
+      {
+        "id": "producer",
+        "label": "Producers"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumers"
+      },
+      {
+        "id": "decomposer",
+        "label": "Decomposers"
+      }
+    ],
+    "items": [
+      {
+        "id": "f1",
+        "text": "Grass",
+        "category": "producer"
+      },
+      {
+        "id": "f2",
+        "text": "Algae",
+        "category": "producer"
+      },
+      {
+        "id": "f3",
+        "text": "Oak tree",
+        "category": "producer"
+      },
+      {
+        "id": "f4",
+        "text": "Hawk",
+        "category": "consumer"
+      },
+      {
+        "id": "f5",
+        "text": "Mouse",
+        "category": "consumer"
+      },
+      {
+        "id": "f6",
+        "text": "Fungi",
+        "category": "decomposer"
+      }
+    ]
+  }
+}
   ]
 }
