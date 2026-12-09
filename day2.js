@@ -4205,9 +4205,22 @@ slot.disabled = controlsLocked;
         ? angle
         : -angle * (16 / 12);
 
-      rotor.setAttribute(
+      rotor.style.setProperty(
+        "transform-box",
+        "fill-box",
+        "important"
+      );
+
+      rotor.style.setProperty(
+        "transform-origin",
+        "center",
+        "important"
+      );
+
+      rotor.style.setProperty(
         "transform",
-        `rotate(${rotation} 0 0)`
+        `rotate(${rotation}deg)`,
+        "important"
       );
 
     });
