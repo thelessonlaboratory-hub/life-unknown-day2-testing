@@ -3404,7 +3404,7 @@ function renderGearTask(task) {
   conveyorStatus.className =
     "repair-gear-conveyor-status";
 
-  conveyorStatus.textContent = "JAMMED";
+  conveyorStatus.textContent = "STANDBY";
 
   const conveyor = document.createElement("div");
 
@@ -3695,13 +3695,9 @@ slot.disabled = controlsLocked;
   // when the student revises the assembly.
   function clearGearFailure() {
 
-    if (!assembly.classList.contains("gear-jammed")) {
-      return;
-    }
-
     assembly.classList.remove("gear-jammed");
 
-    conveyorStatus.textContent = "JAMMED";
+    conveyorStatus.textContent = "STANDBY";
 
     const repairFeedback = document.getElementById(
       "repairTaskFeedback"
@@ -4192,7 +4188,87 @@ slot.disabled = controlsLocked;
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
+  // ==========================================
+  // NATIVE SVG GEAR ROTATION
+  // ==========================================
 
+  const gearRotors = Array.from(
+    gearTrain.querySelectorAll(".repair-gear-rotor")
+  );
+
+  // Rotate each gear around its own central hub.
+  function setGearRotation(angle) {
+
+    gearRotors.forEach((rotor, index) => {
+
+      const rotation = index % 2 === 0
+        ? angle
+        : -angle * (16 / 12);
+
+      rotor.setAttribute(
+        "transform",
+        `rotate(${rotation} 0 0)`
+      );
+
+    });
+
+  }
+
+  // Animate the gears attempting to overcome
+  // mechanical resistance.
+  function animateGearStruggle(duration) {
+
+    if (reducedMotion.matches) return;
+
+    const startTime = performance.now();
+
+    const rotationPoints = [
+      0, 18, 8, 30, 16, 45
+    ];
+
+    function animateFrame(now) {
+
+      if (!isCurrentGearRepair()) return;
+
+      if (!assembly.classList.contains(
+        "gear-struggling"
+      )) return;
+
+      const progress = Math.min(
+        (now - startTime) / duration,
+        1
+      );
+
+      const position =
+        progress * (rotationPoints.length - 1);
+
+      const index = Math.min(
+        Math.floor(position),
+        rotationPoints.length - 2
+      );
+
+      const fraction = position - index;
+
+      const angle =
+        rotationPoints[index] +
+        (
+          rotationPoints[index + 1] -
+          rotationPoints[index]
+        ) * fraction;
+
+      setGearRotation(angle);
+
+      if (progress < 1) {
+
+        requestAnimationFrame(animateFrame);
+
+      }
+
+    }
+
+    requestAnimationFrame(animateFrame);
+
+  }
   // Ensure delayed animations cannot affect
   // a different emergency repair.
   function isCurrentGearRepair() {
@@ -4297,13 +4373,21 @@ slot.disabled = controlsLocked;
         installedPlates[index] === item.id
     );
 
-       // ==========================================
+        // ==========================================
     // INCORRECT ASSEMBLY
     // ==========================================
 
     if (!correctSequence) {
 
-      // Stage 1: The machinery attempts to start.
+      const motionReduced = reducedMotion.matches;
+
+      console.log(
+        "Gear animation reduced-motion setting:",
+        motionReduced
+      );
+
+      // Stage 1: Attempt to start the machinery.
+
       assembly.classList.add("gear-struggling");
 
       conveyorStatus.textContent = "STARTING";
@@ -4311,9 +4395,10 @@ slot.disabled = controlsLocked;
       feedback.textContent =
         "Attempting to engage mechanical drive...";
 
-      console.log("Incorrect gear sequence:", task.id);
+      animateGearStruggle(1500);
 
-      // Stage 2: The gears seize and the ship shakes.
+      // Stage 2: Mechanical resistance and impact.
+
       setTimeout(() => {
 
         if (!isCurrentGearRepair()) return;
@@ -4322,18 +4407,25 @@ slot.disabled = controlsLocked;
 
         assembly.classList.add("gear-seized");
 
-        emergencyRepairPanel.classList.add(
-          "gear-impact-shake"
-        );
+        if (!motionReduced) {
+
+          setGearRotation(45);
+
+          emergencyRepairPanel.classList.add(
+            "gear-impact-shake"
+          );
+
+        }
 
         conveyorStatus.textContent = "STALLING";
 
         feedback.textContent =
           "Mechanical resistance detected...";
 
-      }, reducedMotion.matches ? 200 : 1200);
+      }, motionReduced ? 400 : 1500);
 
       // Stage 3: Display the mechanical failure.
+
       setTimeout(() => {
 
         if (!isCurrentGearRepair()) return;
@@ -4353,14 +4445,28 @@ slot.disabled = controlsLocked;
         feedback.textContent =
           "Drive system jammed. Reconsider the sequence and try again.";
 
-      }, reducedMotion.matches ? 400 : 2000);
+      }, motionReduced ? 800 : 2300);
 
-      // Restore student control.
+      // Stage 4: Automatically reset the machinery.
+
       setTimeout(() => {
 
         if (!isCurrentGearRepair()) return;
 
-        assembly.classList.remove("gear-testing");
+        assembly.classList.remove(
+          "gear-testing",
+          "gear-struggling",
+          "gear-seized",
+          "gear-jammed"
+        );
+
+        emergencyRepairPanel.classList.remove(
+          "gear-impact-shake"
+        );
+
+        setGearRotation(0);
+
+        conveyorStatus.textContent = "STANDBY";
 
         gearActivationInProgress = false;
 
@@ -4373,7 +4479,7 @@ slot.disabled = controlsLocked;
           preventScroll: true
         });
 
-      }, reducedMotion.matches ? 600 : 3000);
+      }, motionReduced ? 2500 : 4000);
 
       return;
 
