@@ -8826,3 +8826,101 @@ top: -10px;
   margin-bottom: 4px;
   font-size: 12px;
 }
+/* ==========================================
+   REFUEL THE SHIP — STABLE FEEDBACK LAYOUT
+   ========================================== */
+
+/* Reserve two lines of feedback space from
+   the moment the refueling station loads. */
+
+.repair-refuel-feedback-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 32px;
+  margin-bottom: 6px;
+
+  text-align: center;
+}
+
+/* Preserve the same space in every repair state. */
+
+.repair-refuel-feedback-slot
+.repair-task-feedback {
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  margin: 0 !important;
+
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* Display neutral guidance when no diagnostic
+   feedback has been generated. */
+
+.emergency-repair-panel:has(.repair-refuel-station)
+.repair-refuel-feedback-slot
+.repair-task-feedback:empty {
+  display: block;
+}
+
+.repair-refuel-feedback-slot
+.repair-task-feedback:empty::before {
+  content: "Dock all canisters before activating the fuel pumps.";
+  color: #9eb7c8;
+}
+
+/* Display appropriate guidance during activation. */
+
+.refuel-testing
+.repair-refuel-feedback-slot
+.repair-task-feedback:empty::before {
+  content: "Checking fuel distribution and reservoir pressure.";
+  color: #7dd3fc;
+}
+
+/* Reduce unnecessary space between the status
+   heading and its associated feedback. */
+
+.repair-refuel-status {
+  margin-bottom: 2px;
+}
+
+/* Reclaim vertical space from the surrounding
+   panel without changing machinery dimensions. */
+
+.emergency-repair-panel:has(.repair-refuel-station) {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.emergency-repair-panel:has(.repair-refuel-station)
+.repair-panel-header {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.emergency-repair-panel:has(.repair-refuel-station)
+.repair-task-section {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.emergency-repair-panel:has(.repair-refuel-station)
+#repairTaskTitle {
+  margin-bottom: 5px;
+}
+
+.emergency-repair-panel:has(.repair-refuel-station)
+#repairTaskInstructions {
+  margin-bottom: 10px;
+}
+
+/* Prevent horizontal layout shifts if scrolling
+   becomes necessary in crowded configurations. */
+
+.emergency-repair-panel:has(.repair-refuel-station) {
+  scrollbar-gutter: stable both-edges;
+}
