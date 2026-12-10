@@ -8395,84 +8395,20 @@ top: -10px;
   }
 
 }
-
 /* ==========================================
-   REFUEL THE SHIP — COMPACT LAYOUT
+   REFUEL THE SHIP — COMPACT REPAIR PANEL
    ========================================== */
 
-.repair-refuel-station {
-  gap: 6px;
+/* Hide redundant single-task progress display. */
+
+.emergency-repair-panel:has(.repair-refuel-station)
+.repair-progress {
+  display: none;
 }
 
-.repair-refuel-housing {
-  padding: 8px 12px;
-}
+/* Eliminate unused space when no feedback is present. */
 
-.repair-refuel-heading {
-  margin-bottom: 4px;
-}
-
-.repair-refuel-status {
-  margin-bottom: 5px;
-}
-
-.repair-refuel-manifold {
-  height: 11px;
-}
-
-.repair-refuel-pipe {
-  height: 17px;
-}
-
-.repair-refuel-tank {
-  min-height: 0;
-  padding-top: 19px;
-  padding-bottom: 5px;
-}
-
-.repair-refuel-gauge {
-  width: 40px;
-  height: 40px;
-  top: -21px;
-}
-
-.repair-refuel-window {
-  height: 58px;
-}
-
-.repair-refuel-tank-label {
-  margin-top: 4px;
-  padding: 4px 3px;
-}
-
-.repair-refuel-intake {
-  height: 10px;
-}
-
-.repair-refuel-dock {
-  min-height: 46px;
-  padding: 4px;
-}
-
-.repair-refuel-dock-heading {
-  margin-bottom: 3px;
-}
-
-.repair-refuel-dock-placeholder {
-  padding: 5px 2px;
-}
-
-.repair-refuel-inventory {
-  padding: 6px;
-}
-
-.repair-refuel-canister {
-  min-height: 38px;
-  padding-top: 4px;
-  padding-bottom: 5px;
-}
-
-.repair-refuel-activate {
-  min-height: 36px;
-  padding: 7px 12px;
+.emergency-repair-panel:has(.repair-refuel-station)
+.repair-task-feedback:empty {
+  display: none;
 }
