@@ -5045,7 +5045,551 @@ function renderRefuelTask(task) {
 
   station.appendChild(controls);
   workspace.appendChild(station);
+  // ==========================================
+  // REFUEL — INTERACTIVE CLASSIFICATION
+  // ==========================================
 
+  const canisters = Array.from(
+    tray.querySelectorAll(".repair-refuel-canister")
+  );
+
+  const docks = Array.from(
+    station.querySelectorAll(".repair-refuel-dock")
+  );
+
+  const assignments = new Map(
+    items.map(item => [item.id, null])
+  );
+
+  let selectedCanisterId = null;
+  let refuelDrag = null;
+  let suppressRefuelClick = false;
+
+  let refuelActivationInProgress = false;
+  let refuelRepairComplete = false;
+
+  // Check that this repair is still active.
+  function isCurrentRefuelRepair() {
+    return station.isConnected &&
+      !emergencyRepairOverlay.hidden;
+  }
+
+  function refuelInteractionLocked() {
+    return refuelActivationInProgress ||
+      refuelRepairComplete;
+  }
+
+  // Update all selection and docking indicators.
+  function updateRefuelAssembly() {
+
+    const locked = refuelInteractionLocked();
+
+    canisters.forEach(canister => {
+
+      const itemId = canister.dataset.itemId;
+      const categoryId = assignments.get(itemId);
+
+      const selected =
+        selectedCanisterId === itemId;
+
+      canister.disabled = locked;
+
+      canister.classList.toggle(
+        "selected",
+        selected
+      );
+
+      canister.classList.toggle(
+        "docked",
+        categoryId !== null
+      );
+
+      canister.setAttribute(
+        "aria-pressed",
+        String(selected)
+      );
+
+      const item = items.find(
+        item => item.id === itemId
+      );
+
+      const category = categories.find(
+        category => category.id === categoryId
+      );
+
+      canister.setAttribute(
+        "aria-label",
+        category
+          ? `${item.text}, docked at ${category.label}`
+          : `${item.text}, available fuel canister`
+      );
+
+    });
+
+    docks.forEach(dock => {
+
+      const categoryId = dock.dataset.categoryId;
+
+      const count = Array.from(
+        assignments.values()
+      ).filter(id => id === categoryId).length;
+
+      const placeholder = dock.querySelector(
+        ".repair-refuel-dock-placeholder"
+      );
+
+      placeholder.hidden = count > 0;
+
+      dock.classList.toggle(
+        "available-target",
+        !locked && selectedCanisterId !== null
+      );
+
+      const category = categories.find(
+        category => category.id === categoryId
+      );
+
+      dock.setAttribute(
+        "aria-label",
+        `${category.label} canister dock, ${count} canisters`
+      );
+
+      dock.tabIndex = locked ? -1 : 0;
+
+    });
+
+    const availableCount = Array.from(
+      assignments.values()
+    ).filter(id => id === null).length;
+
+    emptyInventoryMessage.hidden =
+      availableCount !== 0;
+
+    inventory.classList.toggle(
+      "available-target",
+      !locked &&
+      selectedCanisterId !== null &&
+      assignments.get(selectedCanisterId) !== null
+    );
+
+    inventory.tabIndex = locked ? -1 : 0;
+
+    const allDocked = availableCount === 0;
+
+    activateButton.disabled =
+      locked || !allDocked;
+
+    if (!locked) {
+      status.textContent = allDocked
+        ? "READY — ACTIVATE FUEL PUMPS"
+        : "STANDBY — FUEL REQUIRED";
+    }
+
+  }
+
+  // Move a canister into a reservoir dock
+  // or return it to the available inventory.
+  function moveRefuelCanister(
+    itemId,
+    categoryId
+  ) {
+
+    if (!isCurrentRefuelRepair()) return;
+    if (refuelInteractionLocked()) return;
+    if (!assignments.has(itemId)) return;
+
+    const canister = canisters.find(
+      button => button.dataset.itemId === itemId
+    );
+
+    if (!canister) return;
+
+    let destination = tray;
+
+    if (categoryId !== null) {
+
+      const dock = docks.find(
+        dock => dock.dataset.categoryId === categoryId
+      );
+
+      if (!dock) return;
+
+      destination = dock.querySelector(
+        ".repair-refuel-dock-contents"
+      );
+
+    }
+
+    assignments.set(itemId, categoryId);
+
+    destination.appendChild(canister);
+
+    // Restore the original inventory ordering
+    // whenever a canister is returned.
+    if (categoryId === null) {
+
+      canisters.forEach(button => {
+
+        if (
+          assignments.get(button.dataset.itemId) === null
+        ) {
+          tray.appendChild(button);
+        }
+
+      });
+
+    }
+
+    selectedCanisterId = null;
+
+    updateRefuelAssembly();
+
+    canister.focus({ preventScroll: true });
+
+  }
+
+  // Empty inventory message also serves as
+  // a visible return destination.
+  const emptyInventoryMessage =
+    document.createElement("div");
+
+  emptyInventoryMessage.className =
+    "repair-refuel-empty-inventory";
+
+  emptyInventoryMessage.textContent =
+    "ALL CANISTERS DOCKED";
+
+  emptyInventoryMessage.hidden = true;
+
+  inventory.appendChild(emptyInventoryMessage);
+
+  inventory.setAttribute(
+    "aria-label",
+    "Available fuel inventory. Select to return a docked canister."
+  );
+
+  // ==========================================
+  // REFUEL — SELECT AND PLACE
+  // ==========================================
+
+  canisters.forEach(canister => {
+
+    canister.addEventListener("click", event => {
+
+      event.stopPropagation();
+
+      if (suppressRefuelClick) return;
+      if (refuelInteractionLocked()) return;
+
+      const itemId = canister.dataset.itemId;
+
+      selectedCanisterId =
+        selectedCanisterId === itemId
+          ? null
+          : itemId;
+
+      updateRefuelAssembly();
+
+    });
+
+  });
+
+  docks.forEach(dock => {
+
+    dock.addEventListener("click", () => {
+
+      if (selectedCanisterId === null) return;
+
+      moveRefuelCanister(
+        selectedCanisterId,
+        dock.dataset.categoryId
+      );
+
+    });
+
+    dock.addEventListener("keydown", event => {
+
+      if (event.target !== dock) return;
+
+      if (
+        event.key !== "Enter" &&
+        event.key !== " "
+      ) return;
+
+      event.preventDefault();
+
+      if (selectedCanisterId === null) return;
+
+      moveRefuelCanister(
+        selectedCanisterId,
+        dock.dataset.categoryId
+      );
+
+    });
+
+  });
+
+  function returnSelectedCanister() {
+
+    if (selectedCanisterId === null) return;
+
+    moveRefuelCanister(
+      selectedCanisterId,
+      null
+    );
+
+  }
+
+  inventory.addEventListener(
+    "click",
+    returnSelectedCanister
+  );
+
+  inventory.addEventListener("keydown", event => {
+
+    if (event.target !== inventory) return;
+
+    if (
+      event.key !== "Enter" &&
+      event.key !== " "
+    ) return;
+
+    event.preventDefault();
+
+    returnSelectedCanister();
+
+  });
+
+  // Escape cancels the current selection.
+  station.addEventListener("keydown", event => {
+
+    if (event.key !== "Escape") return;
+
+    selectedCanisterId = null;
+
+    updateRefuelAssembly();
+
+  });
+
+  // ==========================================
+  // REFUEL — POINTER DRAG AND DROP
+  // ==========================================
+
+  function clearRefuelDropHighlights() {
+
+    docks.forEach(dock => {
+      dock.classList.remove("drop-target");
+    });
+
+    inventory.classList.remove("drop-target");
+
+  }
+
+  function getRefuelDropTarget(x, y) {
+
+    const element = document.elementFromPoint(x, y);
+
+    if (!element) return null;
+
+    const target = element.closest(
+      ".repair-refuel-dock, .repair-refuel-inventory"
+    );
+
+    return target && station.contains(target)
+      ? target
+      : null;
+
+  }
+
+  canisters.forEach(canister => {
+
+    canister.addEventListener(
+      "pointerdown",
+      event => {
+
+        if (refuelInteractionLocked()) return;
+        if (refuelDrag) return;
+        if (event.button !== 0) return;
+        if (!event.isPrimary) return;
+
+        refuelDrag = {
+          itemId: canister.dataset.itemId,
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          dragging: false,
+          ghost: null
+        };
+
+        canister.setPointerCapture(
+          event.pointerId
+        );
+
+      }
+    );
+
+    canister.addEventListener(
+      "pointermove",
+      event => {
+
+        if (!refuelDrag) return;
+
+        if (
+          event.pointerId !== refuelDrag.pointerId
+        ) return;
+
+        const distance = Math.hypot(
+          event.clientX - refuelDrag.startX,
+          event.clientY - refuelDrag.startY
+        );
+
+        if (!refuelDrag.dragging && distance < 8) {
+          return;
+        }
+
+        if (!refuelDrag.dragging) {
+
+          refuelDrag.dragging = true;
+
+          selectedCanisterId = refuelDrag.itemId;
+
+          const rect =
+            canister.getBoundingClientRect();
+
+          const ghost = canister.cloneNode(true);
+
+          ghost.classList.add(
+            "repair-refuel-drag-ghost"
+          );
+
+          ghost.setAttribute(
+            "aria-hidden",
+            "true"
+          );
+
+          ghost.tabIndex = -1;
+
+          ghost.style.width = `${rect.width}px`;
+          ghost.style.height = `${rect.height}px`;
+
+          document.body.appendChild(ghost);
+
+          refuelDrag.ghost = ghost;
+
+          canister.classList.add("dragging");
+
+          updateRefuelAssembly();
+
+        }
+
+        refuelDrag.ghost.style.left =
+          `${event.clientX}px`;
+
+        refuelDrag.ghost.style.top =
+          `${event.clientY}px`;
+
+        clearRefuelDropHighlights();
+
+        const target = getRefuelDropTarget(
+          event.clientX,
+          event.clientY
+        );
+
+        if (target) {
+          target.classList.add("drop-target");
+        }
+
+      }
+    );
+
+    function finishRefuelDrag(event, cancelled) {
+
+      if (!refuelDrag) return;
+
+      if (
+        event.pointerId !== refuelDrag.pointerId
+      ) return;
+
+      const drag = refuelDrag;
+
+      refuelDrag = null;
+
+      if (drag.ghost) {
+        drag.ghost.remove();
+      }
+
+      canister.classList.remove("dragging");
+
+      clearRefuelDropHighlights();
+
+      if (
+        canister.hasPointerCapture(event.pointerId)
+      ) {
+        canister.releasePointerCapture(
+          event.pointerId
+        );
+      }
+
+      if (!drag.dragging) return;
+
+      suppressRefuelClick = true;
+
+      setTimeout(() => {
+        suppressRefuelClick = false;
+      }, 0);
+
+      if (!cancelled) {
+
+        const target = getRefuelDropTarget(
+          event.clientX,
+          event.clientY
+        );
+
+        if (target) {
+
+          const categoryId =
+            target === inventory
+              ? null
+              : target.dataset.categoryId;
+
+          moveRefuelCanister(
+            drag.itemId,
+            categoryId
+          );
+
+          return;
+
+        }
+
+      }
+
+      // An invalid or cancelled drop leaves
+      // the canister in its original location.
+      selectedCanisterId = null;
+
+      updateRefuelAssembly();
+
+    }
+
+    canister.addEventListener(
+      "pointerup",
+      event => finishRefuelDrag(event, false)
+    );
+
+    canister.addEventListener(
+      "pointercancel",
+      event => finishRefuelDrag(event, true)
+    );
+
+    canister.addEventListener(
+      "lostpointercapture",
+      event => finishRefuelDrag(event, true)
+    );
+
+  });
+
+  // Initialize the interactive station.
+  updateRefuelAssembly();
   console.log("Refuel task rendered:", {
     task: task.id,
     reservoirs: categories.length,
