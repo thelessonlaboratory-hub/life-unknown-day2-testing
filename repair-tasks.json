@@ -235,6 +235,7 @@
         "text": "Rabbit",
         "category": "heterotroph"
       },
+     
       {
         "id": "f4",
         "text": "Mushroom",
@@ -242,6 +243,77 @@
       }
     ]
   }
+},
+{
+  "id": "R01-F03",
+  "type": "refuel",
+  "record": "01",
+  "concept": "Trophic level classification",
+  "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+  "instructions": "Classify each organism by its trophic level using these food chains: Grass → Grasshopper → Frog → Snake; Oak tree → Caterpillar → Songbird. Algae is also a producer. Dock all canisters, then activate the fuel pumps.",
+  "data": {
+    "categories": [
+      {
+        "id": "producer",
+        "label": "Producers"
+      },
+      {
+        "id": "primary",
+        "label": "Primary consumers"
+      },
+      {
+        "id": "secondary",
+        "label": "Secondary consumers"
+      },
+      {
+        "id": "tertiary",
+        "label": "Tertiary consumers"
+      }
+    ],
+    "items": [
+      {
+        "id": "f1",
+        "text": "Grass",
+        "category": "producer"
+      },
+      {
+        "id": "f2",
+        "text": "Oak tree",
+        "category": "producer"
+      },
+      {
+        "id": "f3",
+        "text": "Algae",
+        "category": "producer"
+      },
+      {
+        "id": "f4",
+        "text": "Grasshopper",
+        "category": "primary"
+      },
+      {
+        "id": "f5",
+        "text": "Caterpillar",
+        "category": "primary"
+      },
+      {
+        "id": "f6",
+        "text": "Frog",
+        "category": "secondary"
+      },
+      {
+        "id": "f7",
+        "text": "Songbird",
+        "category": "secondary"
+      },
+      {
+        "id": "f8",
+        "text": "Snake",
+        "category": "tertiary"
+      }
+    ]
+  }
 }
   ]
 }
+
