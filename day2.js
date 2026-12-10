@@ -4977,7 +4977,28 @@ function renderRefuelTask(task) {
   const tray = document.createElement("div");
   tray.className = "repair-refuel-tray";
 
-  const shuffledItems = shuffleAsteroidOptions(items);
+
+  // Restore the saved refueling inventory order.
+  const savedRefuelState =
+    day2ResearchRecord.pendingAsteroidRepair?.taskState;
+
+  const savedRefuelOrder =
+    savedRefuelState?.inventoryOrder;
+
+  const validRefuelOrder =
+    Array.isArray(savedRefuelOrder) &&
+    savedRefuelOrder.length === items.length &&
+    new Set(savedRefuelOrder).size === items.length &&
+    savedRefuelOrder.every(id =>
+      items.some(item => item.id === id)
+    );
+
+  const shuffledItems = validRefuelOrder
+    ? savedRefuelOrder.map(id =>
+        items.find(item => item.id === id)
+      )
+    : shuffleAsteroidOptions(items);
+
 
   shuffledItems.forEach(item => {
 
@@ -5071,8 +5092,27 @@ function renderRefuelTask(task) {
     station.querySelectorAll(".repair-refuel-dock")
   );
 
+
+  // Restore saved canister assignments.
+  const savedRefuelAssignments =
+    savedRefuelState?.assignments;
+
   const assignments = new Map(
-    items.map(item => [item.id, null])
+    items.map(item => {
+
+      const savedCategory =
+        savedRefuelAssignments?.[item.id];
+
+      const validCategory = categories.some(
+        category => category.id === savedCategory
+      );
+
+      return [
+        item.id,
+        validCategory ? savedCategory : null
+      ];
+
+    })
   );
 
   let selectedCanisterId = null;
@@ -5081,7 +5121,16 @@ function renderRefuelTask(task) {
 
   let refuelActivationInProgress = false;
   let refuelRepairComplete = false;
-     let refuelFailedAttempts = 0;
+
+  // Preserve previously earned diagnostic assistance.
+  let refuelFailedAttempts =
+    Number.isSafeInteger(savedRefuelState?.failedAttempts) &&
+    savedRefuelState.failedAttempts >= 0
+      ? savedRefuelState.failedAttempts
+      : 0;
+
+  let refuelFailureFeedbackActive =
+    savedRefuelState?.failureFeedbackActive === true;
 
   const refuelFaultCategories = new Set();
 
@@ -5093,6 +5142,68 @@ function renderRefuelTask(task) {
 
   const refuelReducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // ==========================================
+  // REFUEL — PERSISTENT TASK STATE
+  // ==========================================
+
+  function saveRefuelTaskState() {
+
+    if (!isCurrentRefuelRepair()) return;
+
+    pendingRefuelRepair.taskState = {
+
+      inventoryOrder: shuffledItems.map(
+        item => item.id
+      ),
+
+      assignments: Object.fromEntries(
+        assignments
+      ),
+
+      failedAttempts: refuelFailedAttempts,
+
+      failureFeedbackActive:
+        refuelFailureFeedbackActive
+
+    };
+
+    saveDay2ResearchRecord();
+
+  }
+
+  // Restore the physical placement of saved canisters.
+  function restoreRefuelAssignments() {
+
+    canisters.forEach(canister => {
+
+      const itemId = canister.dataset.itemId;
+
+      const categoryId =
+        assignments.get(itemId);
+
+      if (categoryId === null) {
+
+        tray.appendChild(canister);
+
+        return;
+
+      }
+
+      const dock = docks.find(
+        dock => dock.dataset.categoryId === categoryId
+      );
+
+      if (!dock) return;
+
+      dock.querySelector(
+        ".repair-refuel-dock-contents"
+      ).appendChild(canister);
+
+    });
+
+  }
+
 
   // Check that this repair is still active.
   function isCurrentRefuelRepair() {
