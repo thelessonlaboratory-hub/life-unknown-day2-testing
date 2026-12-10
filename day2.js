@@ -4782,7 +4782,21 @@ function renderRefuelTask(task) {
   status.textContent = "STANDBY — FUEL REQUIRED";
 
   housing.appendChild(status);
+  // Reserve a stable location for refueling feedback.
+  const refuelFeedbackSlot =
+    document.createElement("div");
 
+  refuelFeedbackSlot.className =
+    "repair-refuel-feedback-slot";
+
+  const sharedRefuelFeedback =
+    document.getElementById("repairTaskFeedback");
+
+  refuelFeedbackSlot.appendChild(
+    sharedRefuelFeedback
+  );
+
+  housing.appendChild(refuelFeedbackSlot);
   // Shared upper fuel distribution manifold.
   const manifold = document.createElement("div");
   manifold.className = "repair-refuel-manifold";
@@ -5954,6 +5968,20 @@ async function openEmergencyRepairPanel() {
   document.getElementById(
     "repairTaskInstructions"
   ).textContent = task.instructions;
+
+  // Return shared feedback to its original location
+  // before removing any previous repair workspace.
+  const sharedRepairFeedback =
+    document.getElementById("repairTaskFeedback");
+
+  const sharedRepairProgress =
+    emergencyRepairPanel.querySelector(
+      ".repair-progress"
+    );
+
+  sharedRepairProgress.before(
+    sharedRepairFeedback
+  );
 
   // Clear any previous workspace content.
   document.getElementById(
