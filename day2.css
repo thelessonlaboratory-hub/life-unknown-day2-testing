@@ -8689,3 +8689,56 @@ top: -10px;
   }
 
 }
+/* ==========================================
+   REFUEL THE SHIP — STABLE CANISTER DIMENSIONS
+   ========================================== */
+
+/* Maintain consistent inventory columns,
+   regardless of the number of remaining canisters. */
+
+.repair-refuel-tray {
+  grid-template-columns:
+    repeat(auto-fill, minmax(110px, 1fr));
+}
+
+/* Maintain consistent docking columns,
+   including when only one canister is docked. */
+
+.repair-refuel-dock-contents {
+  grid-template-columns:
+    repeat(auto-fill, minmax(90px, 1fr));
+}
+
+/* Prevent vertical stretching and shrinking. */
+
+.repair-refuel-canister {
+  height: 43px;
+  min-height: 43px;
+  max-height: 43px;
+  align-self: start;
+}
+
+/* Preserve consistent dimensions on smaller screens. */
+
+@media (max-width: 700px) {
+
+  .repair-refuel-tray {
+    grid-template-columns:
+      repeat(auto-fill, minmax(85px, 1fr));
+  }
+
+  .repair-refuel-dock-contents {
+    grid-template-columns:
+      repeat(auto-fill, minmax(75px, 1fr));
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .repair-refuel-tray {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
