@@ -8495,3 +8495,76 @@ top: -10px;
   }
 
 }
+
+/* ==========================================
+   REFUEL THE SHIP — RESERVOIR AND GAUGE
+   REFINEMENT
+   ========================================== */
+
+/* Restore smaller removable fuel canisters. */
+
+.repair-refuel-canister {
+  min-height: 43px;
+  padding: 5px 13px 6px;
+  gap: 3px;
+}
+
+/* Preserve the prominent pink fuel windows. */
+
+.repair-refuel-canister-window {
+  height: 12px;
+}
+
+/* Enlarge the main fuel reservoirs. */
+
+.repair-refuel-tank {
+  max-width: 230px;
+  padding-top: 28px;
+}
+
+.repair-refuel-window {
+  height: 100px;
+}
+
+/* Enlarge the analog pressure gauges. */
+
+.repair-refuel-gauge {
+  width: 64px;
+  height: 64px;
+  top: -32px;
+}
+
+/* Improve visibility of pressure gauge labels. */
+
+.repair-refuel-gauge svg text {
+  font-size: 7px;
+}
+
+/* Enlarge the physical warning lights. */
+
+.repair-refuel-indicator {
+  width: 12px;
+  height: 12px;
+}
+
+/* Accommodate the larger pressure gauges. */
+
+.repair-refuel-pipe {
+  height: 28px;
+}
+
+/* Preserve readability on smaller screens. */
+
+@media (max-width: 700px) {
+
+  .repair-refuel-gauge {
+    width: 54px;
+    height: 54px;
+    top: -27px;
+  }
+
+  .repair-refuel-window {
+    height: 86px;
+  }
+
+}
