@@ -5946,6 +5946,65 @@ function renderRefuelTask(task) {
   }
 
 
+  // ==========================================
+  // REFUEL — SUCCESSFUL ACTIVATION SEQUENCE
+  // ==========================================
+
+  function runRefuelSuccessSequence() {
+
+    if (!isCurrentRefuelRepair()) return;
+
+    const reducedMotion =
+      refuelReducedMotion.matches;
+
+    // Phase 2 — Complete the fuel transfer.
+    station.classList.remove("refuel-priming");
+
+    station.classList.add("refuel-filling");
+
+    status.textContent =
+      "FUEL TRANSFER IN PROGRESS";
+
+    refuelFeedback.textContent =
+      "Fuel distribution verified. Filling reservoirs.";
+
+    // Phase 3 — Stabilize operating pressure.
+    setTimeout(() => {
+
+      if (!isCurrentRefuelRepair()) return;
+
+      station.classList.remove(
+        "refuel-filling"
+      );
+
+      station.classList.add(
+        "refuel-stabilizing"
+      );
+
+      status.textContent =
+        "STABILIZING FUEL PRESSURE";
+
+      refuelFeedback.textContent =
+        "Reservoirs filled. Establishing fuel circulation.";
+
+      // Phase 4 — Restore normal operation.
+      setTimeout(() => {
+
+        if (!isCurrentRefuelRepair()) return;
+
+        station.classList.remove(
+          "refuel-stabilizing"
+        );
+
+        displaySuccessfulRefuelRepair();
+
+      }, reducedMotion ? 250 : 1000);
+
+    }, reducedMotion ? 250 : 2000);
+
+  }
+
+
   // Activate the fuel pumps.
   function activateRefuelPumps() {
 
@@ -5991,11 +6050,7 @@ function renderRefuelTask(task) {
 
       if (result.correct) {
 
-        station.classList.remove(
-          "refuel-priming"
-        );
-
-        displaySuccessfulRefuelRepair();
+        runRefuelSuccessSequence();
 
       } else {
 
