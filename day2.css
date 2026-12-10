@@ -8568,3 +8568,124 @@ top: -10px;
   }
 
 }
+/* ==========================================
+   REFUEL THE SHIP — INTERACTIVE CLASSIFICATION
+   ========================================== */
+
+/* Flexible docking without predetermined slots. */
+
+.repair-refuel-dock-contents {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(90px, 1fr));
+  gap: 5px;
+  align-items: start;
+}
+
+.repair-refuel-dock-placeholder {
+  grid-column: 1 / -1;
+}
+
+/* Keep the original canister proportions. */
+
+.repair-refuel-canister:not(:disabled) {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.repair-refuel-canister:not(:disabled):hover {
+  filter: brightness(1.12);
+}
+
+.repair-refuel-canister.docked {
+  width: 100%;
+}
+
+/* Clearly indicate the selected canister. */
+
+.repair-refuel-canister.selected {
+  border-color: #7dd3fc;
+  box-shadow:
+    0 0 0 2px #38bdf8,
+    0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+/* Highlight available docking destinations. */
+
+.repair-refuel-dock.available-target,
+.repair-refuel-inventory.available-target {
+  border-color: #38bdf8;
+  cursor: pointer;
+}
+
+.repair-refuel-dock.drop-target,
+.repair-refuel-inventory.drop-target {
+  border-color: #7dd3fc;
+  background: #163746;
+  box-shadow:
+    inset 0 0 15px rgba(56, 189, 248, 0.25),
+    0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* Dim the original canister while dragging. */
+
+.repair-refuel-canister.dragging {
+  opacity: 0.35;
+}
+
+/* Floating physical canister during dragging. */
+
+.repair-refuel-drag-ghost {
+  position: fixed;
+  z-index: 10000;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  cursor: grabbing;
+
+  border-color: #7dd3fc;
+
+  box-shadow:
+    0 0 0 2px #38bdf8,
+    0 8px 18px rgba(0, 0, 0, 0.65);
+}
+
+/* Keep the empty inventory usable as a
+   destination for returned canisters. */
+
+.repair-refuel-empty-inventory {
+  min-height: 43px;
+  padding: 12px 6px;
+
+  color: #8296a2;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.repair-refuel-dock-placeholder[hidden],
+.repair-refuel-empty-inventory[hidden] {
+  display: none !important;
+}
+
+/* Accessible keyboard navigation. */
+
+.repair-refuel-canister:focus-visible,
+.repair-refuel-dock:focus-visible,
+.repair-refuel-inventory:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* Maintain flexible docking on narrow screens. */
+
+@media (max-width: 700px) {
+
+  .repair-refuel-dock-contents {
+    grid-template-columns:
+      repeat(auto-fit, minmax(75px, 1fr));
+  }
+
+}
