@@ -192,10 +192,53 @@
         "text": "Mouse",
         "category": "consumer"
       },
+     
       {
         "id": "f6",
         "text": "Fungi",
         "category": "decomposer"
+      }
+    ]
+  }
+},
+{
+  "id": "R01-F02",
+  "type": "refuel",
+  "record": "01",
+  "concept": "Autotrophs and heterotrophs",
+  "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+  "instructions": "Dock each fuel canister beneath the reservoir that corresponds to how the organism obtains organic nutrients. Then activate the fuel pumps.",
+  "data": {
+    "categories": [
+      {
+        "id": "autotroph",
+        "label": "Autotrophs"
+      },
+      {
+        "id": "heterotroph",
+        "label": "Heterotrophs"
+      }
+    ],
+    "items": [
+      {
+        "id": "f1",
+        "text": "Grass",
+        "category": "autotroph"
+      },
+      {
+        "id": "f2",
+        "text": "Oak tree",
+        "category": "autotroph"
+      },
+      {
+        "id": "f3",
+        "text": "Rabbit",
+        "category": "heterotroph"
+      },
+      {
+        "id": "f4",
+        "text": "Mushroom",
+        "category": "heterotroph"
       }
     ]
   }
