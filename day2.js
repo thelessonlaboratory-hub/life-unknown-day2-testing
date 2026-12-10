@@ -5824,6 +5824,128 @@ function renderRefuelTask(task) {
 
   }
 
+  // ==========================================
+  // REFUEL — UNSUCCESSFUL ACTIVATION SEQUENCE
+  // ==========================================
+
+  function runRefuelFailureSequence(result) {
+
+    if (!isCurrentRefuelRepair()) return;
+
+    const reducedMotion =
+      refuelReducedMotion.matches;
+
+    const phaseDuration =
+      reducedMotion ? 250 : 1000;
+
+    const revealDiagnostics =
+      refuelFailedAttempts >= 3;
+
+    const reservoirs = Array.from(
+      station.querySelectorAll(
+        ".repair-refuel-reservoir"
+      )
+    );
+
+    // During the first two attempts, every
+    // reservoir exhibits identical instability.
+    reservoirs.forEach(reservoir => {
+
+      const affected =
+        !revealDiagnostics ||
+        result.faultyCategories.has(
+          reservoir.dataset.categoryId
+        );
+
+      reservoir.classList.toggle(
+        "refuel-unstable",
+        affected
+      );
+
+      reservoir.classList.toggle(
+        "refuel-stable",
+        !affected
+      );
+
+    });
+
+    // Phase 2 — Pressure instability.
+    station.classList.remove("refuel-priming");
+    station.classList.add("refuel-instability");
+
+    status.textContent =
+      "WARNING — PRESSURE INSTABILITY";
+
+    refuelFeedback.textContent =
+      "Abnormal pressure detected. Monitoring fuel distribution.";
+
+    // Phase 3 — Emergency shutdown.
+    setTimeout(() => {
+
+      if (!isCurrentRefuelRepair()) return;
+
+      station.classList.remove(
+        "refuel-instability"
+      );
+
+      station.classList.add(
+        "refuel-shutdown"
+      );
+
+      status.textContent =
+        "EMERGENCY PUMP SHUTDOWN";
+
+      refuelFeedback.textContent =
+        "Pressure relief valves activated.";
+
+      // Phase 4 — Automatic fuel recovery.
+      setTimeout(() => {
+
+        if (!isCurrentRefuelRepair()) return;
+
+        station.classList.remove(
+          "refuel-shutdown"
+        );
+
+        station.classList.add(
+          "refuel-recovery"
+        );
+
+        status.textContent =
+          "RECOVERING FUEL";
+
+        refuelFeedback.textContent =
+          "Returning fuel to canisters and restoring standby pressure.";
+
+        // Finish recovery and unlock the repair.
+        setTimeout(() => {
+
+          if (!isCurrentRefuelRepair()) return;
+
+          station.classList.remove(
+            "refuel-recovery"
+          );
+
+          reservoirs.forEach(reservoir => {
+
+            reservoir.classList.remove(
+              "refuel-unstable",
+              "refuel-stable"
+            );
+
+          });
+
+          displayRefuelFailure(result);
+
+        }, phaseDuration);
+
+      }, phaseDuration);
+
+    }, phaseDuration);
+
+  }
+
+
   // Activate the fuel pumps.
   function activateRefuelPumps() {
 
@@ -5867,15 +5989,17 @@ function renderRefuelTask(task) {
 
       if (!isCurrentRefuelRepair()) return;
 
-      station.classList.remove("refuel-priming");
-
       if (result.correct) {
+
+        station.classList.remove(
+          "refuel-priming"
+        );
 
         displaySuccessfulRefuelRepair();
 
       } else {
 
-        displayRefuelFailure(result);
+        runRefuelFailureSequence(result);
 
       }
 
