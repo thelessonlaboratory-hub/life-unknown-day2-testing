@@ -5389,6 +5389,8 @@ function renderRefuelTask(task) {
 
     updateRefuelAssembly();
 
+    saveRefuelTaskState();
+
     canister.focus({ preventScroll: true });
 
   }
@@ -5738,6 +5740,8 @@ function renderRefuelTask(task) {
   // ==========================================
 
   function clearRefuelFaultFeedback() {
+
+    refuelFailureFeedbackActive = false;
 
     refuelFaultCategories.clear();
 
@@ -6148,11 +6152,27 @@ function renderRefuelTask(task) {
     activateButton.textContent =
       "ACTIVATING FUEL PUMPS...";
 
+
     const result = evaluateRefuelClassification();
 
     if (!result.correct) {
+
       refuelFailedAttempts++;
+
+      refuelFailureFeedbackActive = true;
+
+    } else {
+
+      refuelFailureFeedbackActive = false;
+
+      // Save successful validation immediately.
+      // The visual sequence will finish normally.
+      pendingRefuelRepair.stage = "completed";
+
     }
+
+    saveRefuelTaskState();
+
 
     // Phase 1 — Prime the fuel pumps.
     setTimeout(() => {
@@ -6178,8 +6198,63 @@ function renderRefuelTask(task) {
     activateRefuelPumps
   );
 
+
+  // ==========================================
+  // REFUEL — RESTORE SAVED GAMEPLAY
+  // ==========================================
+
+  if (pendingRefuelRepair.stage === "completed") {
+
+    // Reconstruct the correct classification.
+    // Also supports repairs completed before
+    // refueling persistence was introduced.
+    items.forEach(item => {
+
+      assignments.set(
+        item.id,
+        item.category
+      );
+
+    });
+
+    refuelFailureFeedbackActive = false;
+
+  }
+
+  // Restore the physical canister positions.
+  restoreRefuelAssignments();
+
   // Initialize the interactive station.
   updateRefuelAssembly();
+
+  if (pendingRefuelRepair.stage === "completed") {
+
+    // Restore the fully operational station
+    // without replaying the activation sequence.
+    displaySuccessfulRefuelRepair();
+
+  } else if (refuelFailureFeedbackActive) {
+
+    const restoredResult =
+      evaluateRefuelClassification();
+
+    if (!restoredResult.correct) {
+
+      // Restore previously earned feedback
+      // without counting another failed attempt.
+      displayRefuelFailure(restoredResult);
+
+    } else {
+
+      clearRefuelFaultFeedback();
+
+    }
+
+  }
+
+  // Save the initialized or restored task state.
+  saveRefuelTaskState();
+
   console.log("Refuel task rendered:", {
     task: task.id,
     reservoirs: categories.length,
