@@ -5845,7 +5845,10 @@ function renderRefuelTask(task) {
 
     updateRefuelAssembly();
 
-    station.classList.add("refuel-testing");
+    station.classList.add(
+      "refuel-testing",
+      "refuel-priming"
+    );
 
     status.textContent =
       "TESTING FUEL SYSTEM...";
@@ -5859,12 +5862,12 @@ function renderRefuelTask(task) {
       refuelFailedAttempts++;
     }
 
-    // Temporary activation delay.
-    // This will be replaced by our mechanical
-    // animation sequences in subsequent rounds.
+    // Phase 1 — Prime the fuel pumps.
     setTimeout(() => {
 
       if (!isCurrentRefuelRepair()) return;
+
+      station.classList.remove("refuel-priming");
 
       if (result.correct) {
 
@@ -5876,7 +5879,7 @@ function renderRefuelTask(task) {
 
       }
 
-    }, refuelReducedMotion.matches ? 250 : 1200);
+    }, refuelReducedMotion.matches ? 250 : 1000);
 
   }
 
