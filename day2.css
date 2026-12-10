@@ -8412,3 +8412,86 @@ top: -10px;
 .repair-task-feedback:empty {
   display: none;
 }
+/* ==========================================
+   REFUEL THE SHIP — ENLARGED MACHINERY
+   AND UNIFIED CONTROL ROW
+   ========================================== */
+
+/* Hide the original shared Resume button
+   only during the refueling task. */
+
+.emergency-repair-panel:has(.repair-refuel-station)
+#resumeAsteroidDefense {
+  display: none;
+}
+
+/* Place both controls on one horizontal row. */
+
+.repair-refuel-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.repair-refuel-controls > button {
+  width: 100%;
+  max-width: none;
+  min-height: 46px;
+  margin: 0;
+  align-self: stretch;
+}
+
+/* Larger industrial reservoirs. */
+
+.repair-refuel-tank {
+  max-width: 210px;
+}
+
+.repair-refuel-window {
+  height: 86px;
+}
+
+/* Larger, more substantial fuel canisters. */
+
+.repair-refuel-canister {
+  min-height: 64px;
+  padding: 8px 15px 10px;
+  gap: 6px;
+  font-size: 13px;
+}
+
+/* More prominent transparent fuel windows. */
+
+.repair-refuel-canister-window {
+  max-width: 110px;
+  height: 12px;
+}
+
+.repair-refuel-canister-fuel {
+  background: linear-gradient(
+    180deg,
+    var(--fuel-highlight),
+    var(--fuel-color) 35%,
+    var(--fuel-shadow)
+  );
+}
+
+/* Slightly reduce surrounding panel padding
+   without shrinking the machinery. */
+
+.emergency-repair-panel:has(.repair-refuel-station) {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+/* Stack controls on narrow screens. */
+
+@media (max-width: 600px) {
+
+  .repair-refuel-controls {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+}
