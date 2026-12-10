@@ -5001,7 +5001,49 @@ function renderRefuelTask(task) {
   activateButton.textContent = "ACTIVATE FUEL PUMPS";
   activateButton.disabled = true;
 
-  station.appendChild(activateButton);
+  const controls = document.createElement("div");
+  controls.className = "repair-refuel-controls";
+
+  const resumeButton = document.getElementById(
+    "resumeAsteroidDefense"
+  );
+
+  // Keep the original Resume button in its shared location.
+  // Create a synchronized control for the refueling station.
+  const refuelResumeButton = document.createElement("button");
+
+  refuelResumeButton.type = "button";
+  refuelResumeButton.className = resumeButton.className;
+  refuelResumeButton.textContent = resumeButton.textContent;
+  refuelResumeButton.disabled = resumeButton.disabled;
+
+  refuelResumeButton.addEventListener("click", () => {
+    resumeButton.click();
+  });
+
+  const resumeObserver = new MutationObserver(() => {
+    refuelResumeButton.disabled = resumeButton.disabled;
+  });
+
+  resumeObserver.observe(resumeButton, {
+    attributes: true,
+    attributeFilter: ["disabled"]
+  });
+
+  const cleanupObserver = new MutationObserver(() => {
+    if (!station.isConnected) {
+      resumeObserver.disconnect();
+      cleanupObserver.disconnect();
+    }
+  });
+
+  cleanupObserver.observe(workspace, {
+    childList: true
+  });
+
+  controls.append(activateButton, refuelResumeButton);
+
+  station.appendChild(controls);
   workspace.appendChild(station);
 
   console.log("Refuel task rendered:", {
