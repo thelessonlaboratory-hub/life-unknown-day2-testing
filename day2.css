@@ -8924,3 +8924,188 @@ top: -10px;
 .emergency-repair-panel:has(.repair-refuel-station) {
   scrollbar-gutter: stable both-edges;
 }
+
+/* ==========================================
+   REFUEL THE SHIP — PHASE 1: FUEL TRANSFER
+   ========================================== */
+
+/* Smooth movement of fuel and pressure needles. */
+
+.repair-refuel-liquid {
+  transition: height 1s ease-in-out;
+}
+
+.repair-refuel-canister-fuel {
+  transition: width 1s ease-in-out;
+}
+
+.repair-refuel-gauge-needle {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transform: rotate(-115deg);
+
+  transition: transform 1s ease-in-out;
+}
+
+/* Fuel rises inside every reservoir during
+   the initial pump activation. */
+
+.refuel-priming
+.repair-refuel-liquid {
+  height: 38%;
+}
+
+/* Fuel drains from the docked canisters. */
+
+.refuel-priming
+.repair-refuel-canister.docked
+.repair-refuel-canister-fuel {
+  width: 50%;
+}
+
+/* Pressure begins building inside the tanks. */
+
+.refuel-priming
+.repair-refuel-gauge-needle {
+  transform: rotate(-20deg);
+}
+
+/* Illuminate the existing intake couplings
+   without changing their dimensions. */
+
+.repair-refuel-intake {
+  position: relative;
+  overflow: hidden;
+}
+
+.repair-refuel-intake::after {
+  content: "";
+
+  position: absolute;
+  inset: 0 5px;
+
+  background: var(--fuel-color);
+
+  box-shadow:
+    0 0 6px var(--fuel-color),
+    0 0 10px var(--fuel-glow);
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+/* Visible fuel movement through the intake. */
+
+.refuel-priming
+.repair-refuel-intake::after {
+  opacity: 1;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--fuel-shadow) 0px,
+      var(--fuel-color) 4px,
+      var(--fuel-highlight) 7px,
+      var(--fuel-color) 10px
+    );
+
+  background-size: 100% 20px;
+
+  animation:
+    refuelIntakeFlow 0.4s linear infinite;
+}
+
+@keyframes refuelIntakeFlow {
+  from {
+    background-position: 0 20px;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Subtle pink illumination on the metal
+   surrounding the reservoir windows. */
+
+.refuel-priming
+.repair-refuel-window {
+  box-shadow:
+    0 0 10px var(--fuel-glow),
+    inset 0 0 8px var(--fuel-glow);
+}
+
+/* Animated ripples on the liquid surface. */
+
+.refuel-priming
+.repair-refuel-liquid-surface {
+  animation:
+    refuelSurfaceRipple 0.45s ease-in-out infinite;
+}
+
+@keyframes refuelSurfaceRipple {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(1.8);
+  }
+}
+
+/* Small illuminated bubbles rise through
+   the fuel as the pumps engage. */
+
+.refuel-priming
+.repair-refuel-bubble {
+  animation:
+    refuelPrimingBubble 0.8s linear infinite;
+
+  animation-delay:
+    calc(var(--bubble-index) * -0.16s);
+}
+
+@keyframes refuelPrimingBubble {
+  0% {
+    bottom: 0;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.65;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  100% {
+    bottom: 90%;
+    opacity: 0;
+  }
+}
+
+/* Accessibility — communicate fuel transfer
+   without requiring continuous motion. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repair-refuel-liquid,
+  .repair-refuel-canister-fuel,
+  .repair-refuel-gauge-needle {
+    transition: none;
+  }
+
+  .refuel-priming
+  .repair-refuel-intake::after,
+
+  .refuel-priming
+  .repair-refuel-liquid-surface,
+
+  .refuel-priming
+  .repair-refuel-bubble {
+    animation: none;
+  }
+
+}
