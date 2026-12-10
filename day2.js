@@ -5067,11 +5067,25 @@ function renderRefuelTask(task) {
 
   let refuelActivationInProgress = false;
   let refuelRepairComplete = false;
+     let refuelFailedAttempts = 0;
+
+  const refuelFaultCategories = new Set();
+
+  const pendingRefuelRepair =
+    day2ResearchRecord.pendingAsteroidRepair;
+
+  const refuelFeedback =
+    document.getElementById("repairTaskFeedback");
+
+  const refuelReducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // Check that this repair is still active.
   function isCurrentRefuelRepair() {
     return station.isConnected &&
-      !emergencyRepairOverlay.hidden;
+      !emergencyRepairOverlay.hidden &&
+      day2ResearchRecord?.pendingAsteroidRepair ===
+        pendingRefuelRepair;
   }
 
   function refuelInteractionLocked() {
@@ -5220,9 +5234,15 @@ function renderRefuelTask(task) {
 
     }
 
+    const previousCategoryId = assignments.get(itemId);
+
     assignments.set(itemId, categoryId);
 
     destination.appendChild(canister);
+
+    if (previousCategoryId !== categoryId) {
+      clearRefuelFaultFeedback();
+    }
 
     // Restore the original inventory ordering
     // whenever a canister is returned.
@@ -5587,6 +5607,269 @@ function renderRefuelTask(task) {
     );
 
   });
+
+  // ==========================================
+  // REFUEL — ACTIVATION AND VALIDATION
+  // ==========================================
+
+  function clearRefuelFaultFeedback() {
+
+    refuelFaultCategories.clear();
+
+    station.classList.remove(
+      "refuel-failed",
+      "refuel-diagnostic"
+    );
+
+    station.querySelectorAll(
+      ".repair-refuel-reservoir"
+    ).forEach(reservoir => {
+
+      reservoir.classList.remove(
+        "refuel-fault",
+        "refuel-verified"
+      );
+
+    });
+
+    refuelFeedback.textContent = "";
+
+    refuelFeedback.classList.remove(
+      "correct",
+      "incorrect"
+    );
+
+  }
+
+  // Check each reservoir independently.
+  function evaluateRefuelClassification() {
+
+    const faultyCategories = new Set();
+
+    categories.forEach(category => {
+
+      const expectedItems = items.filter(
+        item => item.category === category.id
+      );
+
+      const assignedItems = items.filter(
+        item => assignments.get(item.id) === category.id
+      );
+
+      const containsIncorrectItems =
+        assignedItems.some(
+          item => item.category !== category.id
+        );
+
+      const missingExpectedItems =
+        expectedItems.some(
+          item => assignments.get(item.id) !== category.id
+        );
+
+      if (
+        containsIncorrectItems ||
+        missingExpectedItems
+      ) {
+        faultyCategories.add(category.id);
+      }
+
+    });
+
+    return {
+      correct: faultyCategories.size === 0,
+      faultyCategories
+    };
+
+  }
+
+  // Display whole-system or reservoir-specific
+  // failure feedback.
+  function displayRefuelFailure(result) {
+
+    if (!isCurrentRefuelRepair()) return;
+
+    refuelActivationInProgress = false;
+
+    station.classList.remove("refuel-testing");
+    station.classList.add("refuel-failed");
+
+    refuelFeedback.classList.remove("correct");
+    refuelFeedback.classList.add("incorrect");
+
+    if (refuelFailedAttempts < 3) {
+
+      // First two failures reveal no individual
+      // reservoir information.
+      refuelFeedback.textContent =
+        "Fuel system malfunction. Recheck your classification and try again.";
+
+    } else {
+
+      // Third and subsequent failures identify
+      // incorrectly configured reservoirs.
+      station.classList.add("refuel-diagnostic");
+
+      result.faultyCategories.forEach(categoryId => {
+        refuelFaultCategories.add(categoryId);
+      });
+
+      station.querySelectorAll(
+        ".repair-refuel-reservoir"
+      ).forEach(reservoir => {
+
+        const faulty = refuelFaultCategories.has(
+          reservoir.dataset.categoryId
+        );
+
+        reservoir.classList.toggle(
+          "refuel-fault",
+          faulty
+        );
+
+        reservoir.classList.toggle(
+          "refuel-verified",
+          !faulty
+        );
+
+      });
+
+      const faultyLabels = categories
+        .filter(category =>
+          refuelFaultCategories.has(category.id)
+        )
+        .map(category => category.label);
+
+      refuelFeedback.textContent =
+        "Malfunctioning reservoirs: " +
+        faultyLabels.join(", ") +
+        ". Recheck their fuel assignments.";
+
+    }
+
+    activateButton.textContent =
+      "ACTIVATE FUEL PUMPS";
+
+    updateRefuelAssembly();
+
+    status.textContent =
+      "SYSTEM MALFUNCTION — RETRY";
+
+    activateButton.focus({
+      preventScroll: true
+    });
+
+  }
+
+  // Complete a successfully validated repair.
+  function displaySuccessfulRefuelRepair() {
+
+    if (!isCurrentRefuelRepair()) return;
+
+    refuelActivationInProgress = false;
+    refuelRepairComplete = true;
+
+    selectedCanisterId = null;
+
+    station.classList.remove(
+      "refuel-testing",
+      "refuel-failed",
+      "refuel-diagnostic"
+    );
+
+    station.classList.add("refuel-restored");
+
+    status.textContent =
+      "FUEL SYSTEM OPERATIONAL";
+
+    activateButton.textContent =
+      "FUEL PUMPS OPERATIONAL";
+
+    updateRefuelAssembly();
+
+    document.getElementById(
+      "repairProgressCount"
+    ).textContent = "1 / 1";
+
+    document.querySelectorAll(
+      "#repairProgressIndicators .repair-progress-indicator"
+    ).forEach(indicator => {
+
+      indicator.classList.add("restored");
+
+    });
+
+    markEmergencyRepairRestored();
+
+    // Synchronize and focus the visible Resume control.
+    refuelResumeButton.disabled =
+      resumeButton.disabled;
+
+    refuelResumeButton.focus({
+      preventScroll: true
+    });
+
+  }
+
+  // Activate the fuel pumps.
+  function activateRefuelPumps() {
+
+    if (!isCurrentRefuelRepair()) return;
+    if (refuelInteractionLocked()) return;
+    if (refuelDrag) return;
+
+    const allDocked = Array.from(
+      assignments.values()
+    ).every(categoryId => categoryId !== null);
+
+    if (!allDocked) return;
+
+    clearRefuelFaultFeedback();
+
+    selectedCanisterId = null;
+
+    refuelActivationInProgress = true;
+
+    updateRefuelAssembly();
+
+    station.classList.add("refuel-testing");
+
+    status.textContent =
+      "TESTING FUEL SYSTEM...";
+
+    activateButton.textContent =
+      "ACTIVATING FUEL PUMPS...";
+
+    const result = evaluateRefuelClassification();
+
+    if (!result.correct) {
+      refuelFailedAttempts++;
+    }
+
+    // Temporary activation delay.
+    // This will be replaced by our mechanical
+    // animation sequences in subsequent rounds.
+    setTimeout(() => {
+
+      if (!isCurrentRefuelRepair()) return;
+
+      if (result.correct) {
+
+        displaySuccessfulRefuelRepair();
+
+      } else {
+
+        displayRefuelFailure(result);
+
+      }
+
+    }, refuelReducedMotion.matches ? 250 : 1200);
+
+  }
+
+  activateButton.addEventListener(
+    "click",
+    activateRefuelPumps
+  );
 
   // Initialize the interactive station.
   updateRefuelAssembly();
