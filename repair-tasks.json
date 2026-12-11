@@ -1311,35 +1311,35 @@
             "label": "Population Decrease"
           }
         ],
-        "items": [
+               "items": [
           {
             "id": "f1",
-            "text": "Frogs decrease. Predict: Grasshoppers.",
+            "text": "Frogs ↓\nGrasshoppers?",
             "category": "increase"
           },
           {
             "id": "f2",
-            "text": "Rabbits decrease. Predict: Grass.",
+            "text": "Rabbits ↓\nGrass?",
             "category": "increase"
           },
           {
             "id": "f3",
-            "text": "Grasshoppers increase. Predict: Frogs.",
+            "text": "Grasshoppers ↑\nFrogs?",
             "category": "increase"
           },
           {
             "id": "f4",
-            "text": "Frogs decrease. Predict: Snakes.",
+            "text": "Frogs ↓\nSnakes?",
             "category": "decrease"
           },
           {
             "id": "f5",
-            "text": "Foxes increase. Predict: Rabbits.",
+            "text": "Foxes ↑\nRabbits?",
             "category": "decrease"
           },
           {
             "id": "f6",
-            "text": "Grass decreases. Predict: Grasshoppers.",
+            "text": "Grass ↓\nGrasshoppers?",
             "category": "decrease"
           }
         ]
