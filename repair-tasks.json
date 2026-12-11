@@ -832,7 +832,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "Scientists have identified the following energy transfer pathways within a pond food web:\n\nAlgae → Snail → Small fish → Heron\nAlgae → Small fish → Heron\nAlgae → Small fish → Large fish → Heron\n\nWhich additional food chain is supported by these same feeding relationships?",
+        "question": "Scientists have identified the following energy transfer pathways within a pond food web:\n\nAlgae → Snail → Small fish → Heron;  \nAlgae → Small fish → Heron;  \nAlgae → Small fish → Large fish → Heron;  \n\nWhich additional food chain is supported by these same feeding relationships?",
         "options": [
           {
             "id": "o1",
