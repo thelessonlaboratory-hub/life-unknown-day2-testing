@@ -1601,7 +1601,12 @@
         "The fox population will immediately disappear."
       ],
       "correctAnswer": 1,
-      "explanation": "A decrease in prey availability can reduce the food available to predators, potentially causing their populations to decline."
+      "explanation": "A decrease in prey availability can reduce the food available to predators, potentially causing their populations to decline.",
+      "repairTaskIds": [
+        "R04-W01",
+        "R04-F01",
+        "R04-L01"
+      ]
     },
     {
       "id": "R04-S02",
@@ -1615,7 +1620,12 @@
         "Grasses will immediately disappear because frogs are necessary for photosynthesis."
       ],
       "correctAnswer": 0,
-      "explanation": "Fewer frogs may allow grasshopper populations to increase, leading to greater consumption of grasses."
+      "explanation": "Fewer frogs may allow grasshopper populations to increase, leading to greater consumption of grasses.",
+      "repairTaskIds": [
+        "R04-G01",
+        "R04-G02",
+        "R04-F02"
+      ]
     },
     {
       "id": "R04-S03",
@@ -1629,7 +1639,12 @@
         "The hawk population will increase because snakes compete with hawks for sunlight."
       ],
       "correctAnswer": 0,
-      "explanation": "Fewer snakes may allow mouse populations to increase, potentially increasing consumption of oak seeds."
+      "explanation": "Fewer snakes may allow mouse populations to increase, potentially increasing consumption of oak seeds.",
+      "repairTaskIds": [
+        "R04-G01",
+        "R04-G02",
+        "R04-F02"
+      ]
     },
     {
       "id": "R04-S04",
@@ -1643,7 +1658,11 @@
         "Prey populations always remain constant when predators disappear."
       ],
       "correctAnswer": 2,
-      "explanation": "Ecological predictions describe likely outcomes, but multiple interacting factors influence actual population changes."
+      "explanation": "Ecological predictions describe likely outcomes, but multiple interacting factors influence actual population changes.",
+      "repairTaskIds": [
+        "R04-L04",
+        "R04-L05"
+      ]
     },
     {
       "id": "R04-S05",
@@ -1657,7 +1676,12 @@
         "The fish population will immediately disappear because algae produce oxygen."
       ],
       "correctAnswer": 2,
-      "explanation": "A decrease in producers can reduce energy available to multiple consumers, indirectly affecting predators that depend on them."
+      "explanation": "A decrease in producers can reduce energy available to multiple consumers, indirectly affecting predators that depend on them.",
+      "repairTaskIds": [
+        "R04-F01",
+        "R04-G01",
+        "R04-G02"
+      ]
     },
     {
       "id": "R04-A01",
@@ -1685,7 +1709,10 @@
         "Hawks no longer need energy when one prey population decreases."
       ],
       "correctAnswer": 0,
-      "explanation": "Predators with multiple food sources may be less affected by a decline in one prey population."
+      "explanation": "Predators with multiple food sources may be less affected by a decline in one prey population.",
+      "repairTaskIds": [
+        "R04-L03"
+      ]
     },
     {
       "id": "R04-S07",
@@ -1699,7 +1726,12 @@
         "Birds will increase because less grass is available."
       ],
       "correctAnswer": 1,
-      "explanation": "A decrease in producers can reduce food availability for primary consumers and subsequently affect their predators."
+      "explanation": "A decrease in producers can reduce food availability for primary consumers and subsequently affect their predators.",
+      "repairTaskIds": [
+        "R04-F01",
+        "R04-G01",
+        "R04-G02"
+      ]
     },
     {
       "id": "R04-S08",
@@ -1713,7 +1745,10 @@
         "Mice will immediately become producers."
       ],
       "correctAnswer": 0,
-      "explanation": "When two populations compete for the same resource, a decrease in one may increase resource availability for the other."
+      "explanation": "When two populations compete for the same resource, a decrease in one may increase resource availability for the other.",
+      "repairTaskIds": [
+        "R04-L02"
+      ]
     },
     {
       "id": "R04-S09",
@@ -1727,7 +1762,12 @@
         "Duck populations will remain unchanged because they do not eat aquatic plants directly."
       ],
       "correctAnswer": 0,
-      "explanation": "Habitat changes that reduce producers can indirectly affect higher-level consumers through changes in food availability."
+      "explanation": "Habitat changes that reduce producers can indirectly affect higher-level consumers through changes in food availability.",
+      "repairTaskIds": [
+        "R04-F01",
+        "R04-G01",
+        "R04-G02"
+      ]
     },
     {
       "id": "R04-S10",
@@ -1741,7 +1781,10 @@
         "Neither predation nor disease can affect rabbit populations."
       ],
       "correctAnswer": 2,
-      "explanation": "Multiple factors can affect populations simultaneously. Additional evidence is needed to determine how much each factor contributed to the decline."
+      "explanation": "Multiple factors can affect populations simultaneously. Additional evidence is needed to determine how much each factor contributed to the decline.",
+      "repairTaskIds": [
+        "R04-L04"
+      ]
     },
     {
       "id": "R04-S11",
@@ -1755,7 +1798,11 @@
         "Herbivores will stop consuming grass because the ecosystem has changed."
       ],
       "correctAnswer": 0,
-      "explanation": "As producers recover after a disturbance, more food becomes available to herbivores, potentially supporting larger populations."
+      "explanation": "As producers recover after a disturbance, more food becomes available to herbivores, potentially supporting larger populations.",
+      "repairTaskIds": [
+        "R04-W01",
+        "R04-F01"
+      ]
     },
     {
       "id": "R04-S12",
@@ -1769,7 +1816,12 @@
         "Rabbits and mice will immediately become producers."
       ],
       "correctAnswer": 0,
-      "explanation": "A decline in a shared predator may allow multiple prey populations to increase, potentially increasing pressure on their shared food source."
+      "explanation": "A decline in a shared predator may allow multiple prey populations to increase, potentially increasing pressure on their shared food source.",
+      "repairTaskIds": [
+        "R04-G01",
+        "R04-G02",
+        "R04-F02"
+      ]
     },
     {
       "id": "R04-S13",
@@ -1783,7 +1835,10 @@
         "Seabirds must migrate immediately, even if crabs remain abundant."
       ],
       "correctAnswer": 0,
-      "explanation": "Consumers with multiple food sources may shift their feeding behavior when one food source becomes less available."
+      "explanation": "Consumers with multiple food sources may shift their feeding behavior when one food source becomes less available.",
+      "repairTaskIds": [
+        "R04-L03"
+      ]
     },
     {
       "id": "R04-S14",
@@ -1797,7 +1852,12 @@
         "Grasses will stop photosynthesizing because the food web has changed."
       ],
       "correctAnswer": 0,
-      "explanation": "Increased predation on herbivores may reduce grazing pressure, allowing producer populations to increase."
+      "explanation": "Increased predation on herbivores may reduce grazing pressure, allowing producer populations to increase.",
+      "repairTaskIds": [
+        "R04-G01",
+        "R04-G02",
+        "R04-F02"
+      ]
     },
     {
       "id": "R04-S15",
@@ -1811,7 +1871,10 @@
         "Prey populations are unaffected by predators."
       ],
       "correctAnswer": 0,
-      "explanation": "The trends support the prediction, but additional evidence is needed to establish causation."
+      "explanation": "The trends support the prediction, but additional evidence is needed to establish causation.",
+      "repairTaskIds": [
+        "R04-L04"
+      ]
     },
     {
       "id": "R04-S16",
@@ -1825,7 +1888,12 @@
         "Foxes and hawks will become producers to replace their lost food source."
       ],
       "correctAnswer": 0,
-      "explanation": "A sharp decline in a prey population can reduce food availability for multiple predators, potentially causing their populations to decrease."
+      "explanation": "A sharp decline in a prey population can reduce food availability for multiple predators, potentially causing their populations to decrease.",
+      "repairTaskIds": [
+        "R04-W01",
+        "R04-F01",
+        "R04-L01"
+      ]
     },
     {
       "id": "R04-S17",
@@ -1839,7 +1907,11 @@
         "Tadpoles must become carnivores to survive."
       ],
       "correctAnswer": 0,
-      "explanation": "A decrease in one competitor may increase food availability for another species, potentially supporting population growth."
+      "explanation": "A decrease in one competitor may increase food availability for another species, potentially supporting population growth.",
+      "repairTaskIds": [
+        "R04-L02",
+        "R04-F01"
+      ]
     },
     {
       "id": "R04-S18",
@@ -1853,7 +1925,10 @@
         "Algae populations will immediately disappear because fish are declining."
       ],
       "correctAnswer": 0,
-      "explanation": "When a predator has multiple food sources, a decline in one prey population may cause it to rely more heavily on another, potentially increasing predation pressure on that species."
+      "explanation": "When a predator has multiple food sources, a decline in one prey population may cause it to rely more heavily on another, potentially increasing predation pressure on that species.",
+      "repairTaskIds": [
+        "R04-L03"
+      ]
     },
     {
       "id": "R04-S19",
@@ -1867,7 +1942,12 @@
         "Whether adding fish will prevent all future environmental changes."
       ],
       "correctAnswer": 0,
-      "explanation": "Introducing organisms can affect multiple feeding relationships. Scientists should consider possible effects on the wider food web before intervening."
+      "explanation": "Introducing organisms can affect multiple feeding relationships. Scientists should consider possible effects on the wider food web before intervening.",
+      "repairTaskIds": [
+        "R04-L02",
+        "R04-F02",
+        "R04-G01"
+      ]
     },
     {
       "id": "R04-S20",
@@ -1881,7 +1961,12 @@
         "Mice will decrease because caterpillars are their primary food source."
       ],
       "correctAnswer": 0,
-      "explanation": "Fewer caterpillars may reduce food availability for songbirds. Effects on other populations depend on additional ecological relationships."
+      "explanation": "Fewer caterpillars may reduce food availability for songbirds. Effects on other populations depend on additional ecological relationships.",
+      "repairTaskIds": [
+        "R04-W01",
+        "R04-F01",
+        "R04-L01"
+      ]
     },
     {
       "id": "R04-A02",
@@ -1909,7 +1994,10 @@
         "Mouse populations control how quickly owls age."
       ],
       "correctAnswer": 0,
-      "explanation": "Population responses may be delayed because changes in food availability can affect survival and reproduction over time."
+      "explanation": "Population responses may be delayed because changes in food availability can affect survival and reproduction over time.",
+      "repairTaskIds": [
+        "R04-L06"
+      ]
     },
     {
       "id": "R04-S22",
@@ -1923,7 +2011,12 @@
         "Spiders will stop eating beetles because birds are present."
       ],
       "correctAnswer": 1,
-      "explanation": "Introducing a predator can affect multiple feeding relationships. Reducing another predator may counteract the intended effect on a prey population."
+      "explanation": "Introducing a predator can affect multiple feeding relationships. Reducing another predator may counteract the intended effect on a prey population.",
+      "repairTaskIds": [
+        "R04-F02",
+        "R04-G01",
+        "R04-G02"
+      ]
     },
     {
       "id": "R04-S23",
@@ -1937,7 +2030,12 @@
         "Aquatic plants are removed after insect larvae begin consuming them."
       ],
       "correctAnswer": 1,
-      "explanation": "Increases in consumers following producer recovery would support the prediction that restoration improved food availability across feeding relationships."
+      "explanation": "Increases in consumers following producer recovery would support the prediction that restoration improved food availability across feeding relationships.",
+      "repairTaskIds": [
+        "R04-F01",
+        "R04-G01",
+        "R04-G02"
+      ]
     },
     {
       "id": "R04-S24",
@@ -1951,7 +2049,11 @@
         "Removing predators always causes prey populations to decrease."
       ],
       "correctAnswer": 1,
-      "explanation": "Ecological predictions depend on multiple interacting factors. An unexpected result may indicate that other influences were stronger than the predicted effect."
+      "explanation": "Ecological predictions depend on multiple interacting factors. An unexpected result may indicate that other influences were stronger than the predicted effect.",
+      "repairTaskIds": [
+        "R04-L04",
+        "R04-L05"
+      ]
     },
     {
       "id": "R04-S25",
@@ -1965,7 +2067,12 @@
         "All organisms in the pond will immediately become decomposers."
       ],
       "correctAnswer": 0,
-      "explanation": "When a producer supports several feeding pathways, its decline can affect both direct consumers and organisms that depend on those consumers."
+      "explanation": "When a producer supports several feeding pathways, its decline can affect both direct consumers and organisms that depend on those consumers.",
+      "repairTaskIds": [
+        "R04-F01",
+        "R04-G01",
+        "R04-G02"
+      ]
     },
     {
       "id": "R04-A03",
