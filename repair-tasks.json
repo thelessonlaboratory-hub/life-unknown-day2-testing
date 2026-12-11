@@ -1080,6 +1080,364 @@
           }
         ]
       }
+    },
+    {
+      "id": "R04-W01",
+      "type": "wiring",
+      "record": "04",
+      "concept": "Mechanisms of direct population changes",
+      "system": "POPULATION REGULATION CIRCUIT",
+      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Grasshopper → Frog\n\nAssume all other environmental factors remain unchanged. Reconnect each population disturbance to its most likely direct consequence.",
+      "data": {
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Rabbit population decreases",
+            "right": "Less food available for foxes"
+          },
+          {
+            "id": "p2",
+            "left": "Frog population increases",
+            "right": "Increased predation on grasshoppers"
+          },
+          {
+            "id": "p3",
+            "left": "Grass population decreases",
+            "right": "Less food available for rabbits"
+          },
+          {
+            "id": "p4",
+            "left": "Fox population decreases",
+            "right": "Reduced predation on rabbits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04-L01",
+      "type": "lever",
+      "record": "04",
+      "concept": "Direct predator-prey population predictions",
+      "system": "POPULATION REGULATION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the population regulation system.",
+      "data": {
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Hawk\n\nA disease causes a significant decrease in the fox population.\n\nAssuming all other environmental factors remain unchanged, which population change would most likely occur as a direct result?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The rabbit population would decrease."
+          },
+          {
+            "id": "o2",
+            "text": "The rabbit population would increase."
+          },
+          {
+            "id": "o3",
+            "text": "The grass population would increase."
+          },
+          {
+            "id": "o4",
+            "text": "The hawk population would decrease."
+          }
+        ],
+        "correctOption": "o2"
+      }
+    },
+    {
+      "id": "R04-L02",
+      "type": "lever",
+      "record": "04",
+      "concept": "Competition for shared resources",
+      "system": "POPULATION REGULATION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the population regulation system.",
+      "data": {
+        "question": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Rabbit → Fox\n- Grass → Grasshopper → Frog\n\nGrass is a limited food resource in this ecosystem. A disease causes a significant decrease in the rabbit population.\n\nAssuming all other environmental factors remain unchanged, how would this most likely affect the grasshopper population?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "It would decrease because less grass would be available."
+          },
+          {
+            "id": "o2",
+            "text": "It would remain unchanged because rabbits do not eat grasshoppers."
+          },
+          {
+            "id": "o3",
+            "text": "It would increase because competition for grass would decrease."
+          },
+          {
+            "id": "o4",
+            "text": "It would decrease because competition for grass would increase."
+          }
+        ],
+        "correctOption": "o3"
+      }
+    },
+    {
+      "id": "R04-L03",
+      "type": "lever",
+      "record": "04",
+      "concept": "Alternative food sources",
+      "system": "POPULATION REGULATION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the population regulation system.",
+      "data": {
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Fox\n- Grass → Mouse → Snake\n\nA disease causes a significant decrease in the rabbit population.\n\nBased on the presented evidence, why might the fox population be less affected by this disturbance than if rabbits were its only food source?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Foxes can obtain energy by consuming mice."
+          },
+          {
+            "id": "o2",
+            "text": "Foxes can obtain energy directly from grass."
+          },
+          {
+            "id": "o3",
+            "text": "Mice will no longer compete with foxes for food."
+          },
+          {
+            "id": "o4",
+            "text": "Foxes will require less energy as rabbits become scarce."
+          }
+        ],
+        "correctOption": "o1"
+      }
+    },
+    {
+      "id": "R04-L04",
+      "type": "lever",
+      "record": "04",
+      "concept": "Correlation versus causation",
+      "system": "POPULATION REGULATION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the population regulation system.",
+      "data": {
+        "question": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Hawk\n\nOver a six-month period, scientists observe that the fox population decreases while the rabbit population increases.\n\nA researcher concludes that the decrease in the fox population caused the increase in the rabbit population.\n\nWhich statement best evaluates this conclusion?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The conclusion must be correct because foxes eat rabbits."
+          },
+          {
+            "id": "o2",
+            "text": "The conclusion is plausible, but other factors may have contributed."
+          },
+          {
+            "id": "o3",
+            "text": "The conclusion is incorrect because predator and prey populations always change in the same direction."
+          },
+          {
+            "id": "o4",
+            "text": "The conclusion must be correct because both changes occurred during the same period."
+          }
+        ],
+        "correctOption": "o2"
+      }
+    },
+    {
+      "id": "R04-L05",
+      "type": "lever",
+      "record": "04",
+      "concept": "Limitations of population predictions",
+      "system": "POPULATION REGULATION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the population regulation system.",
+      "data": {
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Fox\n\nA researcher predicts that if the rabbit population decreases by 50%, the fox population will also decrease by exactly 50%.\n\nWhich statement best evaluates this prediction?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The prediction is accurate because foxes consume rabbits."
+          },
+          {
+            "id": "o2",
+            "text": "The fox population will decrease by exactly 25% because foxes have two food sources."
+          },
+          {
+            "id": "o3",
+            "text": "The food web does not provide enough information to predict the exact population change."
+          },
+          {
+            "id": "o4",
+            "text": "The fox population will remain unchanged because foxes also consume mice."
+          }
+        ],
+        "correctOption": "o3"
+      }
+    },
+    {
+      "id": "R04-L06",
+      "type": "lever",
+      "record": "04",
+      "concept": "Delayed population responses",
+      "system": "POPULATION REGULATION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the population regulation system.",
+      "data": {
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Mouse → Snake\n- Grass → Rabbit → Fox\n\nA disease causes a significant decrease in the snake population. One week later, scientists observe no significant change in the mouse population.\n\nWhich statement best explains why this observation does not necessarily contradict the food web model?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The mouse population may need more time to respond to reduced predation."
+          },
+          {
+            "id": "o2",
+            "text": "Population changes always occur immediately after a disturbance."
+          },
+          {
+            "id": "o3",
+            "text": "The snake population cannot influence the mouse population."
+          },
+          {
+            "id": "o4",
+            "text": "The mouse population can only change if grass abundance changes."
+          }
+        ],
+        "correctOption": "o1"
+      }
+    },
+    {
+      "id": "R04-F01",
+      "type": "refuel",
+      "record": "04",
+      "concept": "Predicting population increases and decreases",
+      "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+      "instructions": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Grasshopper → Frog → Snake\n- Grass → Rabbit → Fox\n\nEach fuel canister describes a separate population disturbance. Assuming all other environmental factors remain unchanged, predict whether the specified population would most likely increase or decrease. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "data": {
+        "categories": [
+          {
+            "id": "increase",
+            "label": "Population Increase"
+          },
+          {
+            "id": "decrease",
+            "label": "Population Decrease"
+          }
+        ],
+        "items": [
+          {
+            "id": "f1",
+            "text": "Frogs decrease. Predict: Grasshoppers.",
+            "category": "increase"
+          },
+          {
+            "id": "f2",
+            "text": "Rabbits decrease. Predict: Grass.",
+            "category": "increase"
+          },
+          {
+            "id": "f3",
+            "text": "Grasshoppers increase. Predict: Frogs.",
+            "category": "increase"
+          },
+          {
+            "id": "f4",
+            "text": "Frogs decrease. Predict: Snakes.",
+            "category": "decrease"
+          },
+          {
+            "id": "f5",
+            "text": "Foxes increase. Predict: Rabbits.",
+            "category": "decrease"
+          },
+          {
+            "id": "f6",
+            "text": "Grass decreases. Predict: Grasshoppers.",
+            "category": "decrease"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04-F02",
+      "type": "refuel",
+      "record": "04",
+      "concept": "Distinguishing direct and indirect population effects",
+      "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Grasshopper → Frog → Snake\n- Grass → Rabbit → Fox\n\nGrass is a limited food resource in this ecosystem. A disease causes a significant decrease in the frog population.\n\nAssuming all other environmental factors remain unchanged, determine whether each predicted population change is a direct or indirect effect of the decrease in the frog population. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "data": {
+        "categories": [
+          {
+            "id": "direct",
+            "label": "Direct Effect"
+          },
+          {
+            "id": "indirect",
+            "label": "Indirect Effect"
+          }
+        ],
+        "items": [
+          {
+            "id": "f1",
+            "text": "Grasshoppers increase",
+            "category": "direct"
+          },
+          {
+            "id": "f2",
+            "text": "Snakes decrease",
+            "category": "direct"
+          },
+          {
+            "id": "f3",
+            "text": "Grass decreases",
+            "category": "indirect"
+          },
+          {
+            "id": "f4",
+            "text": "Rabbits decrease",
+            "category": "indirect"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04-G01",
+      "type": "gears",
+      "record": "04",
+      "concept": "Three-stage trophic cascade",
+      "system": "MECHANICAL TRANSPORT SYSTEM",
+      "instructions": "Scientists have identified the following food chain within a grassland ecosystem:\n\nGrass → Rabbit → Fox\n\nA disease causes a significant decrease in the fox population.\n\nAssuming all other environmental factors remain unchanged, install the gear plates in the order that the population changes would most likely occur, beginning with the initial disturbance.",
+      "data": {
+        "sequence": [
+          {
+            "id": "s1",
+            "text": "Foxes decrease"
+          },
+          {
+            "id": "s2",
+            "text": "Rabbits increase"
+          },
+          {
+            "id": "s3",
+            "text": "Grass decreases"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04-G02",
+      "type": "gears",
+      "record": "04",
+      "concept": "Four-stage population response sequence",
+      "system": "MECHANICAL TRANSPORT SYSTEM",
+      "instructions": "Scientists have identified the following food chain within a grassland ecosystem:\n\nGrass → Grasshopper → Frog → Snake\n\nA disease causes a significant decrease in the snake population.\n\nAssuming all other environmental factors remain unchanged, install the gear plates in the order that the population changes would most likely occur, beginning with the initial disturbance.",
+      "data": {
+        "sequence": [
+          {
+            "id": "s1",
+            "text": "Snakes decrease"
+          },
+          {
+            "id": "s2",
+            "text": "Frogs increase"
+          },
+          {
+            "id": "s3",
+            "text": "Grasshoppers decrease"
+          },
+          {
+            "id": "s4",
+            "text": "Grass increases"
+          }
+        ]
+      }
     }
   ]
 }
