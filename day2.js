@@ -6285,14 +6285,58 @@ async function openEmergencyRepairPanel() {
     return;
   }
 
-    // TEMPORARY: Use the prototype gear task
-  // for new emergency repairs.
-  // Preserve the task assigned to an existing repair.
-  const prototypeTaskId = "R01-F03";
+  // Identify the question responsible for the damage.
+  const assignedQuestion =
+    day2ResearchRecord.asteroidAssignment?.[
+      pending.questionIndex
+    ];
 
-  const selectedTaskId =
-    pending.taskId ||
-    prototypeTaskId;
+  // Retrieve current mappings, including for older
+  // saved asteroid assignments.
+  const bankQuestion = asteroidQuestionBank.find(
+    question => question.id === assignedQuestion?.id
+  );
+
+  const mappedRepairIds =
+    bankQuestion?.repairTaskIds ||
+    assignedQuestion?.repairTaskIds ||
+    [];
+
+  // Preserve an existing repair across refreshes.
+  let selectedTaskId = pending.taskId;
+
+  // Select a new repair only when none has been assigned.
+  if (!selectedTaskId) {
+
+    const eligibleTasks = repairTaskBank.filter(
+      task => mappedRepairIds.includes(task.id)
+    );
+
+    const completedRepairIds = new Set(
+      Array.isArray(day2ResearchRecord.completedRepairTaskIds)
+        ? day2ResearchRecord.completedRepairTaskIds
+        : []
+    );
+
+    // Prioritize repairs not previously completed.
+    const unusedTasks = eligibleTasks.filter(
+      task => !completedRepairIds.has(task.id)
+    );
+
+    // Permit repetition only when all eligible
+    // repairs have already been completed.
+    const selectionPool = unusedTasks.length > 0
+      ? unusedTasks
+      : eligibleTasks;
+
+    if (selectionPool.length > 0) {
+
+      selectedTaskId =
+        shuffleAsteroidOptions(selectionPool)[0].id;
+
+    }
+
+  }
 
   const task = repairTaskBank.find(
     task => task.id === selectedTaskId
@@ -6301,7 +6345,12 @@ async function openEmergencyRepairPanel() {
   if (!task) {
 
     console.error(
-      "Unable to retrieve the prototype repair task."
+      "Unable to retrieve an eligible repair task.",
+      {
+        questionId: assignedQuestion?.id,
+        mappedRepairIds: mappedRepairIds,
+        selectedTaskId: selectedTaskId
+      }
     );
 
     alert(
@@ -6524,8 +6573,33 @@ function markEmergencyRepairRestored() {
     "resumeAsteroidDefense"
   ).disabled = false;
   // Save successful repair completion.
-  day2ResearchRecord.pendingAsteroidRepair.stage =
-    "completed";
+  const completedRepair =
+    day2ResearchRecord.pendingAsteroidRepair;
+
+  completedRepair.stage = "completed";
+
+  // Initialize the persistent repair history.
+  if (!Array.isArray(
+    day2ResearchRecord.completedRepairTaskIds
+  )) {
+
+    day2ResearchRecord.completedRepairTaskIds = [];
+
+  }
+
+  // Record each completed repair only once.
+  if (
+    completedRepair.taskId &&
+    !day2ResearchRecord.completedRepairTaskIds.includes(
+      completedRepair.taskId
+    )
+  ) {
+
+    day2ResearchRecord.completedRepairTaskIds.push(
+      completedRepair.taskId
+    );
+
+  }
 
   saveDay2ResearchRecord();
 
