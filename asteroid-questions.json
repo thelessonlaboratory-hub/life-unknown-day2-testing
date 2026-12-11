@@ -547,7 +547,11 @@
         "The grasshopper and frog compete for food."
       ],
       "correctAnswer": 1,
-      "explanation": "Arrows in food chains show the direction of energy transfer from one organism to another."
+      "explanation": "Arrows in food chains show the direction of energy transfer from one organism to another.",
+      "repairTaskIds": [
+        "R02-L01",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S02",
@@ -561,7 +565,11 @@
         "Leave the food chain unchanged because arrows point toward prey."
       ],
       "correctAnswer": 0,
-      "explanation": "Energy-transfer arrows point from the organism being consumed toward the organism consuming it."
+      "explanation": "Energy-transfer arrows point from the organism being consumed toward the organism consuming it.",
+      "repairTaskIds": [
+        "R02-L01",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S03",
@@ -575,7 +583,12 @@
         "Seeds → Rattlesnake → Kangaroo rat → Hawk"
       ],
       "correctAnswer": 2,
-      "explanation": "Energy moves through a food chain from producers to the consumers that obtain organic matter from them."
+      "explanation": "Energy moves through a food chain from producers to the consumers that obtain organic matter from them.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-G03",
+        "R02-L02"
+      ]
     },
     {
       "id": "R02-S04",
@@ -589,7 +602,12 @@
         "Energy moves equally in both directions between all three organisms."
       ],
       "correctAnswer": 1,
-      "explanation": "Energy is transferred from producers to primary consumers and then to higher-level consumers."
+      "explanation": "Energy is transferred from producers to primary consumers and then to higher-level consumers.",
+      "repairTaskIds": [
+        "R02-G02",
+        "R02-G03",
+        "R02-L01"
+      ]
     },
     {
       "id": "R02-S05",
@@ -603,7 +621,12 @@
         "Energy is transferred from rabbits to foxes when foxes consume rabbits."
       ],
       "correctAnswer": 3,
-      "explanation": "Arrows indicate the direction of energy transfer, not the direction an organism moves to find food."
+      "explanation": "Arrows indicate the direction of energy transfer, not the direction an organism moves to find food.",
+      "repairTaskIds": [
+        "R02-G02",
+        "R02-L01",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S06",
@@ -617,7 +640,12 @@
         "Grasshopper → Desert grasses → Lizard → Roadrunner"
       ],
       "correctAnswer": 2,
-      "explanation": "Food chains follow the direction of energy transfer from producers through successive consumers."
+      "explanation": "Food chains follow the direction of energy transfer from producers through successive consumers.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-G03",
+        "R02-L02"
+      ]
     },
     {
       "id": "R02-S07",
@@ -631,7 +659,11 @@
         "Another seabird"
       ],
       "correctAnswer": 0,
-      "explanation": "The missing organism must consume phytoplankton and transfer energy to the small fish."
+      "explanation": "The missing organism must consume phytoplankton and transfer energy to the small fish.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-G03"
+      ]
     },
     {
       "id": "R02-S08",
@@ -645,7 +677,12 @@
         "The oak tree provides shade for both animals."
       ],
       "correctAnswer": 1,
-      "explanation": "Food-chain models must be supported by evidence of feeding relationships and energy transfer."
+      "explanation": "Food-chain models must be supported by evidence of feeding relationships and energy transfer.",
+      "repairTaskIds": [
+        "R02-L02",
+        "R02-F02",
+        "R02-L04"
+      ]
     },
     {
       "id": "R02-S09",
@@ -659,7 +696,11 @@
         "Heron → Algae"
       ],
       "correctAnswer": 3,
-      "explanation": "Energy-transfer arrows must represent documented feeding relationships."
+      "explanation": "Energy-transfer arrows must represent documented feeding relationships.",
+      "repairTaskIds": [
+        "R02-L01",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S10",
@@ -673,7 +714,11 @@
         "No correction is necessary."
       ],
       "correctAnswer": 1,
-      "explanation": "Energy-transfer arrows point toward the organism receiving energy through consumption."
+      "explanation": "Energy-transfer arrows point toward the organism receiving energy through consumption.",
+      "repairTaskIds": [
+        "R02-L01",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S11",
@@ -687,7 +732,11 @@
         "Energy is transferred from the heron to the fish when the heron eats it."
       ],
       "correctAnswer": 1,
-      "explanation": "Food-chain arrows represent energy transfer from the organism being consumed to the consumer."
+      "explanation": "Food-chain arrows represent energy transfer from the organism being consumed to the consumer.",
+      "repairTaskIds": [
+        "R02-L01",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S12",
@@ -701,7 +750,12 @@
         "The cactus produces flowers after rainfall."
       ],
       "correctAnswer": 0,
-      "explanation": "Adding a consumer to a food chain requires evidence that it consumes an organism already in the chain."
+      "explanation": "Adding a consumer to a food chain requires evidence that it consumes an organism already in the chain.",
+      "repairTaskIds": [
+        "R02-L02",
+        "R02-F02",
+        "R02-L04"
+      ]
     },
     {
       "id": "R02-S13",
@@ -715,7 +769,11 @@
         "Nutrients absorbed from the soil"
       ],
       "correctAnswer": 2,
-      "explanation": "In photosynthesis-based food chains, energy enters the ecosystem when producers capture sunlight."
+      "explanation": "In photosynthesis-based food chains, energy enters the ecosystem when producers capture sunlight.",
+      "repairTaskIds": [
+        "R02-G04",
+        "R02-L03"
+      ]
     },
     {
       "id": "R02-S14",
@@ -729,7 +787,11 @@
         "It is incorrect because food chains cannot include herbivores."
       ],
       "correctAnswer": 2,
-      "explanation": "Food-chain arrows represent energy transfer, not the direction of hunting or movement."
+      "explanation": "Food-chain arrows represent energy transfer, not the direction of hunting or movement.",
+      "repairTaskIds": [
+        "R02-L01",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S15",
@@ -743,7 +805,12 @@
         "Neither model is correct because algae cannot be part of a food chain."
       ],
       "correctAnswer": 1,
-      "explanation": "A food-chain model must accurately represent the observed feeding relationships and direction of energy transfer."
+      "explanation": "A food-chain model must accurately represent the observed feeding relationships and direction of energy transfer.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-L02",
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S16",
@@ -757,7 +824,11 @@
         "Energy moves from the fox to the rabbit and then to the grass."
       ],
       "correctAnswer": 2,
-      "explanation": "Energy captured by producers is transferred to consumers through feeding relationships."
+      "explanation": "Energy captured by producers is transferred to consumers through feeding relationships.",
+      "repairTaskIds": [
+        "R02-G04",
+        "R02-L03"
+      ]
     },
     {
       "id": "R02-A01",
@@ -799,7 +870,10 @@
         "Energy returns to producers when decomposers release nutrients."
       ],
       "correctAnswer": 1,
-      "explanation": "Energy flows through ecosystems, while matter is recycled."
+      "explanation": "Energy flows through ecosystems, while matter is recycled.",
+      "repairTaskIds": [
+        "R02-F01"
+      ]
     },
     {
       "id": "R02-A03",
@@ -827,7 +901,10 @@
         "Hawk → Caterpillar"
       ],
       "correctAnswer": 3,
-      "explanation": "Food-chain arrows must represent feeding relationships supported by evidence."
+      "explanation": "Food-chain arrows must represent feeding relationships supported by evidence.",
+      "repairTaskIds": [
+        "R02-F02"
+      ]
     },
     {
       "id": "R02-S18",
@@ -841,7 +918,12 @@
         "Tadpole → Aquatic plants → Bass → Dragonfly nymph"
       ],
       "correctAnswer": 2,
-      "explanation": "A food chain follows the direction of energy transfer through observed feeding relationships."
+      "explanation": "A food chain follows the direction of energy transfer through observed feeding relationships.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-G03",
+        "R02-L02"
+      ]
     },
     {
       "id": "R02-S20",
@@ -855,7 +937,12 @@
         "Grass grows in sunlight, and snakes are active during warm weather."
       ],
       "correctAnswer": 1,
-      "explanation": "Feeding observations provide direct evidence for the energy-transfer pathways shown in a food chain."
+      "explanation": "Feeding observations provide direct evidence for the energy-transfer pathways shown in a food chain.",
+      "repairTaskIds": [
+        "R02-L02",
+        "R02-F02",
+        "R02-L04"
+      ]
     },
     {
       "id": "R02-A04",
@@ -897,7 +984,12 @@
         "Snails produce the energy used by both algae and turtles."
       ],
       "correctAnswer": 2,
-      "explanation": "Energy can pass through multiple organisms as one consumer eats another."
+      "explanation": "Energy can pass through multiple organisms as one consumer eats another.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-G02",
+        "R02-G03"
+      ]
     },
     {
       "id": "R02-S22",
@@ -911,7 +1003,11 @@
         "Place the fallen leaves at the end of the chain."
       ],
       "correctAnswer": 1,
-      "explanation": "Organisms must be arranged according to the documented direction of energy transfer."
+      "explanation": "Organisms must be arranged according to the documented direction of energy transfer.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-G03"
+      ]
     },
     {
       "id": "R02-S23",
@@ -925,7 +1021,12 @@
         "Hawks have been observed capturing and eating snakes."
       ],
       "correctAnswer": 3,
-      "explanation": "A new link in a food chain must be supported by evidence of consumption."
+      "explanation": "A new link in a food chain must be supported by evidence of consumption.",
+      "repairTaskIds": [
+        "R02-L02",
+        "R02-F02",
+        "R02-L04"
+      ]
     },
     {
       "id": "R02-S24",
@@ -939,7 +1040,11 @@
         "Only the kelp food chain transfers energy between organisms."
       ],
       "correctAnswer": 0,
-      "explanation": "Photosynthetic producers introduce energy into food chains that support consumers."
+      "explanation": "Photosynthetic producers introduce energy into food chains that support consumers.",
+      "repairTaskIds": [
+        "R02-G04",
+        "R02-L03"
+      ]
     },
     {
       "id": "R02-S25",
@@ -953,7 +1058,12 @@
         "All three models, because they contain the same organisms."
       ],
       "correctAnswer": 0,
-      "explanation": "Food-chain models must show energy moving from each food source to the organism that consumes it."
+      "explanation": "Food-chain models must show energy moving from each food source to the organism that consumes it.",
+      "repairTaskIds": [
+        "R02-G01",
+        "R02-L02",
+        "R02-F02"
+      ]
     },
     {
       "id": "R03-S01",
