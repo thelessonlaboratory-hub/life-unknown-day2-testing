@@ -160,7 +160,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "An owl eats rabbits that feed on plants and snakes that feed on those rabbits. Which statement correctly describes the owl?",
+        "question": "An owl eats rabbits that feed on plants, and snakes that feed on those rabbits. Which statement correctly describes the owl?",
         "options": [
           {
             "id": "o1",
@@ -422,7 +422,7 @@
       "record": "02",
       "concept": "Energy transfer through food chains",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Scientists found snake scales in the hawk's stomach and grass fragments in the mouse's stomach. The snake's stomach contained mouse fur and bones. Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "instructions": "Scientists found snake scales in the hawk's stomach, and grass fragments in the mouse's stomach. The snake's stomach contained mouse fur and bones. Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
       "data": {
         "sequence": [
           {
@@ -474,7 +474,7 @@
       "record": "02",
       "concept": "Energy transfer through food chains",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Scientists found krill exoskeletons in the squid's stomach and seal tissue in the orca's stomach. The seal's stomach contained squid beaks, while the krill's digestive tract contained microscopic algae. Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "instructions": "Scientists found krill exoskeletons in the squid's stomach, and seal tissue in the orca's stomach. The seal's stomach contained squid beaks, while the krill's digestive tract contained microscopic algae. Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
       "data": {
         "sequence": [
           {
@@ -506,7 +506,7 @@
       "record": "02",
       "concept": "Energy pathway from sunlight",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Scientists found caterpillar remains in a songbird's stomach and oak leaf fragments in a caterpillar's digestive tract. The oak tree obtains the energy needed to produce sugars through photosynthesis. Install the gear plates in the order that energy flows through this ecosystem, beginning with its original energy source.",
+      "instructions": "Scientists found caterpillar remains in a songbird's stomach, and oak leaf fragments in a caterpillar's digestive tract. The oak tree obtains the energy needed to produce sugars through photosynthesis. Install the gear plates in the order that energy flows through this ecosystem, beginning with its original energy source.",
       "data": {
         "sequence": [
           {
@@ -566,7 +566,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "Scientists found grasshopper remains in a frog's stomach and grass fragments in a grasshopper's digestive tract. Which energy transfer pathway is supported by this evidence?",
+        "question": "Scientists found grasshopper remains in a frog's stomach, and grass fragments in a grasshopper's digestive tract. Which energy transfer pathway is supported by this evidence?",
         "options": [
           {
             "id": "o1",
@@ -596,7 +596,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "A snake obtains energy by consuming mice that feed on grass. Which statement correctly explains where the energy in this food chain originally came from?",
+        "question": "A snake obtains energy by consuming mice, which feed on grass. Which statement correctly explains where the energy in this food chain originally came from?",
         "options": [
           {
             "id": "o1",
@@ -706,7 +706,7 @@
       "record": "02",
       "concept": "Evaluating feeding relationships",
       "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
-      "instructions": "Scientists found grasshopper remains in a frog's stomach and mouse fur in a snake's stomach. The mouse's stomach contained seeds, and the grasshopper's digestive tract contained grass fragments.\n\nDetermine whether each energy transfer arrow is supported by the available evidence. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "instructions": "Scientists found grasshopper remains in a frog's stomach, and mouse fur in a snake's stomach. The mouse's stomach contained seeds, and the grasshopper's digestive tract contained grass fragments.\n\nDetermine whether each energy transfer arrow is supported by the available evidence. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
       "data": {
         "categories": [
           {
@@ -802,7 +802,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "Scientists analyzing the stomach contents of organisms in a forest ecosystem collect the following evidence:\n\n- Mouse: grass seeds\n- Rabbit: grass fragments\n- Snake: mouse remains\n- Hawk: rabbit and snake remains\n\nWhich statement correctly describes energy transfer within this food web?",
+        "question": "Scientists analyzing the stomach contents of organisms in a forest ecosystem collect the following evidence:\n\n- Mouse: grass seeds;  \n- Rabbit: grass fragments;  \n- Snake: mouse remains;  \n- Hawk: rabbit and snake remains.  \n\nWhich statement correctly describes energy transfer within this food web?",
         "options": [
           {
             "id": "o1",
@@ -862,7 +862,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "Scientists have constructed a preliminary food web containing the following energy transfer pathways:\n\nGrass → Grasshopper → Frog → Snake\nGrass → Mouse → Snake\n\nFurther investigation reveals grasshopper remains in the mouse's stomach.\n\nWhich arrow should scientists add to their food web to represent this new evidence?",
+        "question": "Scientists have constructed a preliminary food web containing the following energy transfer pathways:\n\nGrass → Grasshopper → Frog → Snake;  \nGrass → Mouse → Snake.  \n\nFurther investigation reveals grasshopper remains in the mouse's stomach.\n\nWhich arrow should scientists add to their food web to represent this new evidence?",
         "options": [
           {
             "id": "o1",
@@ -892,7 +892,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "Scientists have collected the following stomach content evidence:\n\n- Mouse: grass seeds\n- Rabbit: grass fragments\n- Snake: mouse remains\n- Hawk: rabbit, mouse and snake remains\n\nA researcher constructs a food web containing these pathways:\n\n- Grass → Mouse → Snake → Hawk\n- Grass → Rabbit → Hawk\n\nWhich statement correctly evaluates the researcher's model?",
+        "question": "Scientists have collected the following stomach content evidence:\n\n- Mouse: grass seeds;  \n- Rabbit: grass fragments;  \n- Snake: mouse remains;  \n- Hawk: rabbit, mouse and snake remains.  \n\nA researcher constructs a food web containing these pathways:\n\n- Grass → Mouse → Snake → Hawk;  \n- Grass → Rabbit → Hawk.  \n\nWhich statement correctly evaluates the researcher's model?",
         "options": [
           {
             "id": "o1",
@@ -922,7 +922,7 @@
       "system": "ENERGY DISTRIBUTION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the energy distribution system.",
       "data": {
-        "question": "Scientists construct a food web based on stomach contents collected from organisms in a forest ecosystem:\n\n- Grass → Rabbit → Hawk\n- Grass → Mouse → Snake → Hawk\n\nA student claims that hawks never eat mice because the food web does not contain an arrow from mouse to hawk.\n\nWhich statement best evaluates the student's claim?",
+        "question": "Scientists construct a food web based on stomach contents collected from organisms in a forest ecosystem:\n\n- Grass → Rabbit → Hawk; \n- Grass → Mouse → Snake → Hawk;  \n\nA student claims that hawks never eat mice because the food web does not contain an arrow from mouse to hawk.\n\nWhich statement best evaluates the student's claim?",
         "options": [
           {
             "id": "o1",
@@ -950,7 +950,7 @@
       "record": "03",
       "concept": "Evaluating food web connections",
       "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
-      "instructions": "Scientists investigating a forest ecosystem have collected the following stomach content evidence:\n\nMouse: grass seeds\nRabbit: grass fragments\nSnake: mouse remains\nHawk: mouse, rabbit and snake remains\n\nDetermine whether each energy transfer arrow is supported by the available evidence. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "instructions": "Scientists investigating a forest ecosystem have collected the following stomach content evidence:\n\nMouse: grass seeds;  \nRabbit: grass fragments;  \nSnake: mouse remains;  \nHawk: mouse, rabbit and snake remains;  \n\nDetermine whether each energy transfer arrow is supported by the available evidence. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
       "data": {
         "categories": [
           {
@@ -1012,7 +1012,7 @@
       "record": "03",
       "concept": "Direct and indirect energy transfer",
       "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
-      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Hawk\n- Grass → Mouse → Hawk\n- Grass → Grasshopper → Frog → Hawk\n\nBased on the presented evidence, determine whether hawks obtain energy from each organism directly or indirectly. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Hawk;  \n- Grass → Mouse → Hawk;  \n- Grass → Grasshopper → Frog → Hawk.  \n\nBased on the presented evidence, determine whether hawks obtain energy from each organism directly or indirectly. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
       "data": {
         "categories": [
           {
@@ -1059,7 +1059,7 @@
       "record": "03",
       "concept": "Reconstructing a pathway within a web",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Scientists have documented the following energy transfer relationships within a forest food web:\n\n- Oak tree → Caterpillar; Oak tree → Mouse\n- Caterpillar → Songbird; Caterpillar → Spider\n- Songbird → Hawk; Mouse → Hawk; Spider → Hawk\n\nInstall the gear plates in the order that energy flows from the producer to the hawk through the spider.",
+      "instructions": "Scientists have documented the following energy transfer relationships within a forest food web:\n\n- Oak tree → Caterpillar; Oak tree → Mouse    \n- Caterpillar → Songbird; Caterpillar → Spider   \n- Songbird → Hawk; Mouse → Hawk; Spider → Hawk   \n\nInstall the gear plates in the order that energy flows from the producer to the hawk through the spider.",
       "data": {
         "sequence": [
           {
@@ -1087,7 +1087,7 @@
       "record": "04",
       "concept": "Mechanisms of direct population changes",
       "system": "POPULATION REGULATION CIRCUIT",
-      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Grasshopper → Frog\n\nAssume all other environmental factors remain unchanged. Reconnect each population disturbance to its most likely direct consequence.",
+      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox;  \n- Grass → Grasshopper → Frog.  \n\nAssume all other environmental factors remain unchanged. Reconnect each population disturbance to its most likely direct consequence.",
       "data": {
         "pairs": [
           {
@@ -1121,7 +1121,7 @@
       "system": "POPULATION REGULATION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the population regulation system.",
       "data": {
-        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Hawk\n\nA disease causes a significant decrease in the fox population.\n\nAssuming all other environmental factors remain unchanged, which population change would most likely occur as a direct result?",
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox;  \n- Grass → Mouse → Hawk.  \n\nA disease causes a significant decrease in the fox population.\n\nAssuming all other environmental factors remain unchanged, which population change would most likely occur as a direct result?",
         "options": [
           {
             "id": "o1",
@@ -1151,7 +1151,7 @@
       "system": "POPULATION REGULATION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the population regulation system.",
       "data": {
-        "question": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Rabbit → Fox\n- Grass → Grasshopper → Frog\n\nGrass is a limited food resource in this ecosystem. A disease causes a significant decrease in the rabbit population.\n\nAssuming all other environmental factors remain unchanged, how would this most likely affect the grasshopper population?",
+        "question": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Rabbit → Fox;  \n- Grass → Grasshopper → Frog.  \n\nGrass is a limited food resource in this ecosystem. A disease causes a significant decrease in the rabbit population.\n\nAssuming all other environmental factors remain unchanged, how would this most likely affect the grasshopper population?",
         "options": [
           {
             "id": "o1",
@@ -1181,7 +1181,7 @@
       "system": "POPULATION REGULATION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the population regulation system.",
       "data": {
-        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Fox\n- Grass → Mouse → Snake\n\nA disease causes a significant decrease in the rabbit population.\n\nBased on the presented evidence, why might the fox population be less affected by this disturbance than if rabbits were its only food source?",
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox;  \n- Grass → Mouse → Fox;  \n- Grass → Mouse → Snake.  \n\nA disease causes a significant decrease in the rabbit population.\n\nBased on the presented evidence, why might the fox population be less affected by this disturbance than if rabbits were its only food source?",
         "options": [
           {
             "id": "o1",
@@ -1211,7 +1211,7 @@
       "system": "POPULATION REGULATION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the population regulation system.",
       "data": {
-        "question": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Hawk\n\nOver a six-month period, scientists observe that the fox population decreases while the rabbit population increases.\n\nA researcher concludes that the decrease in the fox population caused the increase in the rabbit population.\n\nWhich statement best evaluates this conclusion?",
+        "question": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Rabbit → Fox;  \n- Grass → Mouse → Hawk.  \n\nOver a six-month period, scientists observe that the fox population decreases while the rabbit population increases.\n\nA researcher concludes that the decrease in the fox population caused the increase in the rabbit population.\n\nWhich statement best evaluates this conclusion?",
         "options": [
           {
             "id": "o1",
@@ -1241,7 +1241,7 @@
       "system": "POPULATION REGULATION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the population regulation system.",
       "data": {
-        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox\n- Grass → Mouse → Fox\n\nA researcher predicts that if the rabbit population decreases by 50%, the fox population will also decrease by exactly 50%.\n\nWhich statement best evaluates this prediction?",
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Fox;  \n- Grass → Mouse → Fox.  \n\nA researcher predicts that if the rabbit population decreases by 50%, the fox population will also decrease by exactly 50%.\n\nWhich statement best evaluates this prediction?",
         "options": [
           {
             "id": "o1",
@@ -1271,7 +1271,7 @@
       "system": "POPULATION REGULATION SYSTEM",
       "instructions": "Pull the correct lever to restore power to the population regulation system.",
       "data": {
-        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Mouse → Snake\n- Grass → Rabbit → Fox\n\nA disease causes a significant decrease in the snake population. One week later, scientists observe no significant change in the mouse population.\n\nWhich statement best explains why this observation does not necessarily contradict the food web model?",
+        "question": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Mouse → Snake;  \n- Grass → Rabbit → Fox.  \n\nA disease causes a significant decrease in the snake population. One week later, scientists observe no significant change in the mouse population.\n\nWhich statement best explains why this observation does not necessarily contradict the food web model?",
         "options": [
           {
             "id": "o1",
@@ -1299,7 +1299,7 @@
       "record": "04",
       "concept": "Predicting population increases and decreases",
       "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
-      "instructions": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Grasshopper → Frog → Snake\n- Grass → Rabbit → Fox\n\nEach fuel canister describes a separate population disturbance. Assuming all other environmental factors remain unchanged, predict whether the specified population would most likely increase or decrease. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "instructions": "Scientists have identified the following food chains within a grassland food web:\n\n- Grass → Grasshopper → Frog → Snake;  \n- Grass → Rabbit → Fox.  \n\nEach fuel canister describes a separate population disturbance. Assuming all other environmental factors remain unchanged, predict whether the specified population would most likely increase or decrease. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
       "data": {
         "categories": [
           {
@@ -1351,7 +1351,7 @@
       "record": "04",
       "concept": "Distinguishing direct and indirect population effects",
       "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
-      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Grasshopper → Frog → Snake\n- Grass → Rabbit → Fox\n\nGrass is a limited food resource in this ecosystem. A disease causes a significant decrease in the frog population.\n\nAssuming all other environmental factors remain unchanged, determine whether each predicted population change is a direct or indirect effect of the decrease in the frog population. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Grasshopper → Frog → Snake;  \n- Grass → Rabbit → Fox.  \n\nGrass is a limited food resource in this ecosystem. A disease causes a significant decrease in the frog population.\n\nAssuming all other environmental factors remain unchanged, determine whether each predicted population change is a direct or indirect effect of the decrease in the frog population. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
       "data": {
         "categories": [
           {
@@ -1393,7 +1393,7 @@
       "record": "04",
       "concept": "Three-stage trophic cascade",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Scientists have identified the following food chain within a grassland ecosystem:\n\nGrass → Rabbit → Fox\n\nA disease causes a significant decrease in the fox population.\n\nAssuming all other environmental factors remain unchanged, install the gear plates in the order that the population changes would most likely occur, beginning with the initial disturbance.",
+      "instructions": "Scientists have identified the following food chain within a grassland ecosystem:\n\nGrass → Rabbit → Fox.  \n\nA disease causes a significant decrease in the fox population.\n\nAssuming all other environmental factors remain unchanged, install the gear plates in the order that the population changes would most likely occur, beginning with the initial disturbance.",
       "data": {
         "sequence": [
           {
@@ -1417,7 +1417,7 @@
       "record": "04",
       "concept": "Four-stage population response sequence",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Scientists have identified the following food chain within a grassland ecosystem:\n\nGrass → Grasshopper → Frog → Snake\n\nA disease causes a significant decrease in the snake population.\n\nAssuming all other environmental factors remain unchanged, install the gear plates in the order that the population changes would most likely occur, beginning with the initial disturbance.",
+      "instructions": "Scientists have identified the following food chain within a grassland ecosystem:\n\nGrass → Grasshopper → Frog → Snake.  \n\nA disease causes a significant decrease in the snake population.\n\nAssuming all other environmental factors remain unchanged, install the gear plates in the order that the population changes would most likely occur, beginning with the initial disturbance.",
       "data": {
         "sequence": [
           {
