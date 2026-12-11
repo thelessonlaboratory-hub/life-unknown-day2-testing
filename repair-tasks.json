@@ -761,6 +761,325 @@
           }
         ]
       }
+    },
+    {
+      "id": "R03-W01",
+      "type": "wiring",
+      "record": "03",
+      "concept": "Feeding evidence and arrows",
+      "system": "ENERGY DISTRIBUTION CIRCUIT",
+      "instructions": "Examine the evidence collected by scientists. Reconnect each observation to the energy transfer arrow it supports.",
+      "data": {
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Grass fragments in a rabbit's stomach",
+            "right": "Grass → Rabbit"
+          },
+          {
+            "id": "p2",
+            "left": "Rabbit fur and bones in a hawk's stomach",
+            "right": "Rabbit → Hawk"
+          },
+          {
+            "id": "p3",
+            "left": "Grass seeds in a mouse's stomach",
+            "right": "Grass → Mouse"
+          },
+          {
+            "id": "p4",
+            "left": "Mouse fur and bones in a hawk's stomach",
+            "right": "Mouse → Hawk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03-L01",
+      "type": "lever",
+      "record": "03",
+      "concept": "Multiple energy pathways",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Scientists analyzing the stomach contents of organisms in a forest ecosystem collect the following evidence:\n\n- Mouse: grass seeds\n- Rabbit: grass fragments\n- Snake: mouse remains\n- Hawk: rabbit and snake remains\n\nWhich statement correctly describes energy transfer within this food web?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Grass transfers energy directly to only one consumer."
+          },
+          {
+            "id": "o2",
+            "text": "The hawk receives energy through two distinct pathways originating with grass."
+          },
+          {
+            "id": "o3",
+            "text": "The snake receives energy directly from both grass and mice."
+          },
+          {
+            "id": "o4",
+            "text": "The rabbit and mouse transfer energy directly to each other."
+          }
+        ],
+        "correctOption": "o2"
+      }
+    },
+    {
+      "id": "R03-L02",
+      "type": "lever",
+      "record": "03",
+      "concept": "Identifying additional food chains",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Scientists have identified the following energy transfer pathways within a pond food web:\n\nAlgae → Snail → Small fish → Heron\nAlgae → Small fish → Heron\nAlgae → Small fish → Large fish → Heron\n\nWhich additional food chain is supported by these same feeding relationships?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Algae → Snail → Large fish → Heron"
+          },
+          {
+            "id": "o2",
+            "text": "Algae → Snail → Small fish → Large fish → Heron"
+          },
+          {
+            "id": "o3",
+            "text": "Algae → Large fish → Small fish → Heron"
+          },
+          {
+            "id": "o4",
+            "text": "Algae → Snail → Heron"
+          }
+        ],
+        "correctOption": "o2"
+      }
+    },
+    {
+      "id": "R03-L03",
+      "type": "lever",
+      "record": "03",
+      "concept": "Adding newly discovered connections",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Scientists have constructed a preliminary food web containing the following energy transfer pathways:\n\nGrass → Grasshopper → Frog → Snake\nGrass → Mouse → Snake\n\nFurther investigation reveals grasshopper remains in the mouse's stomach.\n\nWhich arrow should scientists add to their food web to represent this new evidence?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Mouse → Grasshopper"
+          },
+          {
+            "id": "o2",
+            "text": "Grass → Frog"
+          },
+          {
+            "id": "o3",
+            "text": "Grasshopper → Mouse"
+          },
+          {
+            "id": "o4",
+            "text": "Mouse → Frog"
+          }
+        ],
+        "correctOption": "o3"
+      }
+    },
+    {
+      "id": "R03-L04",
+      "type": "lever",
+      "record": "03",
+      "concept": "Evaluating model completeness",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Scientists have collected the following stomach content evidence:\n\n- Mouse: grass seeds\n- Rabbit: grass fragments\n- Snake: mouse remains\n- Hawk: rabbit, mouse and snake remains\n\nA researcher constructs a food web containing these pathways:\n\n- Grass → Mouse → Snake → Hawk\n- Grass → Rabbit → Hawk\n\nWhich statement correctly evaluates the researcher's model?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The model includes all documented feeding relationships."
+          },
+          {
+            "id": "o2",
+            "text": "The model is missing an energy transfer pathway from mouse to hawk."
+          },
+          {
+            "id": "o3",
+            "text": "The model incorrectly shows energy transfer from rabbit to hawk."
+          },
+          {
+            "id": "o4",
+            "text": "The model needs an arrow from rabbit to mouse."
+          }
+        ],
+        "correctOption": "o2"
+      }
+    },
+    {
+      "id": "R03-L05",
+      "type": "lever",
+      "record": "03",
+      "concept": "Recognizing model limitations",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Scientists construct a food web based on stomach contents collected from organisms in a forest ecosystem:\n\n- Grass → Rabbit → Hawk\n- Grass → Mouse → Snake → Hawk\n\nA student claims that hawks never eat mice because the food web does not contain an arrow from mouse to hawk.\n\nWhich statement best evaluates the student's claim?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The claim is correct because food webs show every feeding relationship."
+          },
+          {
+            "id": "o2",
+            "text": "The claim is correct because hawks already have two food sources."
+          },
+          {
+            "id": "o3",
+            "text": "The claim is incorrect because all predators eat mice."
+          },
+          {
+            "id": "o4",
+            "text": "The claim is unsupported because some feeding relationships may not have been observed."
+          }
+        ],
+        "correctOption": "o4"
+      }
+    },
+    {
+      "id": "R03-F01",
+      "type": "refuel",
+      "record": "03",
+      "concept": "Evaluating food web connections",
+      "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+      "instructions": "Scientists investigating a forest ecosystem have collected the following stomach content evidence:\n\nMouse: grass seeds\nRabbit: grass fragments\nSnake: mouse remains\nHawk: mouse, rabbit and snake remains\n\nDetermine whether each energy transfer arrow is supported by the available evidence. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "data": {
+        "categories": [
+          {
+            "id": "supported",
+            "label": "Supported by Evidence"
+          },
+          {
+            "id": "unsupported",
+            "label": "Not Supported by Evidence"
+          }
+        ],
+        "items": [
+          {
+            "id": "f1",
+            "text": "Grass → Mouse",
+            "category": "supported"
+          },
+          {
+            "id": "f2",
+            "text": "Grass → Rabbit",
+            "category": "supported"
+          },
+          {
+            "id": "f3",
+            "text": "Mouse → Hawk",
+            "category": "supported"
+          },
+          {
+            "id": "f4",
+            "text": "Snake → Hawk",
+            "category": "supported"
+          },
+          {
+            "id": "f5",
+            "text": "Rabbit → Snake",
+            "category": "unsupported"
+          },
+          {
+            "id": "f6",
+            "text": "Grass → Hawk",
+            "category": "unsupported"
+          },
+          {
+            "id": "f7",
+            "text": "Mouse → Rabbit",
+            "category": "unsupported"
+          },
+          {
+            "id": "f8",
+            "text": "Hawk → Snake",
+            "category": "unsupported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03-F02",
+      "type": "refuel",
+      "record": "03",
+      "concept": "Direct and indirect energy transfer",
+      "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+      "instructions": "Scientists have identified the following food chains within a forest food web:\n\n- Grass → Rabbit → Hawk\n- Grass → Mouse → Hawk\n- Grass → Grasshopper → Frog → Hawk\n\nBased on the presented evidence, determine whether hawks obtain energy from each organism directly or indirectly. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "data": {
+        "categories": [
+          {
+            "id": "direct",
+            "label": "Direct Energy Transfer"
+          },
+          {
+            "id": "indirect",
+            "label": "Indirect Energy Transfer"
+          }
+        ],
+        "items": [
+          {
+            "id": "f1",
+            "text": "Rabbit",
+            "category": "direct"
+          },
+          {
+            "id": "f2",
+            "text": "Mouse",
+            "category": "direct"
+          },
+          {
+            "id": "f3",
+            "text": "Frog",
+            "category": "direct"
+          },
+          {
+            "id": "f4",
+            "text": "Grass",
+            "category": "indirect"
+          },
+          {
+            "id": "f5",
+            "text": "Grasshopper",
+            "category": "indirect"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03-G01",
+      "type": "gears",
+      "record": "03",
+      "concept": "Reconstructing a pathway within a web",
+      "system": "MECHANICAL TRANSPORT SYSTEM",
+      "instructions": "Scientists have documented the following energy transfer relationships within a forest food web:\n\n- Oak tree → Caterpillar; Oak tree → Mouse\n- Caterpillar → Songbird; Caterpillar → Spider\n- Songbird → Hawk; Mouse → Hawk; Spider → Hawk\n\nInstall the gear plates in the order that energy flows from the producer to the hawk through the spider.",
+      "data": {
+        "sequence": [
+          {
+            "id": "s1",
+            "text": "Oak tree"
+          },
+          {
+            "id": "s2",
+            "text": "Caterpillar"
+          },
+          {
+            "id": "s3",
+            "text": "Spider"
+          },
+          {
+            "id": "s4",
+            "text": "Hawk"
+          }
+        ]
+      }
     }
   ]
 }
