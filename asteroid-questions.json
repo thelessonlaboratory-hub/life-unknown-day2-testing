@@ -1077,7 +1077,11 @@
         "Foxes and frogs obtain energy directly from grass."
       ],
       "correctAnswer": 1,
-      "explanation": "A food web can show multiple consumers obtaining energy from the same food source."
+      "explanation": "A food web can show multiple consumers obtaining energy from the same food source.",
+      "repairTaskIds": [
+        "R03-L01",
+        "R03-W01"
+      ]
     },
     {
       "id": "R03-S02",
@@ -1091,7 +1095,12 @@
         "Grass → Snake;   Mouse → Rabbit;   Rabbit → Hawk;   Snake → Hawk"
       ],
       "correctAnswer": 0,
-      "explanation": "Food-web arrows must represent every documented feeding relationship in the direction of energy transfer."
+      "explanation": "Food-web arrows must represent every documented feeding relationship in the direction of energy transfer.",
+      "repairTaskIds": [
+        "R03-W01",
+        "R03-F01",
+        "R03-L04"
+      ]
     },
     {
       "id": "R03-S03",
@@ -1105,7 +1114,11 @@
         "Four"
       ],
       "correctAnswer": 1,
-      "explanation": "Energy can reach fish through two distinct food chains: one through snails and one through zooplankton."
+      "explanation": "Energy can reach fish through two distinct food chains: one through snails and one through zooplankton.",
+      "repairTaskIds": [
+        "R03-L02",
+        "R03-G01"
+      ]
     },
     {
       "id": "R03-S04",
@@ -1119,7 +1132,11 @@
         "Snake → Grasshopper"
       ],
       "correctAnswer": 2,
-      "explanation": "A complete food web includes all documented feeding relationships, including consumers with multiple food sources."
+      "explanation": "A complete food web includes all documented feeding relationships, including consumers with multiple food sources.",
+      "repairTaskIds": [
+        "R03-L03",
+        "R03-L04"
+      ]
     },
     {
       "id": "R03-S05",
@@ -1133,7 +1150,12 @@
         "Songbirds and caterpillars live in the same forest."
       ],
       "correctAnswer": 1,
-      "explanation": "A direct arrow requires evidence that the consumer obtains organic matter from that food source."
+      "explanation": "A direct arrow requires evidence that the consumer obtains organic matter from that food source.",
+      "repairTaskIds": [
+        "R03-L03",
+        "R03-F01",
+        "R02-L04"
+      ]
     },
     {
       "id": "R03-S06",
@@ -1147,7 +1169,11 @@
         "Neither mouse nor snake"
       ],
       "correctAnswer": 2,
-      "explanation": "Food webs can show a consumer obtaining energy from more than one food source."
+      "explanation": "Food webs can show a consumer obtaining energy from more than one food source.",
+      "repairTaskIds": [
+        "R03-F02",
+        "R03-L01"
+      ]
     },
     {
       "id": "R03-S07",
@@ -1161,7 +1187,11 @@
         "Grasshopper → Beetle"
       ],
       "correctAnswer": 0,
-      "explanation": "A food web should include all documented food sources for each consumer."
+      "explanation": "A food web should include all documented food sources for each consumer.",
+      "repairTaskIds": [
+        "R03-L04",
+        "R03-L03"
+      ]
     },
     {
       "id": "R03-S08",
@@ -1175,7 +1205,11 @@
         "Four"
       ],
       "correctAnswer": 1,
-      "explanation": "A food web contains multiple food chains that can share organisms."
+      "explanation": "A food web contains multiple food chains that can share organisms.",
+      "repairTaskIds": [
+        "R03-L02",
+        "R03-G01"
+      ]
     },
     {
       "id": "R03-S09",
@@ -1189,7 +1223,11 @@
         "Shrub → Insect; Bird → Shrub"
       ],
       "correctAnswer": 1,
-      "explanation": "Arrows point from each food source toward the organism that consumes it."
+      "explanation": "Arrows point from each food source toward the organism that consumes it.",
+      "repairTaskIds": [
+        "R03-W01",
+        "R03-F01"
+      ]
     },
     {
       "id": "R03-S10",
@@ -1203,7 +1241,11 @@
         "Algae obtain energy by consuming snails."
       ],
       "correctAnswer": 0,
-      "explanation": "Food webs show how energy reaches consumers through multiple feeding relationships."
+      "explanation": "Food webs show how energy reaches consumers through multiple feeding relationships.",
+      "repairTaskIds": [
+        "R03-F02",
+        "R03-L01"
+      ]
     },
     {
       "id": "R03-S11",
@@ -1217,7 +1259,11 @@
         "Caterpillar → Hawk"
       ],
       "correctAnswer": 2,
-      "explanation": "Hawks consume both mice and songbirds, so both feeding relationships must appear in the model."
+      "explanation": "Hawks consume both mice and songbirds, so both feeding relationships must appear in the model.",
+      "repairTaskIds": [
+        "R03-L03",
+        "R03-L04"
+      ]
     },
     {
       "id": "R03-S12",
@@ -1231,13 +1277,17 @@
         "Rabbits provide nutrients to mushrooms through their waste."
       ],
       "correctAnswer": 1,
-      "explanation": "A feeding arrow requires evidence that the consumer eats the organism at the arrow's starting point."
+      "explanation": "A feeding arrow requires evidence that the consumer eats the organism at the arrow's starting point.",
+      "repairTaskIds": [
+        "R03-F01",
+        "R02-L04"
+      ]
     },
     {
       "id": "R03-S13",
       "record": "03",
       "difficulty": "standard",
-      "question": "Scientists observe that grasshoppers eat grass; frogs eat grasshoppers; snakes eat frogs and mice; mice eat grass seeds. Which model correctly represents all four feeding relationships?",
+      "question": "Scientists observe that grasshoppers eat grass; frogs eat grasshoppers; snakes eat frogs and mice; mice eat grass seeds. Which model correctly represents all five feeding relationships?",
       "answers": [
         "Grass → Grasshopper → Frog → Snake; Grass → Mouse → Snake",
         "Grass → Grasshopper → Frog → Snake; Mouse → Grass → Snake",
@@ -1245,7 +1295,12 @@
         "Grass → Grasshopper → Frog → Mouse → Snake"
       ],
       "correctAnswer": 0,
-      "explanation": "A complete food web must represent every observed feeding relationship with arrows pointing toward the consumer."
+      "explanation": "A complete food web must represent every observed feeding relationship with arrows pointing toward the consumer.",
+      "repairTaskIds": [
+        "R03-W01",
+        "R03-F01",
+        "R03-L04"
+      ]
     },
     {
       "id": "R03-S14",
@@ -1259,7 +1314,11 @@
         "Five"
       ],
       "correctAnswer": 2,
-      "explanation": "Each observed feeding relationship requires its own arrow, including multiple food sources for one consumer."
+      "explanation": "Each observed feeding relationship requires its own arrow, including multiple food sources for one consumer.",
+      "repairTaskIds": [
+        "R03-W01",
+        "R03-L04"
+      ]
     },
     {
       "id": "R03-S15",
@@ -1273,7 +1332,12 @@
         "Grass grows more quickly after rainfall."
       ],
       "correctAnswer": 2,
-      "explanation": "Evidence of an additional food source requires another feeding connection in the food web."
+      "explanation": "Evidence of an additional food source requires another feeding connection in the food web.",
+      "repairTaskIds": [
+        "R03-L03",
+        "R03-F01",
+        "R02-L04"
+      ]
     },
     {
       "id": "R03-S16",
@@ -1287,7 +1351,12 @@
         "Beetle"
       ],
       "correctAnswer": 2,
-      "explanation": "The observations show that snakes connect frogs to hawks in this food chain."
+      "explanation": "The observations show that snakes connect frogs to hawks in this food chain.",
+      "repairTaskIds": [
+        "R03-G01",
+        "R02-G01",
+        "R02-G03"
+      ]
     },
     {
       "id": "R03-S17",
@@ -1301,7 +1370,11 @@
         "The hawk is a primary consumer because it eats mice."
       ],
       "correctAnswer": 2,
-      "explanation": "The hawk is a secondary consumer when eating mice and a tertiary consumer when eating snakes that ate mice."
+      "explanation": "The hawk is a secondary consumer when eating mice and a tertiary consumer when eating snakes that ate mice.",
+      "repairTaskIds": [
+        "R01-L02",
+        "R01-L04"
+      ]
     },
     {
       "id": "R03-S18",
@@ -1315,7 +1388,11 @@
         "Fish → Berry bush; Insect → Fish; Bear → Insect"
       ],
       "correctAnswer": 1,
-      "explanation": "Each food source transfers energy to the bear, so all three arrows point toward the bear."
+      "explanation": "Each food source transfers energy to the bear, so all three arrows point toward the bear.",
+      "repairTaskIds": [
+        "R03-W01",
+        "R03-F01"
+      ]
     },
     {
       "id": "R03-S19",
@@ -1329,7 +1406,11 @@
         "Model B, because shorter food chains are not scientifically important."
       ],
       "correctAnswer": 0,
-      "explanation": "Food webs represent interconnected feeding relationships, not just one pathway through an ecosystem."
+      "explanation": "Food webs represent interconnected feeding relationships, not just one pathway through an ecosystem.",
+      "repairTaskIds": [
+        "R03-L04",
+        "R03-L02"
+      ]
     },
     {
       "id": "R03-S20",
@@ -1343,7 +1424,10 @@
         "The food web is accurate as long as every organism appears at least once."
       ],
       "correctAnswer": 1,
-      "explanation": "A scientifically accurate food web includes supported feeding relationships without adding unsupported connections."
+      "explanation": "A scientifically accurate food web includes supported feeding relationships without adding unsupported connections.",
+      "repairTaskIds": [
+        "R03-F01"
+      ]
     },
     {
       "id": "R03-S21",
@@ -1357,7 +1441,11 @@
         "It shows that all organisms occupy the same trophic level."
       ],
       "correctAnswer": 1,
-      "explanation": "Food webs represent multiple interconnected pathways of energy transfer within an ecosystem."
+      "explanation": "Food webs represent multiple interconnected pathways of energy transfer within an ecosystem.",
+      "repairTaskIds": [
+        "R03-L01",
+        "R03-L02"
+      ]
     },
     {
       "id": "R03-S22",
@@ -1371,7 +1459,12 @@
         "The model is incorrect because insects cannot be primary consumers."
       ],
       "correctAnswer": 1,
-      "explanation": "The arrows correctly represent the observed feeding relationships and direction of energy transfer."
+      "explanation": "The arrows correctly represent the observed feeding relationships and direction of energy transfer.",
+      "repairTaskIds": [
+        "R03-W01",
+        "R03-F01",
+        "R02-L01"
+      ]
     },
     {
       "id": "R03-S23",
@@ -1385,7 +1478,11 @@
         "The raccoon is a producer because it eats berries."
       ],
       "correctAnswer": 2,
-      "explanation": "Omnivores can occupy different consumer levels depending on which organisms they consume."
+      "explanation": "Omnivores can occupy different consumer levels depending on which organisms they consume.",
+      "repairTaskIds": [
+        "R01-L02",
+        "R01-L04"
+      ]
     },
     {
       "id": "R03-S24",
@@ -1399,7 +1496,11 @@
         "Remove Grasshopper → Frog and add Mouse → Frog."
       ],
       "correctAnswer": 0,
-      "explanation": "New feeding evidence should be added without removing previously supported connections."
+      "explanation": "New feeding evidence should be added without removing previously supported connections.",
+      "repairTaskIds": [
+        "R03-L03",
+        "R03-L04"
+      ]
     },
     {
       "id": "R03-S25",
@@ -1413,7 +1514,10 @@
         "The food web cannot be revised after it is constructed."
       ],
       "correctAnswer": 2,
-      "explanation": "Scientific models are based on available evidence and can be revised as new observations are collected."
+      "explanation": "Scientific models are based on available evidence and can be revised as new observations are collected.",
+      "repairTaskIds": [
+        "R03-L05"
+      ]
     },
     {
       "id": "R03-A01",
