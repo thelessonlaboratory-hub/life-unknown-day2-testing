@@ -422,7 +422,7 @@
       "record": "02",
       "concept": "Energy transfer through food chains",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "instructions": "Scientists found snake scales in the hawk's stomach and grass fragments in the mouse's stomach. The snake's stomach contained mouse fur and bones. Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
       "data": {
         "sequence": [
           {
@@ -450,7 +450,7 @@
       "record": "02",
       "concept": "Energy transfer through food chains",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "instructions": "Scientists found rabbit fur in the fox's stomach. The rabbit's stomach contained fragments of grass. Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
       "data": {
         "sequence": [
           {
@@ -474,7 +474,7 @@
       "record": "02",
       "concept": "Energy transfer through food chains",
       "system": "MECHANICAL TRANSPORT SYSTEM",
-      "instructions": "Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
+      "instructions": "Scientists found krill exoskeletons in the squid's stomach and seal tissue in the orca's stomach. The seal's stomach contained squid beaks, while the krill's digestive tract contained microscopic algae. Install the gear plates in the order that energy flows through the food chain, beginning with the producer.",
       "data": {
         "sequence": [
           {
@@ -496,6 +496,268 @@
           {
             "id": "s5",
             "text": "Orca"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02-G04",
+      "type": "gears",
+      "record": "02",
+      "concept": "Energy pathway from sunlight",
+      "system": "MECHANICAL TRANSPORT SYSTEM",
+      "instructions": "Scientists found caterpillar remains in a songbird's stomach and oak leaf fragments in a caterpillar's digestive tract. The oak tree obtains the energy needed to produce sugars through photosynthesis. Install the gear plates in the order that energy flows through this ecosystem, beginning with its original energy source.",
+      "data": {
+        "sequence": [
+          {
+            "id": "s1",
+            "text": "Sunlight"
+          },
+          {
+            "id": "s2",
+            "text": "Oak tree"
+          },
+          {
+            "id": "s3",
+            "text": "Caterpillar"
+          },
+          {
+            "id": "s4",
+            "text": "Songbird"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02-L01",
+      "type": "lever",
+      "record": "02",
+      "concept": "Arrow direction",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "A researcher draws the following food chain: Hawk → Mouse → Grass. The feeding relationships are accurate. What change should the researcher make to correctly represent energy transfer?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Reverse both arrows"
+          },
+          {
+            "id": "o2",
+            "text": "Reverse the first arrow only"
+          },
+          {
+            "id": "o3",
+            "text": "Reverse the second arrow only"
+          },
+          {
+            "id": "o4",
+            "text": "Keep both arrows as shown"
+          }
+        ],
+        "correctOption": "o1"
+      }
+    },
+    {
+      "id": "R02-L02",
+      "type": "lever",
+      "record": "02",
+      "concept": "Interpreting feeding evidence",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Scientists found grasshopper remains in a frog's stomach and grass fragments in a grasshopper's digestive tract. Which energy transfer pathway is supported by this evidence?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Grass → Grasshopper → Frog"
+          },
+          {
+            "id": "o2",
+            "text": "Frog → Grasshopper → Grass"
+          },
+          {
+            "id": "o3",
+            "text": "Grass → Frog → Grasshopper"
+          },
+          {
+            "id": "o4",
+            "text": "Grasshopper → Grass → Frog"
+          }
+        ],
+        "correctOption": "o1"
+      }
+    },
+    {
+      "id": "R02-L03",
+      "type": "lever",
+      "record": "02",
+      "concept": "Original energy source and transformation",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "A snake obtains energy by consuming mice that feed on grass. Which statement correctly explains where the energy in this food chain originally came from?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The grass created energy during photosynthesis."
+          },
+          {
+            "id": "o2",
+            "text": "The grass converted light energy into chemical energy."
+          },
+          {
+            "id": "o3",
+            "text": "The grass absorbed energy from nutrients in the soil."
+          },
+          {
+            "id": "o4",
+            "text": "The mice created energy during cellular respiration."
+          }
+        ],
+        "correctOption": "o2"
+      }
+    },
+    {
+      "id": "R02-L04",
+      "type": "lever",
+      "record": "02",
+      "concept": "Extending a food chain using evidence",
+      "system": "ENERGY DISTRIBUTION SYSTEM",
+      "instructions": "Pull the correct lever to restore power to the energy distribution system.",
+      "data": {
+        "question": "Scientists have established the following food chain: Algae → Snail → Fish. Which additional observation would support extending this food chain to include a heron?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Herons are frequently observed near the pond."
+          },
+          {
+            "id": "o2",
+            "text": "Herons have been observed consuming the fish."
+          },
+          {
+            "id": "o3",
+            "text": "Herons and fish are active during the day."
+          },
+          {
+            "id": "o4",
+            "text": "Herons build nests near the pond."
+          }
+        ],
+        "correctOption": "o2"
+      }
+    },
+    {
+      "id": "R02-F01",
+      "type": "refuel",
+      "record": "02",
+      "concept": "Energy flow vs. matter cycling",
+      "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+      "instructions": "Examine the process described on each fuel canister. Determine whether it primarily illustrates energy flow or matter cycling. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "data": {
+        "categories": [
+          {
+            "id": "energy",
+            "label": "Energy Flow"
+          },
+          {
+            "id": "matter",
+            "label": "Matter Cycling"
+          }
+        ],
+        "items": [
+          {
+            "id": "f1",
+            "text": "Heat released into the environment",
+            "category": "energy"
+          },
+          {
+            "id": "f2",
+            "text": "Carbon dioxide absorbed by plants",
+            "category": "matter"
+          },
+          {
+            "id": "f3",
+            "text": "Light absorbed during photosynthesis",
+            "category": "energy"
+          },
+          {
+            "id": "f4",
+            "text": "Nitrogen returned to the soil",
+            "category": "matter"
+          },
+          {
+            "id": "f5",
+            "text": "Chemical energy transferred to a predator",
+            "category": "energy"
+          },
+          {
+            "id": "f6",
+            "text": "Water returned to the atmosphere",
+            "category": "matter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02-F02",
+      "type": "refuel",
+      "record": "02",
+      "concept": "Evaluating feeding relationships",
+      "system": "EMERGENCY FUEL DISTRIBUTION SYSTEM",
+      "instructions": "Scientists found grasshopper remains in a frog's stomach and mouse fur in a snake's stomach. The mouse's stomach contained seeds, and the grasshopper's digestive tract contained grass fragments.\n\nDetermine whether each energy transfer arrow is supported by the available evidence. Dock each canister beneath the appropriate reservoir, then activate the fuel pumps.",
+      "data": {
+        "categories": [
+          {
+            "id": "supported",
+            "label": "Supported by Evidence"
+          },
+          {
+            "id": "unsupported",
+            "label": "Not Supported by Evidence"
+          }
+        ],
+        "items": [
+          {
+            "id": "f1",
+            "text": "Grasshopper → Frog",
+            "category": "supported"
+          },
+          {
+            "id": "f2",
+            "text": "Snake → Mouse",
+            "category": "unsupported"
+          },
+          {
+            "id": "f3",
+            "text": "Grass → Grasshopper",
+            "category": "supported"
+          },
+          {
+            "id": "f4",
+            "text": "Frog → Snake",
+            "category": "unsupported"
+          },
+          {
+            "id": "f5",
+            "text": "Seeds → Mouse",
+            "category": "supported"
+          },
+          {
+            "id": "f6",
+            "text": "Grasshopper → Grass",
+            "category": "unsupported"
+          },
+          {
+            "id": "f7",
+            "text": "Mouse → Snake",
+            "category": "supported"
+          },
+          {
+            "id": "f8",
+            "text": "Mouse → Frog",
+            "category": "unsupported"
           }
         ]
       }
